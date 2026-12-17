@@ -1,0 +1,23 @@
+VALIDADOR DFM · TALL 2D DE XAPA · versió 0.9.0 · paquet del 2026-12-17
+Prototip en fase pilot. Encara no validat amb fitxers reals de tallers.
+
+COM OBRIR-LO
+  Doble clic a index.html. Funciona sense connexió i sense instal·lar res.
+  landing.html és la pàgina de presentació; fitxa_taller.html, la fitxa imprimible (una pàgina A4).
+
+CONTINGUT
+  index.html            l'aplicació (un sol fitxer)
+  landing.html          presentació i contacte per al pilot
+  fitxa_taller.html     fitxa per imprimir o desar en PDF
+  config_taller.json    configuració de fàbrica (s'edita des de l'app: Taller > Config JSON)
+  dxf_prova/            4 DXF de prova
+  _headers              capçaleres de seguretat per a Cloudflare Pages i Netlify (inclou noindex mentre duri el pilot)
+  SHA256SUMS.txt        empremtes per comprovar que els fitxers no s'han alterat
+  pwa_opcional/         fitxers per instal·lar-la com a aplicació (NOMÉS amb https o localhost; llegiu-ne el LLEGEIX-ME)
+
+PRIVADESA
+  El DXF no surt d'aquest ordinador: tot el càlcul es fa al navegador. index.html no fa cap petició de xarxa
+  i porta una política de seguretat (CSP) que les bloqueja. Ho podeu comprovar desconnectant la xarxa.
+
+LÍMITS
+  Només DXF ASCII i tall 2D. No fa niat ni programa de màquina. La forquilla de preu és orientativa i no vinculant.

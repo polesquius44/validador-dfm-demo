@@ -1,0 +1,1148 @@
+{
+  "schemaVersion": 1,
+  "workshopName": "Taller de tall 2D",
+  "activeProfileId": "laser_fibra_3015",
+  "pricingDisplayMode": "range",
+  "priceRangePct": 15,
+  "currency": "EUR",
+  "rules": {
+    "chainToleranceMm": 0.005,
+    "degenerateLengthMm": 0.001,
+    "gapReportMaxMm": 0.5,
+    "zFlatToleranceMm": 0.01,
+    "maxInsertDepth": 12,
+    "minHoleSeverity": "warning",
+    "antiParallelToleranceDeg": 15,
+    "obbAngleStepDeg": 0.5
+  },
+  "profiles": [
+    {
+      "id": "laser_fibra_3015",
+      "name": "Làser fibra 3000 × 1500",
+      "machine": {
+        "name": "Làser fibra 4 kW",
+        "technology": "laser",
+        "maxWidthMm": 3000,
+        "maxHeightMm": 1500,
+        "kerfMm": 0.15,
+        "gapSnapToleranceMm": 0.2,
+        "duplicateToleranceMm": 0.01,
+        "splineSagittaMm": 0.05
+      },
+      "pricing": {
+        "setupFeeEur": 25,
+        "marginFactor": 1.35,
+        "engraveSpeedMmMin": 12000,
+        "engraveCostPerMeterEur": 0.15
+      },
+      "materials": [
+        {
+          "id": "s235",
+          "name": "Acer al carboni S235",
+          "densityKgDm3": 7.85,
+          "materialCostPerKgEur": 1.1,
+          "thicknessesMm": [
+            1,
+            1.5,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20
+          ],
+          "byThickness": {
+            "1": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 1.5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 22000,
+              "pierceTimeS": 0.28,
+              "costPerMeterEur": 0.068,
+              "costPerPierceEur": 0.017
+            },
+            "2": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 10000,
+              "pierceTimeS": 0.36,
+              "costPerMeterEur": 0.15,
+              "costPerPierceEur": 0.019
+            },
+            "3": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 3,
+              "minWebWidthMm": 3,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 6000,
+              "pierceTimeS": 0.44,
+              "costPerMeterEur": 0.25,
+              "costPerPierceEur": 0.021
+            },
+            "4": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 4,
+              "minWebWidthMm": 4,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 4200,
+              "pierceTimeS": 0.52,
+              "costPerMeterEur": 0.357,
+              "costPerPierceEur": 0.023
+            },
+            "5": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 5,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 3400,
+              "pierceTimeS": 0.6,
+              "costPerMeterEur": 0.441,
+              "costPerPierceEur": 0.025
+            },
+            "6": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 6,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 2900,
+              "pierceTimeS": 0.68,
+              "costPerMeterEur": 0.517,
+              "costPerPierceEur": 0.027
+            },
+            "8": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 8,
+              "minWebWidthMm": 8,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 2200,
+              "pierceTimeS": 0.84,
+              "costPerMeterEur": 0.682,
+              "costPerPierceEur": 0.031
+            },
+            "10": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 10,
+              "minWebWidthMm": 10,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 1700,
+              "pierceTimeS": 1,
+              "costPerMeterEur": 0.882,
+              "costPerPierceEur": 0.035
+            },
+            "12": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 12,
+              "minWebWidthMm": 12,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 1300,
+              "pierceTimeS": 1.16,
+              "costPerMeterEur": 1.154,
+              "costPerPierceEur": 0.039
+            },
+            "15": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 15,
+              "minWebWidthMm": 15,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 1000,
+              "pierceTimeS": 1.4,
+              "costPerMeterEur": 1.5,
+              "costPerPierceEur": 0.045
+            },
+            "20": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 20,
+              "minWebWidthMm": 20,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 650,
+              "pierceTimeS": 1.8,
+              "costPerMeterEur": 2.308,
+              "costPerPierceEur": 0.055
+            },
+            "1.5": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 1.5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 15000,
+              "pierceTimeS": 0.32,
+              "costPerMeterEur": 0.1,
+              "costPerPierceEur": 0.018
+            }
+          }
+        },
+        {
+          "id": "inox304",
+          "name": "Inox 304",
+          "densityKgDm3": 7.93,
+          "materialCostPerKgEur": 3.8,
+          "thicknessesMm": [
+            1,
+            1.5,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            12
+          ],
+          "byThickness": {
+            "1": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 1.5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 25000,
+              "pierceTimeS": 0.28,
+              "costPerMeterEur": 0.06,
+              "costPerPierceEur": 0.017
+            },
+            "2": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 10000,
+              "pierceTimeS": 0.36,
+              "costPerMeterEur": 0.15,
+              "costPerPierceEur": 0.019
+            },
+            "3": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 3,
+              "minWebWidthMm": 3,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 5500,
+              "pierceTimeS": 0.44,
+              "costPerMeterEur": 0.273,
+              "costPerPierceEur": 0.021
+            },
+            "4": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 4,
+              "minWebWidthMm": 4,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 3800,
+              "pierceTimeS": 0.52,
+              "costPerMeterEur": 0.395,
+              "costPerPierceEur": 0.023
+            },
+            "5": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 5,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 2700,
+              "pierceTimeS": 0.6,
+              "costPerMeterEur": 0.556,
+              "costPerPierceEur": 0.025
+            },
+            "6": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 6,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 2100,
+              "pierceTimeS": 0.68,
+              "costPerMeterEur": 0.714,
+              "costPerPierceEur": 0.027
+            },
+            "8": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 8,
+              "minWebWidthMm": 8,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 1400,
+              "pierceTimeS": 0.84,
+              "costPerMeterEur": 1.071,
+              "costPerPierceEur": 0.031
+            },
+            "10": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 10,
+              "minWebWidthMm": 10,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 1000,
+              "pierceTimeS": 1,
+              "costPerMeterEur": 1.5,
+              "costPerPierceEur": 0.035
+            },
+            "12": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 12,
+              "minWebWidthMm": 12,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 600,
+              "pierceTimeS": 1.16,
+              "costPerMeterEur": 2.5,
+              "costPerPierceEur": 0.039
+            },
+            "1.5": {
+              "minHoleDiameterFactor": 1,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 1.5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 16000,
+              "pierceTimeS": 0.32,
+              "costPerMeterEur": 0.094,
+              "costPerPierceEur": 0.018
+            }
+          }
+        },
+        {
+          "id": "al5052",
+          "name": "Alumini 5052",
+          "densityKgDm3": 2.68,
+          "materialCostPerKgEur": 4.2,
+          "thicknessesMm": [
+            1,
+            1.5,
+            2,
+            3,
+            4,
+            5,
+            6,
+            8,
+            10
+          ],
+          "byThickness": {
+            "1": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 1.5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 26000,
+              "pierceTimeS": 0.28,
+              "costPerMeterEur": 0.058,
+              "costPerPierceEur": 0.017
+            },
+            "2": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 11000,
+              "pierceTimeS": 0.36,
+              "costPerMeterEur": 0.136,
+              "costPerPierceEur": 0.019
+            },
+            "3": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 3,
+              "minWebWidthMm": 3,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 6500,
+              "pierceTimeS": 0.44,
+              "costPerMeterEur": 0.231,
+              "costPerPierceEur": 0.021
+            },
+            "4": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 4,
+              "minWebWidthMm": 4,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 4000,
+              "pierceTimeS": 0.52,
+              "costPerMeterEur": 0.375,
+              "costPerPierceEur": 0.023
+            },
+            "5": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 5,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 3000,
+              "pierceTimeS": 0.6,
+              "costPerMeterEur": 0.5,
+              "costPerPierceEur": 0.025
+            },
+            "6": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 6,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 2300,
+              "pierceTimeS": 0.68,
+              "costPerMeterEur": 0.652,
+              "costPerPierceEur": 0.027
+            },
+            "8": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 8,
+              "minWebWidthMm": 8,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 1400,
+              "pierceTimeS": 0.84,
+              "costPerMeterEur": 1.071,
+              "costPerPierceEur": 0.031
+            },
+            "10": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 10,
+              "minWebWidthMm": 10,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 900,
+              "pierceTimeS": 1,
+              "costPerMeterEur": 1.667,
+              "costPerPierceEur": 0.035
+            },
+            "1.5": {
+              "minHoleDiameterFactor": 1.2,
+              "minHoleDiameterAbsMm": 1,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 1.5,
+              "minInnerAngleDeg": 30,
+              "cutSpeedMmMin": 17000,
+              "pierceTimeS": 0.32,
+              "costPerMeterEur": 0.088,
+              "costPerPierceEur": 0.018
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "plasma_hd_3015",
+      "name": "Plasma HD 3000 × 1500",
+      "machine": {
+        "name": "Plasma HD 130 A",
+        "technology": "plasma",
+        "maxWidthMm": 3000,
+        "maxHeightMm": 1500,
+        "kerfMm": 1.5,
+        "gapSnapToleranceMm": 0.2,
+        "duplicateToleranceMm": 0.01,
+        "splineSagittaMm": 0.05
+      },
+      "pricing": {
+        "setupFeeEur": 20,
+        "marginFactor": 1.3,
+        "engraveSpeedMmMin": 6000,
+        "engraveCostPerMeterEur": 0.2
+      },
+      "materials": [
+        {
+          "id": "s235",
+          "name": "Acer al carboni S235",
+          "densityKgDm3": 7.85,
+          "materialCostPerKgEur": 1.1,
+          "thicknessesMm": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            15,
+            20,
+            25
+          ],
+          "byThickness": {
+            "3": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 5500,
+              "pierceTimeS": 0.48,
+              "costPerMeterEur": 0.182,
+              "costPerPierceEur": 0.018
+            },
+            "4": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 6,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 4600,
+              "pierceTimeS": 0.54,
+              "costPerMeterEur": 0.217,
+              "costPerPierceEur": 0.019
+            },
+            "5": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 7.5,
+              "minWebWidthMm": 7.5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 4000,
+              "pierceTimeS": 0.6,
+              "costPerMeterEur": 0.25,
+              "costPerPierceEur": 0.02
+            },
+            "6": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 9,
+              "minWebWidthMm": 9,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 3600,
+              "pierceTimeS": 0.66,
+              "costPerMeterEur": 0.278,
+              "costPerPierceEur": 0.021
+            },
+            "8": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 12,
+              "minWebWidthMm": 12,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 2900,
+              "pierceTimeS": 0.78,
+              "costPerMeterEur": 0.345,
+              "costPerPierceEur": 0.023
+            },
+            "10": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 15,
+              "minWebWidthMm": 15,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 2400,
+              "pierceTimeS": 0.9,
+              "costPerMeterEur": 0.417,
+              "costPerPierceEur": 0.025
+            },
+            "12": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 18,
+              "minWebWidthMm": 18,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 2000,
+              "pierceTimeS": 1.02,
+              "costPerMeterEur": 0.5,
+              "costPerPierceEur": 0.027
+            },
+            "15": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 22.5,
+              "minWebWidthMm": 22.5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 1600,
+              "pierceTimeS": 1.2,
+              "costPerMeterEur": 0.625,
+              "costPerPierceEur": 0.03
+            },
+            "20": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 30,
+              "minWebWidthMm": 30,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 1100,
+              "pierceTimeS": 1.5,
+              "costPerMeterEur": 0.909,
+              "costPerPierceEur": 0.035
+            },
+            "25": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 37.5,
+              "minWebWidthMm": 37.5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 750,
+              "pierceTimeS": 1.8,
+              "costPerMeterEur": 1.333,
+              "costPerPierceEur": 0.04
+            }
+          }
+        },
+        {
+          "id": "inox304",
+          "name": "Inox 304",
+          "densityKgDm3": 7.93,
+          "materialCostPerKgEur": 3.8,
+          "thicknessesMm": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            15
+          ],
+          "byThickness": {
+            "3": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 5000,
+              "pierceTimeS": 0.48,
+              "costPerMeterEur": 0.2,
+              "costPerPierceEur": 0.018
+            },
+            "4": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 6,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 4200,
+              "pierceTimeS": 0.54,
+              "costPerMeterEur": 0.238,
+              "costPerPierceEur": 0.019
+            },
+            "5": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 7.5,
+              "minWebWidthMm": 7.5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 3600,
+              "pierceTimeS": 0.6,
+              "costPerMeterEur": 0.278,
+              "costPerPierceEur": 0.02
+            },
+            "6": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 9,
+              "minWebWidthMm": 9,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 3000,
+              "pierceTimeS": 0.66,
+              "costPerMeterEur": 0.333,
+              "costPerPierceEur": 0.021
+            },
+            "8": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 12,
+              "minWebWidthMm": 12,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 2300,
+              "pierceTimeS": 0.78,
+              "costPerMeterEur": 0.435,
+              "costPerPierceEur": 0.023
+            },
+            "10": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 15,
+              "minWebWidthMm": 15,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 1800,
+              "pierceTimeS": 0.9,
+              "costPerMeterEur": 0.556,
+              "costPerPierceEur": 0.025
+            },
+            "12": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 18,
+              "minWebWidthMm": 18,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 1400,
+              "pierceTimeS": 1.02,
+              "costPerMeterEur": 0.714,
+              "costPerPierceEur": 0.027
+            },
+            "15": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 22.5,
+              "minWebWidthMm": 22.5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 1000,
+              "pierceTimeS": 1.2,
+              "costPerMeterEur": 1,
+              "costPerPierceEur": 0.03
+            }
+          }
+        },
+        {
+          "id": "al5052",
+          "name": "Alumini 5052",
+          "densityKgDm3": 2.68,
+          "materialCostPerKgEur": 4.2,
+          "thicknessesMm": [
+            3,
+            4,
+            5,
+            6,
+            8,
+            10,
+            12,
+            15
+          ],
+          "byThickness": {
+            "3": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 5600,
+              "pierceTimeS": 0.48,
+              "costPerMeterEur": 0.179,
+              "costPerPierceEur": 0.018
+            },
+            "4": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 6,
+              "minWebWidthMm": 6,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 4800,
+              "pierceTimeS": 0.54,
+              "costPerMeterEur": 0.208,
+              "costPerPierceEur": 0.019
+            },
+            "5": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 7.5,
+              "minWebWidthMm": 7.5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 4200,
+              "pierceTimeS": 0.6,
+              "costPerMeterEur": 0.238,
+              "costPerPierceEur": 0.02
+            },
+            "6": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 9,
+              "minWebWidthMm": 9,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 3600,
+              "pierceTimeS": 0.66,
+              "costPerMeterEur": 0.278,
+              "costPerPierceEur": 0.021
+            },
+            "8": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 12,
+              "minWebWidthMm": 12,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 2800,
+              "pierceTimeS": 0.78,
+              "costPerMeterEur": 0.357,
+              "costPerPierceEur": 0.023
+            },
+            "10": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 15,
+              "minWebWidthMm": 15,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 2200,
+              "pierceTimeS": 0.9,
+              "costPerMeterEur": 0.455,
+              "costPerPierceEur": 0.025
+            },
+            "12": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 18,
+              "minWebWidthMm": 18,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 1700,
+              "pierceTimeS": 1.02,
+              "costPerMeterEur": 0.588,
+              "costPerPierceEur": 0.027
+            },
+            "15": {
+              "minHoleDiameterFactor": 1.5,
+              "minHoleDiameterAbsMm": 5,
+              "minCutSpacingMm": 22.5,
+              "minWebWidthMm": 22.5,
+              "minInnerAngleDeg": 45,
+              "cutSpeedMmMin": 1200,
+              "pierceTimeS": 1.2,
+              "costPerMeterEur": 0.833,
+              "costPerPierceEur": 0.03
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "doll_aigua_2010",
+      "name": "Doll d'aigua 2000 × 1000",
+      "machine": {
+        "name": "Doll d'aigua abrasiu",
+        "technology": "waterjet",
+        "maxWidthMm": 2000,
+        "maxHeightMm": 1000,
+        "kerfMm": 1,
+        "gapSnapToleranceMm": 0.2,
+        "duplicateToleranceMm": 0.01,
+        "splineSagittaMm": 0.05
+      },
+      "pricing": {
+        "setupFeeEur": 35,
+        "marginFactor": 1.4,
+        "engraveSpeedMmMin": 3000,
+        "engraveCostPerMeterEur": 0.6
+      },
+      "materials": [
+        {
+          "id": "s235",
+          "name": "Acer al carboni S235",
+          "densityKgDm3": 7.85,
+          "materialCostPerKgEur": 1.1,
+          "thicknessesMm": [
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30
+          ],
+          "byThickness": {
+            "2": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 900,
+              "pierceTimeS": 5,
+              "costPerMeterEur": 2.037,
+              "costPerPierceEur": 0.163
+            },
+            "3": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 650,
+              "pierceTimeS": 6.5,
+              "costPerMeterEur": 2.821,
+              "costPerPierceEur": 0.209
+            },
+            "5": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2.5,
+              "minWebWidthMm": 2.5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 420,
+              "pierceTimeS": 9.5,
+              "costPerMeterEur": 4.365,
+              "costPerPierceEur": 0.3
+            },
+            "8": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 4,
+              "minWebWidthMm": 4,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 260,
+              "pierceTimeS": 14,
+              "costPerMeterEur": 7.051,
+              "costPerPierceEur": 0.438
+            },
+            "10": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 5,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 200,
+              "pierceTimeS": 17,
+              "costPerMeterEur": 9.167,
+              "costPerPierceEur": 0.529
+            },
+            "15": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 7.5,
+              "minWebWidthMm": 7.5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 125,
+              "pierceTimeS": 24.5,
+              "costPerMeterEur": 14.667,
+              "costPerPierceEur": 0.759
+            },
+            "20": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 10,
+              "minWebWidthMm": 10,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 90,
+              "pierceTimeS": 32,
+              "costPerMeterEur": 20.37,
+              "costPerPierceEur": 0.988
+            },
+            "30": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 15,
+              "minWebWidthMm": 15,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 55,
+              "pierceTimeS": 47,
+              "costPerMeterEur": 33.333,
+              "costPerPierceEur": 1.446
+            }
+          }
+        },
+        {
+          "id": "inox304",
+          "name": "Inox 304",
+          "densityKgDm3": 7.93,
+          "materialCostPerKgEur": 3.8,
+          "thicknessesMm": [
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30
+          ],
+          "byThickness": {
+            "2": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 850,
+              "pierceTimeS": 5,
+              "costPerMeterEur": 2.157,
+              "costPerPierceEur": 0.163
+            },
+            "3": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 600,
+              "pierceTimeS": 6.5,
+              "costPerMeterEur": 3.056,
+              "costPerPierceEur": 0.209
+            },
+            "5": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2.5,
+              "minWebWidthMm": 2.5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 380,
+              "pierceTimeS": 9.5,
+              "costPerMeterEur": 4.825,
+              "costPerPierceEur": 0.3
+            },
+            "8": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 4,
+              "minWebWidthMm": 4,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 230,
+              "pierceTimeS": 14,
+              "costPerMeterEur": 7.971,
+              "costPerPierceEur": 0.438
+            },
+            "10": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 5,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 180,
+              "pierceTimeS": 17,
+              "costPerMeterEur": 10.185,
+              "costPerPierceEur": 0.529
+            },
+            "15": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 7.5,
+              "minWebWidthMm": 7.5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 110,
+              "pierceTimeS": 24.5,
+              "costPerMeterEur": 16.667,
+              "costPerPierceEur": 0.759
+            },
+            "20": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 10,
+              "minWebWidthMm": 10,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 80,
+              "pierceTimeS": 32,
+              "costPerMeterEur": 22.917,
+              "costPerPierceEur": 0.988
+            },
+            "30": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 15,
+              "minWebWidthMm": 15,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 48,
+              "pierceTimeS": 47,
+              "costPerMeterEur": 38.194,
+              "costPerPierceEur": 1.446
+            }
+          }
+        },
+        {
+          "id": "al5052",
+          "name": "Alumini 5052",
+          "densityKgDm3": 2.68,
+          "materialCostPerKgEur": 4.2,
+          "thicknessesMm": [
+            2,
+            3,
+            5,
+            8,
+            10,
+            15,
+            20,
+            30
+          ],
+          "byThickness": {
+            "2": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 2200,
+              "pierceTimeS": 5,
+              "costPerMeterEur": 0.833,
+              "costPerPierceEur": 0.163
+            },
+            "3": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2,
+              "minWebWidthMm": 2,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 1600,
+              "pierceTimeS": 6.5,
+              "costPerMeterEur": 1.146,
+              "costPerPierceEur": 0.209
+            },
+            "5": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 2.5,
+              "minWebWidthMm": 2.5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 1000,
+              "pierceTimeS": 9.5,
+              "costPerMeterEur": 1.833,
+              "costPerPierceEur": 0.3
+            },
+            "8": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 4,
+              "minWebWidthMm": 4,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 650,
+              "pierceTimeS": 14,
+              "costPerMeterEur": 2.821,
+              "costPerPierceEur": 0.438
+            },
+            "10": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 5,
+              "minWebWidthMm": 5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 500,
+              "pierceTimeS": 17,
+              "costPerMeterEur": 3.667,
+              "costPerPierceEur": 0.529
+            },
+            "15": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 7.5,
+              "minWebWidthMm": 7.5,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 320,
+              "pierceTimeS": 24.5,
+              "costPerMeterEur": 5.729,
+              "costPerPierceEur": 0.759
+            },
+            "20": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 10,
+              "minWebWidthMm": 10,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 230,
+              "pierceTimeS": 32,
+              "costPerMeterEur": 7.971,
+              "costPerPierceEur": 0.988
+            },
+            "30": {
+              "minHoleDiameterFactor": 0.3,
+              "minHoleDiameterAbsMm": 2,
+              "minCutSpacingMm": 15,
+              "minWebWidthMm": 15,
+              "minInnerAngleDeg": 20,
+              "cutSpeedMmMin": 140,
+              "pierceTimeS": 47,
+              "costPerMeterEur": 13.095,
+              "costPerPierceEur": 1.446
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

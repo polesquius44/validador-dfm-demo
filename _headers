@@ -1,0 +1,15 @@
+# Capçaleres de seguretat per a hostings estàtics que llegeixen aquest fitxer (Cloudflare Pages, Netlify).
+# GitHub Pages l'ignora: allà la protecció la dona l'etiqueta <meta http-equiv="Content-Security-Policy"> que ja porta index.html.
+# El servidor local de proves (scripts/servidor_local.js) també l'aplica.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/dxf_prova/*
+  Content-Type: application/dxf
+  Content-Disposition: attachment

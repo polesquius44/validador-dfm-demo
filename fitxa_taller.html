@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Validador de DXF per a tall de xapa — fitxa</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0 auto; max-width: 178mm; padding: 10mm 0; color: #1b2027; background: #fff;
+    font: 10.5pt/1.42 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  h1 { font-size: 17pt; margin: 0 0 1mm; letter-spacing: -0.01em; }
+  .sub { color: #48515e; margin: 0 0 5mm; }
+  h2 { font-size: 8.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7480; margin: 5mm 0 1.5mm; border-bottom: 1px solid #c9ccd1; padding-bottom: 1mm; font-weight: 600; }
+  p { margin: 0 0 2mm; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 8mm; }
+  ol, ul { margin: 0; padding-left: 5mm; }
+  li { margin-bottom: 1.2mm; }
+  .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; counter-reset: s; }
+  .steps li { border: 1px solid #c9ccd1; border-top: 2px solid #b45309; padding: 2.5mm 3mm; counter-increment: s; margin: 0; }
+  .steps li::before { content: counter(s); font: 600 9pt ui-monospace, Consolas, monospace; color: #b45309; display: block; margin-bottom: 0.5mm; }
+  .steps b { display: block; margin-bottom: 0.5mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+  td { padding: 1.1mm 0; border-bottom: 1px solid #e2e4e8; vertical-align: top; }
+  td:first-child { font: 9pt ui-monospace, Consolas, monospace; color: #48515e; width: 58mm; white-space: nowrap; padding-right: 3mm; }
+  .no li { color: #48515e; }
+  .box { border: 1px solid #c9ccd1; border-left: 3px solid #b45309; padding: 2.5mm 3.5mm; margin-top: 4mm; }
+  .contacte { margin-top: 4mm; border: 1px solid #1b2027; display: grid; grid-template-columns: repeat(4, 1fr); }
+  .contacte div { padding: 2mm 3mm 2.5mm; border-right: 1px solid #c9ccd1; min-height: 13mm; }
+  .contacte div:last-child { border-right: 0; }
+  .contacte span { display: block; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7480; margin-bottom: 0.8mm; }
+  .contacte b { font: 600 9.5pt ui-monospace, Consolas, monospace; word-break: break-all; }
+  .foot { margin-top: 3mm; color: #6b7480; font-size: 8pt; display: flex; justify-content: space-between; }
+  h1 small { font: 600 8pt ui-monospace, Consolas, monospace; color: #b45309; border: 1px solid #b45309; padding: 0.5mm 2mm; margin-left: 3mm; vertical-align: 2pt; letter-spacing: 0.04em; }
+  @media print { body { padding: 0; } }
+</style>
+</head>
+<body>
+<h1>Validador de DXF per a tall de xapa<small>PROTOTIP · PILOT</small></h1>
+<p class="sub">Revisa el fitxer del client abans que arribi a l'oficina tècnica. Làser, plasma, oxitall i doll d'aigua.</p>
+
+<h2>Com funciona</h2>
+<ol class="steps">
+  <li><b>El client arrossega el DXF</b>Tria material, gruix i quantitat a la vostra web o en un enllaç.</li>
+  <li><b>Veu què hi falla i on</b>Cada incidència amb la mesura i el punt marcat sobre la peça.</li>
+  <li><b>Us arriba una fitxa neta</b>Mides, perímetre, perforacions, pes i el que queda pendent.</li>
+</ol>
+
+<h2>Què comprova</h2>
+<table>
+  <tr><td>OPEN_CONTOUR</td><td>Contorns que no tanquen, amb la mida de l'escletxa i proposta de tancament que el client ha d'aprovar</td></tr>
+  <tr><td>DUPLICATE_SEGMENT</td><td>Línies duplicades o solapades (la màquina hi passaria dues vegades)</td></tr>
+  <tr><td>SELF_INTERSECTION</td><td>Trams que es creuen</td></tr>
+  <tr><td>SUSPICIOUS_UNITS</td><td>Fitxers en polzades, metres o sense unitats declarades</td></tr>
+  <tr><td>OUT_OF_MACHINE_BOUNDS</td><td>Peça que no hi cap a la taula, ni girada</td></tr>
+  <tr><td>MIN_HOLE_DIAMETER</td><td>Forats massa petits per al gruix</td></tr>
+  <tr><td>MIN_FEATURE_SPACING</td><td>Retalls massa junts o massa a prop de la vora</td></tr>
+  <tr><td>NARROW_WEB_OR_SLOT</td><td>Ranures i pestanyes més estretes que el mínim</td></tr>
+  <tr><td>SHARP_INNER_CORNER</td><td>Cantons interiors aguts sense radi</td></tr>
+  <tr><td>MULTIPLE_PARTS / TITLE_BLOCK</td><td>Diverses peces en un fitxer, marcs i caixetins de plànol</td></tr>
+</table>
+<p style="margin-top:2mm;color:#48515e">Tots els llindars es configuren per màquina, material i gruix amb les dades del vostre taller.</p>
+
+<div class="cols">
+  <div>
+    <h2>El que el fa diferent</h2>
+    <ul>
+      <li><b>El fitxer no surt de l'ordinador del client.</b> El càlcul es fa al navegador; no hi ha servidor que rebi plànols.</li>
+      <li><b>Sense intel·ligència artificial.</b> Geometria i regles amb números: el mateix fitxer dona sempre el mateix resultat.</li>
+      <li><b>No arregla res d'amagat.</b> Tota reparació s'aprova i queda escrita a la fitxa.</li>
+    </ul>
+  </div>
+  <div>
+    <h2>El que no fa</h2>
+    <ul class="no">
+      <li>No substitueix el CAM: ni niat, ni entrades de tall, ni programa de màquina.</li>
+      <li>No dona preu tancat: la forquilla és orientativa i es pot desactivar.</li>
+      <li>No llegeix PDF, imatges, DWG ni 3D: ho passa a revisió manual.</li>
+      <li>No valida el plegat.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="box">
+  <b>Prova de 30 dies sense cost.</b> Prototip funcional, pendent de validar amb fitxers reals. Necessitem 3–5 DXF que us hagin donat feina i 20 minuts per ajustar els llindars a la vostra màquina.
+</div>
+
+<div class="contacte">
+  <div><span>Contacte</span><b>[NOM]</b></div>
+  <div><span>Correu</span><b>[CORREU]</b></div>
+  <div><span>Telèfon</span><b>[TELÈFON]</b></div>
+  <div><span>Web</span><b>[WEB]</b></div>
+</div>
+<div class="foot"><span>Prototip en fase pilot · encara no validat amb fitxers reals de tallers</span><span>Fitxa informativa · no és una oferta</span></div>
+</body>
+</html>

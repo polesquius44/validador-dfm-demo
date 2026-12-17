@@ -1,0 +1,22 @@
+PWA OPCIONAL: instal·lar el validador com a aplicació
+======================================================
+
+NO CAL PER A RES. L'ús normal és obrir index.html amb doble clic o publicar la carpeta tal com està.
+
+NOMÉS FUNCIONA SOTA https:// O http://localhost. MAI EN file://
+  Els navegadors no registren service workers ni llegeixen el manifest en pàgines obertes amb doble clic.
+  Per això aquests fitxers són en una carpeta a part i index.html NO hi fa referència: l'ús per doble clic no es pot trencar.
+
+QUÈ CANVIA SI L'ACTIVEU
+  - L'aplicació es pot «instal·lar» des del navegador i s'obre sense connexió després de la primera visita.
+  - La política de seguretat s'ha d'afluixar de connect-src 'none' a connect-src 'self': el service worker ha de poder
+    demanar els fitxers del MATEIX lloc web. Cap petició a tercers, però ja no és «cap petició».
+
+COM ACTIVAR-LA
+  La manera segura és regenerar el paquet:   node scripts/package.js --pwa
+  Això copia manifest.webmanifest, sw.js i icona.svg a l'arrel de dist/, afegeix a index.html l'enllaç al manifest
+  i el registre del service worker (que no s'executa mai en file://), i escriu la CSP corresponent a _headers.
+
+ESTAT
+  Preparat i comprovat automàticament en http://localhost (registre del service worker i lectura del manifest).
+  No s'ha provat la instal·lació en mòbils ni en un hosting real.

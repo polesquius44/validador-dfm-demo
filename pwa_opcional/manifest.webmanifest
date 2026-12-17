@@ -1,0 +1,19 @@
+{
+  "name": "Validador DFM · tall 2D de xapa",
+  "short_name": "DFM·2D",
+  "lang": "ca",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121519",
+  "theme_color": "#161A1F",
+  "description": "Validador determinista de DXF per a tall 2D de xapa. Funciona sense connexió; el fitxer no surt del dispositiu.",
+  "icons": [
+    {
+      "src": "icona.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
