@@ -8,218 +8,259 @@
 <title>[NOM_PRODUCTE] · revisa cada DXF abans de tallar</title>
 <meta name="description" content="Validador de DXF per a tall de xapa: escletxes, duplicats, forats massa petits, unitats i marcs de plànol. Funciona al navegador; el fitxer no surt de l'ordinador. Eina en fase pilot.">
 <style>
+/* Direcció gràfica: full de plànol tècnic.
+   Titulars en DIN 1451 (Bahnschrift a Windows, DIN Alternate a macOS), la lletra dels plànols.
+   Filets d'1 px en lloc de caixes, xifres grans com a element gràfic, un sol accent i molt de blanc. */
 :root {
-  --bg: #F5F6F8; --surface: #FFFFFF; --line: #D8DEE6; --line-2: #B9C2CE;
-  --ink: #141A21; --ink-2: #4A5568; --ink-3: #6B7686;
-  --dark: #111820; --dark-2: #19222C; --dark-line: #2A3542; --dark-ink: #E6EAF0; --dark-ink-2: #9AA6B5;
-  --accent: #C84B11; --accent-2: #A63C0B;
-  --ok: #2E9E6B; --cad-ok: #3DD6A0; --bad: #E5484D; --warn: #D99A26;
+  --bg: #F5F6F8; --paper: #FFFFFF; --line: #D8DEE6; --rule: #141A21;
+  --ink: #141A21; --ink-2: #4A5568; --ink-3: #7A8492;
+  --dark: #111820; --dark-2: #18212B; --dark-line: #2A3542; --dark-ink: #E6EAF0; --dark-ink-2: #93A0B0;
+  --accent: #C84B11;
+  --cad-ok: #3DD6A0; --bad: #E5484D; --warn: #D99A26;
+  --display: "Bahnschrift", "DIN Alternate", "DIN Condensed", "Roboto Condensed", "Arial Narrow", system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: ui-monospace, Consolas, monospace;
+  --gut: 132px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
-.mono, code { font-family: var(--mono); font-variant-numeric: tabular-nums; }
-a { color: var(--accent); }
-.w { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
-.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-h1 { font: 650 46px/1.08 var(--sans); letter-spacing: -0.022em; margin: 0 0 18px; }
-h2 { font: 650 30px/1.15 var(--sans); letter-spacing: -0.015em; margin: 0 0 10px; }
-h3 { font: 600 17px/1.3 var(--sans); margin: 0 0 6px; }
-p { margin: 0 0 12px; }
-.kicker { font: 600 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
-.sub { color: var(--ink-2); font-size: 18px; max-width: 34em; }
-section { padding: 76px 0; scroll-margin-top: 60px; }
-.sec-head { max-width: 46em; margin-bottom: 34px; }
-.sec-head p { color: var(--ink-2); font-size: 17px; margin: 0; }
-.sec-head p.kicker { color: var(--accent); font: 600 12px var(--mono); margin: 0 0 12px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+.w { max-width: 1240px; margin: 0 auto; padding: 0 40px; }
+.ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: square; stroke-linejoin: miter; }
 
-/* botons */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 46px; padding: 0 20px; border: 1px solid var(--line-2); border-radius: 4px; background: var(--surface); color: var(--ink); font: 600 15px var(--sans); text-decoration: none; white-space: nowrap; transition: background 120ms, border-color 120ms, color 120ms; }
-.btn:hover { border-color: var(--ink-2); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.btn.primary:hover { background: var(--accent-2); border-color: var(--accent-2); }
-.btn.sm { height: 36px; padding: 0 14px; font-size: 14px; }
-.btn:focus-visible, .nav a:focus-visible, .sw label:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* tipografia */
+h1, h2, .num, .quote { font-family: var(--display); font-stretch: 87%; font-weight: 600; letter-spacing: -0.012em; }
+h1 { font-size: 68px; line-height: 0.98; margin: 0 0 26px; max-width: 9.4em; }
+h2 { font-size: 44px; line-height: 1.02; margin: 0; max-width: 14em; }
+h3 { font: 600 18px/1.3 var(--sans); margin: 0 0 6px; letter-spacing: -0.005em; }
+p { margin: 0 0 14px; }
+.lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 30em; margin: 0; }
+.label { font: 500 11.5px/1.3 var(--mono); letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-3); }
 
-/* 1. capçalera */
-.top { position: sticky; top: 0; z-index: 20; background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--line); }
-.top .w { display: flex; align-items: center; gap: 28px; height: 60px; }
-.brand { font: 650 16px var(--sans); letter-spacing: -0.01em; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
-.brand i { width: 18px; height: 18px; border: 2px solid var(--ink); position: relative; flex: none; }
-.brand i::after { content: ''; position: absolute; right: -6px; bottom: -6px; width: 8px; height: 2px; background: var(--accent); transform: rotate(45deg); }
-.pilot { font: 600 10.5px var(--mono); letter-spacing: 0.06em; color: var(--accent); border: 1px solid var(--accent); padding: 2px 7px; border-radius: 2px; white-space: nowrap; }
-.nav { display: flex; gap: 24px; margin-left: auto; }
-.nav a { color: var(--ink-2); text-decoration: none; font-size: 14.5px; font-weight: 500; }
-.nav a:hover { color: var(--ink); }
+/* botons: rectes, sense ombra; l'accent només apareix en passar-hi */
+.btn { display: inline-flex; align-items: center; gap: 12px; height: 50px; padding: 0 22px; border: 1px solid var(--rule); background: transparent; color: var(--ink); font: 600 15.5px var(--sans); text-decoration: none; white-space: nowrap; transition: background 120ms, color 120ms, border-color 120ms; }
+.btn .ic { transition: transform 120ms; }
+.btn:hover .ic { transform: translateX(3px); }
+.btn:hover { background: var(--ink); color: #fff; }
+.btn.primary { background: var(--ink); color: #fff; }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn.sm { height: 38px; padding: 0 16px; font-size: 14px; gap: 8px; }
+.btn:focus-visible, .nav a:focus-visible, a.under:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+a.under { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+a.under:hover { color: var(--accent); }
 
-/* 2. hero */
-.hero { padding: 64px 0 72px; background: var(--surface); border-bottom: 1px solid var(--line); }
-.hero .w { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 52px; align-items: center; }
-.hero .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 28px 0 26px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; color: var(--ink-2); font-size: 14px; }
-.facts li { display: flex; align-items: center; gap: 7px; }
-.facts .ic { width: 16px; height: 16px; color: var(--ok); stroke-width: 2.2; }
+/* 0 · tira de revisió (com la d'un plànol) i 1 · capçalera */
+.rev { background: var(--paper); border-bottom: 1px solid var(--line); font: 500 11px/1 var(--mono); letter-spacing: 0.08em; color: var(--ink-3); }
+.rev .w { display: flex; justify-content: space-between; gap: 24px; height: 30px; align-items: center; white-space: nowrap; overflow: hidden; }
+.rev b { color: var(--accent); font-weight: 500; }
+.top { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.top .w { display: flex; align-items: center; gap: 36px; height: 62px; }
+.brand { font: 600 21px/1 var(--display); font-stretch: 87%; letter-spacing: 0; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+.brand svg { width: 22px; height: 22px; flex: none; }
+.nav { display: flex; gap: 30px; margin-left: auto; }
+.nav a { color: var(--ink); text-decoration: none; font-size: 15px; padding: 4px 0; border-bottom: 1px solid transparent; }
+.nav a:hover { border-bottom-color: var(--ink); }
+
+/* 2 · hero: text a l'esquerra, visor que sobresurt cap avall */
+.hero { background: var(--paper); border-bottom: 1px solid var(--rule); padding: 58px 0 0; }
+.hero .w { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 12fr); gap: 56px; align-items: start; }
+.hero .txt { padding-bottom: 56px; }
+.hero .label { margin: 0 0 22px; display: flex; align-items: center; gap: 12px; }
+.hero .txt .label::before { content: ''; width: 34px; height: 1px; background: var(--accent); }
+.hero .row { display: flex; gap: 12px; flex-wrap: wrap; margin: 34px 0 0; }
+.facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 0; margin: 44px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+.facts li { padding: 12px 26px 0 0; margin-right: 26px; font-size: 14.5px; line-height: 1.35; color: var(--ink); border-right: 1px solid var(--line); }
+.facts li:last-child { border-right: 0; margin-right: 0; padding-right: 0; }
 
 /* visor abans / després: commutador només amb CSS (sense JavaScript) */
-.demo { position: relative; }
+.demo { position: relative; margin-bottom: -44px; }
+.demo .fig { display: flex; justify-content: space-between; gap: 16px; margin: 0 0 9px; }
 .demo input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.sw { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--dark); border-bottom: 0; border-radius: 4px 4px 0 0; overflow: hidden; background: var(--dark-2); }
-.sw label { padding: 11px 12px; text-align: center; font: 600 13px var(--mono); letter-spacing: 0.02em; color: var(--dark-ink-2); cursor: pointer; border-bottom: 2px solid transparent; transition: background 120ms, color 120ms; user-select: none; }
+.sw { display: grid; grid-template-columns: 1fr 1fr; background: var(--dark); border-bottom: 1px solid var(--dark-line); }
+.sw label { padding: 13px 14px 12px; font: 500 12.5px var(--mono); letter-spacing: 0.03em; color: var(--dark-ink-2); cursor: pointer; border-top: 2px solid transparent; transition: color 120ms, background 120ms; user-select: none; display: flex; align-items: center; gap: 9px; }
+.sw label::before { content: ''; width: 9px; height: 9px; border: 1px solid currentColor; flex: none; }
 .sw label + label { border-left: 1px solid var(--dark-line); }
 .sw label:hover { color: var(--dark-ink); }
-#st-brut:checked ~ .sw label[for=st-brut] { background: var(--dark); color: #fff; border-bottom-color: var(--bad); }
-#st-net:checked ~ .sw label[for=st-net] { background: var(--dark); color: #fff; border-bottom-color: var(--cad-ok); }
+#st-brut:checked ~ .sw label[for=st-brut], #st-net:checked ~ .sw label[for=st-net] { color: #fff; background: var(--dark-2); }
+#st-brut:checked ~ .sw label[for=st-brut] { border-top-color: var(--bad); } #st-brut:checked ~ .sw label[for=st-brut]::before { background: var(--bad); border-color: var(--bad); }
+#st-net:checked ~ .sw label[for=st-net] { border-top-color: var(--cad-ok); } #st-net:checked ~ .sw label[for=st-net]::before { background: var(--cad-ok); border-color: var(--cad-ok); }
 #st-brut:focus-visible ~ .sw label[for=st-brut], #st-net:focus-visible ~ .sw label[for=st-net] { outline: 2px solid var(--accent); outline-offset: -2px; }
-.vp { background: var(--dark); border: 1px solid var(--dark); border-radius: 0 0 4px 4px; overflow: hidden; }
+.vp { background: var(--dark); }
 .vp svg { display: block; width: 100%; height: auto; }
-.vp .bar { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; padding: 10px 14px; border-top: 1px solid var(--dark-line); background: var(--dark-2); font: 12.5px var(--mono); color: var(--dark-ink-2); font-variant-numeric: tabular-nums; }
-.vp .bar b { color: var(--dark-ink); font-weight: 600; }
-.vp .bar .st { margin-left: auto; font-weight: 600; white-space: nowrap; }
-.vp .bar .st::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; }
-.vp .bar.brut .st { color: #FF7B7F; } .vp .bar.brut .st::before { background: var(--bad); }
-.vp .bar.net .st { color: #F0B94A; } .vp .bar.net .st::before { background: var(--warn); }
+.vp .bar { display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: baseline; padding: 11px 16px 12px; border-top: 1px solid var(--dark-line); font: 12.5px var(--mono); color: var(--dark-ink-2); font-variant-numeric: tabular-nums; }
+.vp .bar b { color: #fff; font-weight: 500; }
+.vp .bar .st { margin-left: auto; white-space: nowrap; }
+.vp .bar.brut .st { color: #FF8A8E; } .vp .bar.net .st { color: #F2BE55; }
 #st-net:checked ~ .vp .s-brut, #st-brut:checked ~ .vp .s-net { display: none; }
-.cap { margin: 10px 2px 0; font-size: 13px; color: var(--ink-3); }
-/* estils del dibuix */
-.g { stroke: #1D2731; stroke-width: 1; } .gm { stroke: #26323F; stroke-width: 1; }
+.g { stroke: #1B2530; stroke-width: 1; }
 .raw { fill: none; stroke: #C5CEDA; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .dim { fill: none; stroke: #55616F; stroke-width: 1; vector-effect: non-scaling-stroke; }
 .ign { fill: none; stroke: #3B4755; stroke-width: 1; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
-.out { fill: rgba(61, 214, 160, 0.07); stroke: var(--cad-ok); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.out { fill: rgba(61, 214, 160, 0.06); stroke: var(--cad-ok); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
 .hol { fill: var(--dark); stroke: #E6EAF0; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .eb { fill: none; stroke: var(--bad); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .ew { fill: none; stroke: var(--warn); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
 .dupl { stroke: var(--warn); stroke-width: 4; vector-effect: non-scaling-stroke; }
 .t { font: 600 8.6px var(--mono); letter-spacing: 0.02em; }
-.tb { fill: #FF7B7F; } .tw { fill: #F0B94A; } .tg { fill: #6F7C8C; } .tk { fill: #8FE9C7; } .tn { fill: #C5CEDA; font-weight: 400; }
+.tb { fill: #FF8A8E; } .tw { fill: #F2BE55; } .tg { fill: #6F7C8C; } .tk { fill: #8FE9C7; } .tn { fill: #C5CEDA; font-weight: 400; }
 
-/* 3. problema */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.card { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 24px; }
-.card .ic { color: var(--accent); margin-bottom: 14px; width: 26px; height: 26px; }
-.card p { color: var(--ink-2); margin: 0; font-size: 15.5px; }
+/* seccions: columna estreta d'índex a l'esquerra, contingut a la dreta */
+section { padding: 108px 0 100px; scroll-margin-top: 62px; }
+.hero + section { padding-top: 136px; }
+.sec { display: grid; grid-template-columns: var(--gut) minmax(0, 1fr); column-gap: 0; }
+.idx { font: 500 12px/1.5 var(--mono); letter-spacing: 0.08em; color: var(--ink-3); padding-top: 13px; }
+.idx b { display: block; color: var(--ink); font-weight: 500; }
+.head { margin-bottom: 52px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px; align-items: end; }
+.head p { color: var(--ink-2); margin: 0; font-size: 17px; }
+.paper { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
-/* 4. passos */
-.alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--line); border-radius: 4px; background: var(--bg); }
-.step { padding: 28px 26px 30px; border-right: 1px solid var(--line); }
-.step:last-child { border-right: 0; }
-.step .n { font: 600 34px/1 var(--mono); color: var(--line-2); display: block; margin-bottom: 18px; letter-spacing: -0.02em; }
-.step .n b { color: var(--accent); font-weight: 600; }
-.step p { color: var(--ink-2); margin: 0; font-size: 15.5px; }
-.step .out-list { margin: 12px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font: 12.5px var(--mono); color: var(--ink-2); list-style: none; }
-.step .out-list li { padding: 2px 0; }
+/* 3 · el problema: tres xifres */
+.figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; }
+.figs > div { border-top: 1px solid var(--rule); padding-top: 18px; }
+.num { display: block; font-size: 92px; line-height: 0.9; margin: 0 0 22px; letter-spacing: -0.03em; white-space: nowrap; }
+.num small { font: 500 15px var(--mono); letter-spacing: 0.04em; color: var(--ink-3); margin-left: 8px; }
+.num.hot { color: var(--accent); }
+.figs p { color: var(--ink-2); margin: 0; font-size: 16px; }
 
-/* 5. què comprova */
-.checks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-left: 1px solid var(--line); background: var(--surface); }
-.chk { padding: 18px 18px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.chk h3 { font-size: 15.5px; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-.chk h3::before { content: ''; width: 3px; height: 15px; background: var(--warn); flex: none; }
-.chk.b h3::before { background: var(--bad); } .chk.u h3::before { background: var(--ink-3); }
-.chk p { margin: 0 0 9px; color: var(--ink-2); font-size: 14px; line-height: 1.45; }
-.chk code { font-size: 11px; color: var(--ink-3); letter-spacing: 0.01em; overflow-wrap: anywhere; }
-.legend { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 16px; font-size: 13.5px; color: var(--ink-2); }
-.legend span::before { content: ''; display: inline-block; width: 3px; height: 13px; vertical-align: -2px; margin-right: 8px; background: var(--warn); }
-.legend .b::before { background: var(--bad); } .legend .u::before { background: var(--ink-3); }
+/* 4 · com funciona: una línia amb tres estacions */
+.flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px; border-top: 1px solid var(--rule); position: relative; }
+.flow > div { padding-top: 30px; position: relative; }
+.flow > div::before { content: ''; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; background: var(--paper); border: 1px solid var(--rule); }
+.flow > div:first-child::before { background: var(--ink); }
+.flow .st { font: 500 12px var(--mono); letter-spacing: 0.09em; color: var(--accent); display: block; margin-bottom: 14px; }
+.flow h3 { font: 600 27px/1.1 var(--display); font-stretch: 87%; margin-bottom: 10px; }
+.flow p { color: var(--ink-2); font-size: 16px; margin: 0; }
+.flow ul { margin: 18px 0 0; padding: 0; list-style: none; font: 12.5px/1.7 var(--mono); color: var(--ink-2); }
 
-/* 6. sense IA + privacitat  /  7. per a qui */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 30px; }
-.panel .ic { width: 28px; height: 28px; color: var(--accent); margin-bottom: 14px; }
-.panel p { color: var(--ink-2); }
-.panel p:last-child { margin-bottom: 0; }
-.list { margin: 14px 0 0; padding: 0; list-style: none; }
-.list li { display: flex; gap: 11px; padding: 9px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15.5px; }
-.list li:first-child { border-top: 0; }
-.list .ic { width: 18px; height: 18px; margin: 3px 0 0; stroke-width: 2.1; }
-.yes .ic { color: var(--ok); } .no .ic { color: var(--ink-3); }
-.status { margin-top: 18px; border: 1px solid var(--line); border-left: 3px solid var(--accent); background: var(--surface); padding: 16px 20px; color: var(--ink-2); font-size: 15.5px; border-radius: 0 4px 4px 0; }
+/* 5 · què comprova: fitxa tècnica, no targetes */
+.ledger { width: 100%; border-collapse: collapse; }
+.ledger caption { text-align: left; caption-side: top; padding: 0 0 10px; }
+.ledger tr { border-top: 1px solid var(--line); }
+.ledger tbody tr:first-child { border-top: 1px solid var(--rule); }
+.ledger td { padding: 15px 0; vertical-align: baseline; }
+.ledger .m { width: 30px; } .ledger .m i { display: inline-block; width: 9px; height: 9px; border: 1px solid var(--ink-3); }
+.ledger .n { width: 27%; font-weight: 600; padding-right: 24px; }
+.ledger .d { color: var(--ink-2); font-size: 16px; padding-right: 28px; }
+.ledger .c { width: 1%; white-space: nowrap; text-align: right; font: 12px var(--mono); color: var(--ink-3); letter-spacing: 0.02em; }
+.ledger.b .m i { background: var(--bad); border-color: var(--bad); }
+.ledger.a .m i { background: var(--warn); border-color: var(--warn); }
+.ledger + .ledger { margin-top: 50px; }
+.ledger caption .label { color: var(--ink); }
+
+/* 6 · mètode */
+.quote { font-size: 54px; line-height: 1.03; margin: 0 0 56px; max-width: 13.5em; }
+.quote em { font-style: normal; color: var(--accent); }
+.cols2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+.cols2 > div { border-top: 1px solid var(--rule); padding-top: 20px; }
+.cols2 h3 { font-size: 19px; margin-bottom: 10px; }
+.cols2 p { color: var(--ink-2); font-size: 16.5px; }
+.cols2 p:last-child { margin-bottom: 0; }
+
+/* 7 · límits */
+.pm { margin: 0; padding: 0; list-style: none; }
+.pm li { display: grid; grid-template-columns: 30px minmax(0, 1fr); padding: 13px 0; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 16.5px; }
+.pm li:first-child { border-top: 0; padding-top: 4px; }
+.pm .ic { margin-top: 5px; color: var(--ink); }
+.pm.no .ic { color: var(--ink-3); }
+.status { margin: 56px 0 0; padding: 0 0 0 22px; border-left: 2px solid var(--accent); color: var(--ink-2); font-size: 16.5px; max-width: 46em; }
 .status b { color: var(--ink); }
 
-/* 8. conversió */
-.cta { background: var(--dark); color: var(--dark-ink); padding: 72px 0; }
-.cta .w { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 52px; align-items: center; }
-.cta h2 { color: #fff; }
-.cta p { color: var(--dark-ink-2); font-size: 17px; }
-.cta ol { margin: 18px 0 0; padding: 0; list-style: none; counter-reset: c; }
-.cta ol li { counter-increment: c; display: flex; gap: 14px; padding: 9px 0; color: var(--dark-ink); font-size: 15.5px; border-top: 1px solid var(--dark-line); }
-.cta ol li::before { content: '0' counter(c); font: 600 13px var(--mono); color: var(--accent); padding-top: 2px; }
-.contact { background: var(--dark-2); border: 1px solid var(--dark-line); border-radius: 4px; padding: 26px; }
-.contact dl { margin: 0 0 20px; display: grid; grid-template-columns: 92px 1fr; gap: 10px 14px; font-size: 15px; }
-.contact dt { color: var(--dark-ink-2); font: 600 11px var(--mono); letter-spacing: 0.06em; text-transform: uppercase; padding-top: 4px; }
-.contact dd { margin: 0; font-family: var(--mono); color: #fff; word-break: break-word; }
-.contact .btn { width: 100%; margin-top: 10px; }
-.contact .btn.ghost { background: transparent; border-color: #3A4857; color: var(--dark-ink); }
-.contact .btn.ghost:hover { border-color: var(--dark-ink-2); }
-.contact a.link { display: block; margin-top: 16px; text-align: center; color: var(--dark-ink-2); font-size: 14px; }
-footer { background: var(--dark); border-top: 1px solid var(--dark-line); color: #7A8797; font-size: 13px; padding: 20px 0 30px; }
-footer .w { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; }
+/* 8 · pilot: el caixetí del plànol */
+.tblock { border: 2px solid var(--rule); background: var(--paper); display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.tblock .main { padding: 48px 48px 44px; border-right: 1px solid var(--rule); }
+.tblock .main .label { color: var(--accent); margin: 0 0 16px; }
+.tblock h2 { font-size: 46px; margin-bottom: 18px; }
+.tblock .main > p { color: var(--ink-2); max-width: 30em; }
+.tblock ol { margin: 26px 0 0; padding: 0; list-style: none; counter-reset: c; }
+.tblock ol li { counter-increment: c; display: grid; grid-template-columns: 44px minmax(0, 1fr); padding: 11px 0; border-top: 1px solid var(--line); font-size: 16.5px; }
+.tblock ol li::before { content: '0' counter(c); font: 500 12.5px/1.9 var(--mono); color: var(--ink-3); }
+.cells { display: grid; grid-template-columns: 1fr 1fr; align-content: start; }
+.cell { padding: 14px 18px 16px; border-bottom: 1px solid var(--rule); min-width: 0; }
+.cell:nth-child(odd) { border-right: 1px solid var(--rule); }
+.cell.wide { grid-column: 1 / -1; border-right: 0; }
+.cell .label { display: block; margin-bottom: 5px; font-size: 10.5px; }
+.cell span.v { font: 500 15px/1.35 var(--mono); overflow-wrap: anywhere; }
+.cell .big { font: 600 30px/1 var(--display); font-stretch: 87%; }
+.cells .act { grid-column: 1 / -1; padding: 20px 18px 22px; display: grid; gap: 10px; }
+.cells .act .btn { width: 100%; justify-content: space-between; }
+.cells .act a.under { justify-self: start; margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+footer { color: var(--ink-3); font: 12px/1.6 var(--mono); letter-spacing: 0.02em; padding: 26px 0 44px; }
+footer .w { display: flex; justify-content: space-between; gap: 10px 32px; flex-wrap: wrap; }
 
-@media (max-width: 1000px) {
-  h1 { font-size: 36px; } h2 { font-size: 25px; } section { padding: 54px 0; }
-  .hero .w, .cta .w { grid-template-columns: minmax(0, 1fr); gap: 34px; }
-  .cards, .steps, .two { grid-template-columns: minmax(0, 1fr); }
-  .step { border-right: 0; border-bottom: 1px solid var(--line); } .step:last-child { border-bottom: 0; }
-  .checks { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1100px) {
+  :root { --gut: 0px; }
+  h1 { font-size: 52px; } h2, .tblock h2 { font-size: 36px; } .quote { font-size: 40px; } .num { font-size: 72px; }
+  section { padding: 74px 0 68px; } .hero + section { padding-top: 100px; }
+  .sec { grid-template-columns: minmax(0, 1fr); } .idx { padding: 0 0 18px; } .idx b { display: inline; margin-right: 10px; }
+  .hero .w { grid-template-columns: minmax(0, 1fr); gap: 0; } .hero .txt { padding-bottom: 44px; }
+  .head { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 40px; }
+  .figs, .flow, .cols2 { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .flow { border-top: 0; } .flow > div { border-top: 1px solid var(--rule); }
+  .tblock { grid-template-columns: minmax(0, 1fr); } .tblock .main { border-right: 0; border-bottom: 1px solid var(--rule); padding: 34px 26px; }
 }
 @media (max-width: 640px) {
-  .w { padding: 0 18px; } h1 { font-size: 30px; } .sub { font-size: 16.5px; }
-  .nav { display: none; } .top .w { gap: 12px; } .top .btn { margin-left: auto; } .pilot { display: none; }
-  .hero { padding: 36px 0 44px; } .hero .row .btn { width: 100%; }
-  .checks { grid-template-columns: minmax(0, 1fr); }
-  .sw label { font-size: 11.5px; padding: 10px 6px; } .vp .bar { font-size: 11.5px; } .vp .bar .st { margin-left: 0; width: 100%; }
-  .panel, .card { padding: 22px; } .contact dl { grid-template-columns: minmax(0, 1fr); gap: 2px 0; } .contact dd { margin-bottom: 10px; }
+  body { font-size: 16px; } .w { padding: 0 20px; }
+  h1 { font-size: 40px; } h2, .tblock h2 { font-size: 30px; } .quote { font-size: 31px; margin-bottom: 40px; } .num { font-size: 64px; } .lede { font-size: 17px; }
+  .rev .w span:last-child, .nav { display: none; } .top .w { gap: 12px; } .top .btn { margin-left: auto; }
+  .hero { padding-top: 36px; } .hero .row .btn { width: 100%; justify-content: space-between; }
+  .facts { grid-template-columns: minmax(0, 1fr); } .facts li { border-right: 0; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); } .facts li:last-child { border-bottom: 0; }
+  .demo { margin: 0 -20px -36px; } .demo .fig { padding: 0 20px; } .sw label { font-size: 11px; padding: 12px 10px; } .vp .bar { font-size: 11.5px; padding: 10px 12px; } .vp .bar .st { margin-left: 0; width: 100%; }
+  .ledger, .ledger tbody, .ledger tr, .ledger td { display: block; width: auto; } .ledger caption { display: block; }
+  .ledger tr { padding: 14px 0 14px 26px; position: relative; } .ledger td { padding: 0; } .ledger .m { position: absolute; left: 0; top: 16px; } .ledger .c { text-align: left; white-space: normal; margin-top: 6px; } .ledger .d { padding-right: 0; }
+  .cells { grid-template-columns: minmax(0, 1fr); } .cell:nth-child(odd) { border-right: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-@media print { .top { position: static; } .cta, footer, .vp, .sw { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+@media print { .top { position: static; } .vp, .sw { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
 </style>
 </head>
 <body>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-gap" viewBox="0 0 24 24"><path d="M4 20V5h10M20 9v11H9"/><circle cx="17" cy="5" r="2.2"/></symbol>
-  <symbol id="i-dup" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/><path d="M8 5v14M16 5v14" stroke-dasharray="2.5 2.5"/></symbol>
-  <symbol id="i-unit" viewBox="0 0 24 24"><path d="M3 16l13-13 5 5L8 21zM7.500 11.500l2 2M10.500 8.500l2 2M13.500 5.500l2 2"/></symbol>
-  <symbol id="i-cpu" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16l4-6 3 3 4-7"/></symbol>
-  <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3zM3 6l9 7 9-7"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5 3h5l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v5a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v17M6 14l6 6 6-6"/></symbol>
 </svg>
+
+<!-- 0 · tira de revisió -->
+<div class="rev"><div class="w"><span>REV. 0.9 &nbsp;·&nbsp; <b>PROTOTIP · PROGRAMA PILOT</b></span><span>DXF ASCII &nbsp;·&nbsp; TALL 2D &nbsp;·&nbsp; LÀSER / PLASMA / OXITALL / DOLL D'AIGUA</span></div></div>
 
 <!-- 1 · capçalera -->
 <header class="top"><div class="w">
-  <a class="brand" href="#inici"><i></i>[NOM_PRODUCTE]</a>
-  <span class="pilot">PROTOTIP · PROGRAMA PILOT</span>
+  <a class="brand" href="#inici"><svg viewBox="0 0 22 22" aria-hidden="true"><path d="M1 1h16v16H1z" fill="none" stroke="#141A21" stroke-width="2"/><path d="M13 13l8 8" stroke="#C84B11" stroke-width="2"/></svg>[NOM_PRODUCTE]</a>
   <nav class="nav" aria-label="Seccions">
     <a href="#comprova">Què fa</a>
     <a href="#com">Com funciona</a>
     <a href="#limits">Límits</a>
   </nav>
-  <a class="btn primary sm" href="./index.html">Provar la demo</a>
+  <a class="btn primary sm" href="./index.html">Provar la demo<svg class="ic"><use href="#i-arrow"/></svg></a>
 </div></header>
 
 <main id="inici">
 
 <!-- 2 · hero -->
 <div class="hero"><div class="w">
-  <div>
-    <p class="kicker">Validador de DXF per a tall de xapa</p>
+  <div class="txt">
+    <p class="label">Validador de DXF per a tall de xapa</p>
     <h1>Revisa cada DXF abans que aturi el làser o el pressupost</h1>
-    <p class="sub">Detecta escletxes, línies duplicades, forats massa petits i unitats equivocades, i diu on són i quant fan. Sense IA i 100&nbsp;% al navegador.</p>
+    <p class="lede">Detecta escletxes, línies duplicades, forats massa petits i unitats equivocades, i diu on són i quant fan. Sense IA i 100&nbsp;% al navegador.</p>
     <div class="row">
-      <a class="btn primary" href="./index.html">Provar amb un DXF de prova</a>
+      <a class="btn primary" href="./index.html">Provar amb un DXF de prova<svg class="ic"><use href="#i-arrow"/></svg></a>
       <a class="btn" href="#pilot">Demanar pilot gratuït</a>
     </div>
     <ul class="facts">
-      <li><svg class="ic"><use href="#i-check"/></svg>Sense instal·lació</li>
-      <li><svg class="ic"><use href="#i-check"/></svg>El fitxer no surt del PC</li>
-      <li><svg class="ic"><use href="#i-check"/></svg>Resultats deterministes</li>
+      <li>Sense instal·lació</li>
+      <li>El fitxer no surt del PC</li>
+      <li>Resultats deterministes</li>
     </ul>
   </div>
 
   <div class="demo">
+    <p class="fig label"><span>Fig. 1 — el mateix fitxer, abans i després</span><span style="text-transform:none;letter-spacing:0.02em">hero_demo.dxf</span></p>
     <input type="radio" name="estat" id="st-brut" checked>
     <input type="radio" name="estat" id="st-net">
     <div class="sw" role="group" aria-label="Estat del fitxer">
@@ -270,145 +311,166 @@ footer .w { display: flex; justify-content: space-between; gap: 10px 24px; flex-
       <div class="bar brut s-brut"><span><b>1</b> contorn exterior: el marc</span><span>1 escletxa</span><span>1 duplicat</span><span class="st">BLOQUEJAT · 1 bloquejant · 2 avisos</span></div>
       <div class="bar net s-net"><span><b>3</b> peces</span><span><b>4</b> forats</span><span>perímetre <b>1.185,7 mm</b></span><span class="st">VALIDAT AMB AVISOS · 2</span></div>
     </div>
-    <p class="cap">Fitxer de mostra analitzat pel motor real (acer S235 de 3 mm, làser). El forat de Ø 2,00 no es pot «arreglar»: s'avisa i decideix el taller.</p>
   </div>
 </div></div>
 
 <!-- 3 · el problema -->
-<section id="problema"><div class="w">
-  <div class="sec-head">
-    <p class="kicker">El problema</p>
-    <h2>El DXF arriba per correu. I no es pot tallar tal com ve.</h2>
-    <p>Veure-ho són trenta segons. El que costa és escriure al client, esperar la resposta i reprendre la feina.</p>
-  </div>
-  <div class="cards">
-    <div class="card"><svg class="ic"><use href="#i-gap"/></svg><h3>Escletxes que no es veuen</h3><p>Un contorn obert per una dècima sembla tancat a pantalla. El CAM no hi posa entrada de tall i algú ha de buscar on és.</p></div>
-    <div class="card"><svg class="ic"><use href="#i-dup"/></svg><h3>Línies dibuixades dues vegades</h3><p>La màquina hi passa dos cops: més temps, vora cremada i un perímetre que infla el pressupost.</p></div>
-    <div class="card"><svg class="ic"><use href="#i-unit"/></svg><h3>Polzades, o quatre vistes en un fitxer</h3><p>La peça surt 25 vegades més petita, o arriba el plànol sencer amb cotes i caixetí i cal endevinar què s'ha de tallar.</p></div>
+<section id="problema"><div class="w sec">
+  <div class="idx"><b>01</b>El problema</div>
+  <div>
+    <div class="head">
+      <h2>El DXF arriba per correu. I no es pot tallar tal com ve.</h2>
+      <p>Veure-ho són trenta segons. El que costa és escriure al client, esperar la resposta i reprendre la feina.</p>
+    </div>
+    <div class="figs">
+      <div><span class="num hot">0,12<small>mm</small></span><h3>Escletxes que no es veuen</h3><p>Un contorn obert per una dècima sembla tancat a pantalla. El CAM no hi posa entrada de tall i algú ha de buscar on és.</p></div>
+      <div><span class="num">×2</span><h3>Línies dibuixades dues vegades</h3><p>La màquina hi passa dos cops: més temps, vora cremada i un perímetre que infla el pressupost.</p></div>
+      <div><span class="num">×25,4</span><h3>Polzades, o quatre vistes en un fitxer</h3><p>La peça surt 25 vegades més petita, o arriba el plànol sencer amb cotes i caixetí i cal endevinar què s'ha de tallar.</p></div>
+    </div>
   </div>
 </div></section>
 
 <!-- 4 · com funciona -->
-<section id="com" class="alt"><div class="w">
-  <div class="sec-head">
-    <p class="kicker">Com funciona</p>
-    <h2>Tres passos, i cap d'ells surt del navegador</h2>
-  </div>
-  <div class="steps">
-    <div class="step"><span class="n"><b>01</b></span><h3>Arrossegues el DXF</h3><p>Es llegeix dins el mateix navegador. Tries material, gruix i quantitat d'una llista que defineix el taller.</p>
-      <ul class="out-list"><li>LINE · ARC · CIRCLE · LWPOLYLINE</li><li>POLYLINE · SPLINE · ELLIPSE · INSERT</li></ul></div>
-    <div class="step"><span class="n"><b>02</b></span><h3>Detecta i assenyala cada defecte</h3><p>Sobre la peça, amb la regla exacta i la mesura en mil·límetres. Un clic a la llista i la vista s'hi acosta.</p>
-      <ul class="out-list"><li>OPEN_CONTOUR&nbsp;&nbsp;0,120 mm ≤ 0,20 mm</li><li>MIN_HOLE_DIAMETER&nbsp;&nbsp;Ø 2,00 &lt; 3,00 mm</li></ul></div>
-    <div class="step"><span class="n"><b>03</b></span><h3>Aproves correccions i exportes</h3><p>Res es repara d'amagat: cada tancament s'aprova i queda apuntat. Després, el que necessitis.</p>
-      <ul class="out-list"><li>DXF R12 net (TALL / GRAVAT / PLEGAT)</li><li>Fitxa per al pressupost · informe.json</li></ul></div>
+<section id="com" class="paper"><div class="w sec">
+  <div class="idx"><b>02</b>Com funciona</div>
+  <div>
+    <div class="head"><h2>Tres passos, i cap d'ells surt del navegador</h2><p></p></div>
+    <div class="flow">
+      <div><span class="st">01</span><h3>Arrossegues el DXF</h3><p>Es llegeix dins el mateix navegador. Tries material, gruix i quantitat d'una llista que defineix el taller.</p>
+        <ul><li>LINE · ARC · CIRCLE · LWPOLYLINE</li><li>POLYLINE · SPLINE · ELLIPSE · INSERT</li></ul></div>
+      <div><span class="st">02</span><h3>Detecta i assenyala cada defecte</h3><p>Sobre la peça, amb la regla exacta i la mesura en mil·límetres. Un clic a la llista i la vista s'hi acosta.</p>
+        <ul><li>OPEN_CONTOUR &nbsp;0,120 mm ≤ 0,20 mm</li><li>MIN_HOLE_DIAMETER &nbsp;Ø 2,00 &lt; 3,00 mm</li></ul></div>
+      <div><span class="st">03</span><h3>Aproves correccions i exportes</h3><p>Res es repara d'amagat: cada tancament s'aprova i queda apuntat. Després, el que necessitis.</p>
+        <ul><li>DXF R12 net (TALL / GRAVAT / PLEGAT)</li><li>Fitxa per al pressupost · informe.json</li></ul></div>
+    </div>
   </div>
 </div></section>
 
 <!-- 5 · què comprova -->
-<section id="comprova"><div class="w">
-  <div class="sec-head">
-    <p class="kicker">Què comprova exactament</p>
-    <h2>Regles de geometria, amb els llindars del teu taller</h2>
-    <p>Forat mínim, separacions, tolerància de tancament i mida de taula es configuren per màquina, material i gruix.</p>
+<section id="comprova"><div class="w sec">
+  <div class="idx"><b>03</b>Què comprova</div>
+  <div>
+    <div class="head">
+      <h2>Regles de geometria, amb els llindars del teu taller</h2>
+      <p>Forat mínim, separacions, tolerància de tancament i mida de taula es configuren per màquina, material i gruix.</p>
+    </div>
+    <table class="ledger b">
+      <caption><span class="label">Bloqueja la validació</span></caption>
+      <tbody>
+        <tr><td class="m"><i></i></td><td class="n">Contorns oberts</td><td class="d">Escletxes i extrems solts, amb la mida exacta i el punt. Proposa el tancament; tu l'aproves.</td><td class="c">OPEN_CONTOUR</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Creuaments</td><td class="d">Trams que es creuen o contorns que es trepitgen.</td><td class="c">SELF_INTERSECTION</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Mida de taula</td><td class="d">Peces que no hi caben, ni girades ni en diagonal.</td><td class="c">OUT_OF_MACHINE_BOUNDS</td></tr>
+      </tbody>
+    </table>
+    <table class="ledger a">
+      <caption><span class="label">Avisa, i decideix el taller</span></caption>
+      <tbody>
+        <tr><td class="m"><i></i></td><td class="n">Línies duplicades</td><td class="d">Trams idèntics o solapats a mitges, i quants mil·límetres de tall sobren.</td><td class="c">DUPLICATE_SEGMENT</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Unitats</td><td class="d">Fitxers en polzades, en metres o sense unitats declarades. Tries el factor i ho veus a l'instant.</td><td class="c">SUSPICIOUS_UNITS</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Forat mínim</td><td class="d">Forats i retalls massa petits per al gruix triat (k × gruix).</td><td class="c">MIN_HOLE_DIAMETER</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Distància entre talls</td><td class="d">Retalls massa junts entre ells o massa a prop de la vora.</td><td class="c">MIN_FEATURE_SPACING</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Pestanyes i ranures estretes</td><td class="d">Trams enfrontats més junts que el mínim del taller.</td><td class="c">NARROW_WEB_OR_SLOT</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Cantons interiors aguts</td><td class="d">Angles vius sense radi, on el tall es crema o la peça s'esquerda.</td><td class="c">SHARP_INNER_CORNER</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Diverses peces</td><td class="d">Compta les peces del fitxer i dona mides, perímetre i pes de cadascuna.</td><td class="c">MULTIPLE_PARTS_DETECTED</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Marcs, caixetins i capes</td><td class="d">Aparta cotes i text pel nom de la capa i proposa ignorar el marc del plànol.</td><td class="c">TITLE_BLOCK_DETECTED</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Geometria no plana</td><td class="d">Entitats amb cota Z o inclinades: les aplana i avisa.</td><td class="c">Z_FLATTENED · NON_PLANAR_EXTRUSION</td></tr>
+      </tbody>
+    </table>
+    <table class="ledger">
+      <caption><span class="label">Llegeix, mesura i exporta</span></caption>
+      <tbody>
+        <tr><td class="m"><i></i></td><td class="n">Blocs i miralls</td><td class="d">Desplega blocs dins de blocs, girats, escalats o emmirallats, i talla les referències circulars.</td><td class="c">INSERT · MINSERT · BLOCK_CYCLE</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Corbes</td><td class="d">Splines i el·lipses amb tolerància de corda controlada. Si una spline ve incompleta, ho diu.</td><td class="c">SPLINE_FIT_POINTS_ONLY</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Mètriques per pressupostar</td><td class="d">Perímetre de tall, perforacions, àrea neta, pes i mida exterior, per peça i en total.</td><td class="c">informe.json · fitxa de text</td></tr>
+        <tr><td class="m"><i></i></td><td class="n">Exportació DXF R12 neta</td><td class="d">Sense duplicats ni anotacions, amb arcs reals i tres capes: tall, gravat i plegat.</td><td class="c">TALL · GRAVAT · PLEGAT</td></tr>
+      </tbody>
+    </table>
   </div>
-  <div class="checks">
-    <div class="chk b"><h3>Contorns oberts</h3><p>Escletxes i extrems solts, amb la mida exacta i el punt. Proposa el tancament; tu l'aproves.</p><code>OPEN_CONTOUR</code></div>
-    <div class="chk"><h3>Línies duplicades</h3><p>Trams idèntics o solapats a mitges, i quants mil·límetres de tall sobren.</p><code>DUPLICATE_SEGMENT</code></div>
-    <div class="chk b"><h3>Creuaments</h3><p>Trams que es creuen o contorns que es trepitgen.</p><code>SELF_INTERSECTION</code></div>
-    <div class="chk"><h3>Unitats</h3><p>Fitxers en polzades, en metres o sense unitats declarades. Tries el factor i ho veus a l'instant.</p><code>SUSPICIOUS_UNITS</code></div>
-    <div class="chk b"><h3>Mida de taula</h3><p>Peces que no hi caben, ni girades ni en diagonal.</p><code>OUT_OF_MACHINE_BOUNDS</code></div>
-    <div class="chk"><h3>Forat mínim</h3><p>Forats i retalls massa petits per al gruix triat (k × gruix).</p><code>MIN_HOLE_DIAMETER</code></div>
-    <div class="chk"><h3>Distància entre talls</h3><p>Retalls massa junts entre ells o massa a prop de la vora.</p><code>MIN_FEATURE_SPACING</code></div>
-    <div class="chk"><h3>Pestanyes i ranures estretes</h3><p>Trams enfrontats més junts que el mínim del taller.</p><code>NARROW_WEB_OR_SLOT</code></div>
-    <div class="chk"><h3>Cantons interiors aguts</h3><p>Angles vius sense radi, on el tall es crema o la peça s'esquerda.</p><code>SHARP_INNER_CORNER</code></div>
-    <div class="chk"><h3>Diverses peces</h3><p>Compta les peces del fitxer i dona mides, perímetre i pes de cadascuna.</p><code>MULTIPLE_PARTS_DETECTED</code></div>
-    <div class="chk"><h3>Marcs, caixetins i capes</h3><p>Aparta cotes i text pel nom de la capa i proposa ignorar el marc del plànol.</p><code>TITLE_BLOCK_DETECTED</code></div>
-    <div class="chk"><h3>Geometria no plana</h3><p>Entitats amb cota Z o inclinades: les aplana i avisa.</p><code>Z_FLATTENED · NON_PLANAR_EXTRUSION</code></div>
-    <div class="chk u"><h3>Blocs i miralls</h3><p>Desplega blocs dins de blocs, girats, escalats o emmirallats, i talla les referències circulars.</p><code>INSERT · MINSERT · BLOCK_CYCLE</code></div>
-    <div class="chk u"><h3>Corbes</h3><p>Splines i el·lipses amb tolerància de corda controlada. Si una spline ve incompleta, ho diu.</p><code>SPLINE_FIT_POINTS_ONLY</code></div>
-    <div class="chk u"><h3>Mètriques per pressupostar</h3><p>Perímetre de tall, perforacions, àrea neta, pes i mida exterior, per peça i en total.</p><code>informe.json · fitxa de text</code></div>
-    <div class="chk u"><h3>Exportació DXF R12 neta</h3><p>Sense duplicats ni anotacions, amb arcs reals i tres capes: tall, gravat i plegat.</p><code>TALL · GRAVAT · PLEGAT</code></div>
-  </div>
-  <div class="legend"><span class="b">Bloqueja la validació</span><span>Avisa i decideix el taller</span><span class="u">Lectura, mesura i exportació</span></div>
 </div></section>
 
 <!-- 6 · sense IA + privacitat -->
-<section id="metode" class="alt"><div class="w">
-  <div class="two">
-    <div class="panel">
-      <svg class="ic"><use href="#i-cpu"/></svg>
-      <h2 style="font-size:24px">Mesura exacta, no probabilística</h2>
-      <p>Un forat de 2 mm en xapa de 3 és una resta, no una opinió. El programa no s'inventa un radi ni confon mil·límetres amb polzades.</p>
-      <p>El mateix fitxer dona sempre el mateix resultat, i cada avís es pot comprovar amb un peu de rei. Per això no porta intel·ligència artificial.</p>
-    </div>
-    <div class="panel">
-      <svg class="ic"><use href="#i-lock"/></svg>
-      <h2 style="font-size:24px">El plànol del client no puja a cap servidor</h2>
-      <p>Tot el càlcul passa al navegador de l'ordinador. No hi ha núvol, ni compte, ni còpia enlloc: ideal per a peces confidencials.</p>
-      <p>Ho pots comprovar tu mateix: obre la demo, desconnecta la xarxa i segueix funcionant.</p>
+<section id="metode" class="paper"><div class="w sec">
+  <div class="idx"><b>04</b>Mètode</div>
+  <div>
+    <p class="quote">Un forat de 2 mm en xapa de 3 és <em>una resta</em>, no una opinió.</p>
+    <div class="cols2">
+      <div>
+        <h3>Mesura exacta, no probabilística</h3>
+        <p>El programa no s'inventa un radi ni confon mil·límetres amb polzades. El mateix fitxer dona sempre el mateix resultat, i cada avís es pot comprovar amb un peu de rei.</p>
+        <p>Per això no porta intel·ligència artificial.</p>
+      </div>
+      <div>
+        <h3>El plànol del client no puja a cap servidor</h3>
+        <p>Tot el càlcul passa al navegador de l'ordinador. No hi ha núvol, ni compte, ni còpia enlloc: ideal per a peces confidencials.</p>
+        <p>Ho pots comprovar tu mateix: obre la demo, desconnecta la xarxa i segueix funcionant.</p>
+      </div>
     </div>
   </div>
 </div></section>
 
 <!-- 7 · per a qui / què no fa -->
-<section id="limits"><div class="w">
-  <div class="sec-head">
-    <p class="kicker">Límits</p>
-    <h2>Perquè ningú s'endugui una falsa expectativa</h2>
-  </div>
-  <div class="two">
-    <div class="panel">
-      <h3>Per a qui és</h3>
-      <ul class="list yes">
-        <li><svg class="ic"><use href="#i-check"/></svg><span>Tallers de tall 2D de xapa: làser, plasma, oxitall i doll d'aigua.</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span>Que reben DXF de clients per fer pressupost i en perden temps revisant-los.</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span>Fitxers DXF en format ASCII, de qualsevol CAD.</span></li>
-        <li><svg class="ic"><use href="#i-check"/></svg><span>Que volen posar els seus propis mínims, no uns de genèrics.</span></li>
-      </ul>
+<section id="limits"><div class="w sec">
+  <div class="idx"><b>05</b>Límits</div>
+  <div>
+    <div class="head"><h2>Perquè ningú s'endugui una falsa expectativa</h2><p></p></div>
+    <div class="cols2">
+      <div>
+        <h3>Per a qui és</h3>
+        <ul class="pm">
+          <li><svg class="ic"><use href="#i-plus"/></svg><span>Tallers de tall 2D de xapa: làser, plasma, oxitall i doll d'aigua.</span></li>
+          <li><svg class="ic"><use href="#i-plus"/></svg><span>Que reben DXF de clients per fer pressupost i en perden temps revisant-los.</span></li>
+          <li><svg class="ic"><use href="#i-plus"/></svg><span>Fitxers DXF en format ASCII, de qualsevol CAD.</span></li>
+          <li><svg class="ic"><use href="#i-plus"/></svg><span>Que volen posar els seus propis mínims, no uns de genèrics.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Què no fa</h3>
+        <ul class="pm no">
+          <li><svg class="ic"><use href="#i-minus"/></svg><span>No substitueix Lantek, SigmaNEST ni el programari de la màquina: ni niat, ni entrades de tall, ni programa.</span></li>
+          <li><svg class="ic"><use href="#i-minus"/></svg><span>No llegeix DWG, STEP, PDF ni peces 3D. Ho detecta i ho passa a revisió manual.</span></li>
+          <li><svg class="ic"><use href="#i-minus"/></svg><span>No tanca preus vinculants. Com a molt, una forquilla orientativa que revisa el taller.</span></li>
+          <li><svg class="ic"><use href="#i-minus"/></svg><span>No valida el plegat: només marca les línies de plec i en dona la longitud.</span></li>
+        </ul>
+      </div>
     </div>
-    <div class="panel">
-      <h3>Què no fa</h3>
-      <ul class="list no">
-        <li><svg class="ic"><use href="#i-x"/></svg><span>No substitueix Lantek, SigmaNEST ni el programari de la màquina: ni niat, ni entrades de tall, ni programa.</span></li>
-        <li><svg class="ic"><use href="#i-x"/></svg><span>No llegeix DWG, STEP, PDF ni peces 3D. Ho detecta i ho passa a revisió manual.</span></li>
-        <li><svg class="ic"><use href="#i-x"/></svg><span>No tanca preus vinculants. Com a molt, una forquilla orientativa que revisa el taller.</span></li>
-        <li><svg class="ic"><use href="#i-x"/></svg><span>No valida el plegat: només marca les línies de plec i en dona la longitud.</span></li>
-      </ul>
+    <p class="status"><b>És una eina en fase pilot.</b> Funciona amb bateries de fitxers de prova i la sortida s'ha verificat amb un lector de DXF independent, però encara no s'ha provat amb fitxers reals de tallers. No hi ha clients ni xifres d'estalvi per ensenyar: és el que volem mesurar ara.</p>
+  </div>
+</div></section>
+
+<!-- 8 · conversió: el caixetí -->
+<section id="pilot" style="padding-top:0"><div class="w">
+  <div class="tblock">
+    <div class="main">
+      <p class="label">Pilot de 30 dies, sense cost</p>
+      <h2>Posa'l a prova amb 3–5 DXF reals del teu taller</h2>
+      <p>Busquem tres o quatre tallers que ens en diguin la veritat. Sense permanència ni compromís de compra.</p>
+      <ol>
+        <li>Ens passes uns quants DXF que us hagin donat feina, sense dades del client.</li>
+        <li>Ajustem els llindars a la teva màquina. Uns 20 minuts.</li>
+        <li>Al cap d'un mes ens dius què encerta, què falla i si estalvia temps.</li>
+      </ol>
+    </div>
+    <div class="cells">
+      <div class="cell"><span class="label">Durada</span><span class="big">30 dies</span></div>
+      <div class="cell"><span class="label">Cost</span><span class="big">0 €</span></div>
+      <div class="cell"><span class="label">Contacte</span><span class="v">[NOM_REMITENT]</span></div>
+      <div class="cell"><span class="label">Empresa</span><span class="v">[EMPRESA]</span></div>
+      <div class="cell wide"><span class="label">Correu</span><span class="v">[CORREU]</span></div>
+      <div class="cell wide"><span class="label">Telèfon</span><span class="v">[TELEFON]</span></div>
+      <div class="act">
+        <a class="btn primary" href="mailto:[CORREU]?subject=Pilot%20del%20validador%20de%20DXF">Escriure per demanar el pilot<svg class="ic"><use href="#i-mail"/></svg></a>
+        <a class="btn" href="tel:[TELEFON]">Trucar al [TELEFON]<svg class="ic"><use href="#i-tel"/></svg></a>
+        <a class="under" href="./index.html">O prova primer la demo, sense donar cap dada</a>
+      </div>
     </div>
   </div>
-  <p class="status"><b>És una eina en fase pilot.</b> Funciona amb bateries de fitxers de prova i la sortida s'ha verificat amb un lector de DXF independent, però encara no s'ha provat amb fitxers reals de tallers. No hi ha clients ni xifres d'estalvi per ensenyar: és el que volem mesurar ara.</p>
 </div></section>
 
 </main>
 
-<!-- 8 · conversió -->
-<div class="cta" id="pilot"><div class="w">
-  <div>
-    <p class="kicker">Pilot de 30 dies, sense cost</p>
-    <h2>Posa'l a prova amb 3–5 DXF reals del teu taller</h2>
-    <p>Busquem tres o quatre tallers que ens en diguin la veritat. Sense permanència ni compromís de compra.</p>
-    <ol>
-      <li>Ens passes uns quants DXF que us hagin donat feina, sense dades del client.</li>
-      <li>Ajustem els llindars a la teva màquina. Uns 20 minuts.</li>
-      <li>Al cap d'un mes ens dius què encerta, què falla i si estalvia temps.</li>
-    </ol>
-  </div>
-  <div class="contact">
-    <dl>
-      <dt>Contacte</dt><dd>[NOM_REMITENT]</dd>
-      <dt>Empresa</dt><dd>[EMPRESA]</dd>
-      <dt>Correu</dt><dd>[CORREU]</dd>
-      <dt>Telèfon</dt><dd>[TELEFON]</dd>
-    </dl>
-    <a class="btn primary" href="mailto:[CORREU]?subject=Pilot%20del%20validador%20de%20DXF">Escriure per demanar el pilot</a>
-    <a class="btn ghost" href="tel:[TELEFON]">Trucar al [TELEFON]</a>
-    <a class="link" href="./index.html">O prova primer la demo, sense donar cap dada</a>
-  </div>
-</div></div>
-
 <footer><div class="w">
-  <span>[NOM_PRODUCTE] · [EMPRESA] · eina en fase pilot</span>
-  <span>Aquesta pàgina no fa servir galetes, analítica ni cap recurs extern. Els fitxers que proveu a la demo no s'envien enlloc.</span>
+  <span>[NOM_PRODUCTE] · [EMPRESA] · EINA EN FASE PILOT</span>
+  <span>Sense galetes, analítica ni recursos externs. Els fitxers que proveu a la demo no s'envien enlloc.</span>
 </div></footer>
 
 </body>
