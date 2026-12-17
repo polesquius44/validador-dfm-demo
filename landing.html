@@ -147,6 +147,10 @@ section { padding: 108px 0 100px; scroll-margin-top: 62px; }
 .ledger.b .m i { background: var(--bad); border-color: var(--bad); }
 .ledger.a .m i { background: var(--warn); border-color: var(--warn); }
 .ledger + .ledger { margin-top: 50px; }
+.ledger tr.zero .m i { background: var(--accent); border-color: var(--accent); } .ledger tr.zero .n, .ledger tr.zero .c { color: var(--accent); }
+.note-autor { margin-top: 64px; max-width: 40em; border-top: 1px solid var(--rule); padding-top: 20px; }
+.note-autor p { font-size: 18px; line-height: 1.55; color: var(--ink); } .note-autor .label { font-size: 11.5px; color: var(--ink-3); margin-bottom: 14px; }
+.note-autor .sign { margin: 26px 0 0; font: 600 20px/1.2 var(--display); letter-spacing: 0.01em; } .note-autor .sign span { display: block; font: 500 12px/1.6 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 .ledger caption .label { color: var(--ink); }
 
 /* 6 · mètode */
@@ -227,7 +231,7 @@ footer .w { display: flex; justify-content: space-between; gap: 10px 32px; flex-
 </svg>
 
 <!-- 0 · tira de revisió -->
-<div class="rev"><div class="w"><span>REV. 0.9 &nbsp;·&nbsp; <b>PROTOTIP · PROGRAMA PILOT</b></span><span>DXF ASCII &nbsp;·&nbsp; TALL 2D &nbsp;·&nbsp; LÀSER / PLASMA / OXITALL / DOLL D'AIGUA</span></div></div>
+<div class="rev"><div class="w"><span>REV. 0.9 &nbsp;·&nbsp; <b>PROTOTIP · PROGRAMA PILOT</b></span><span>DXF · SVG &nbsp;·&nbsp; TALL 2D &nbsp;·&nbsp; LÀSER / PLASMA / OXITALL / DOLL D'AIGUA</span></div></div>
 
 <!-- 1 · capçalera -->
 <header class="top"><div class="w">
@@ -246,8 +250,8 @@ footer .w { display: flex; justify-content: space-between; gap: 10px 32px; flex-
 <div class="hero"><div class="w">
   <div class="txt">
     <p class="label">Validador de DXF per a tall de xapa</p>
-    <h1>Revisa cada DXF abans que aturi el làser o el pressupost</h1>
-    <p class="lede">Detecta escletxes, línies duplicades, forats massa petits i unitats equivocades, i diu on són i quant fan. Sense IA i 100&nbsp;% al navegador.</p>
+    <h1>El DXF del client, revisat abans que arribi a la màquina</h1>
+    <p class="lede">Et diu on és l'escletxa, quina línia està dibuixada dues vegades, quin forat no sortirà amb aquest gruix i si el fitxer ve en polzades. Amb la mesura al costat, en mil·límetres. Sense IA i sense pujar res enlloc.</p>
     <div class="row">
       <a class="btn primary" href="./index.html">Provar amb un DXF de prova<svg class="ic"><use href="#i-arrow"/></svg></a>
       <a class="btn" href="#pilot">Demanar pilot gratuït</a>
@@ -336,7 +340,7 @@ footer .w { display: flex; justify-content: space-between; gap: 10px 32px; flex-
   <div>
     <div class="head"><h2>Tres passos, i cap d'ells surt del navegador</h2><p></p></div>
     <div class="flow">
-      <div><span class="st">01</span><h3>Arrossegues el DXF</h3><p>Es llegeix dins el mateix navegador. Tries material, gruix i quantitat d'una llista que defineix el taller.</p>
+      <div><span class="st">01</span><h3>Arrossegues el fitxer</h3><p>DXF o SVG. Es llegeix dins el mateix navegador. Tries material, gruix i quantitat d'una llista que defineix el taller.</p>
         <ul><li>LINE · ARC · CIRCLE · LWPOLYLINE</li><li>POLYLINE · SPLINE · ELLIPSE · INSERT</li></ul></div>
       <div><span class="st">02</span><h3>Detecta i assenyala cada defecte</h3><p>Sobre la peça, amb la regla exacta i la mesura en mil·límetres. Un clic a la llista i la vista s'hi acosta.</p>
         <ul><li>OPEN_CONTOUR &nbsp;0,120 mm ≤ 0,20 mm</li><li>MIN_HOLE_DIAMETER &nbsp;Ø 2,00 &lt; 3,00 mm</li></ul></div>
@@ -397,11 +401,11 @@ footer .w { display: flex; justify-content: space-between; gap: 10px 32px; flex-
       <div>
         <h3>Mesura exacta, no probabilística</h3>
         <p>El programa no s'inventa un radi ni confon mil·límetres amb polzades. El mateix fitxer dona sempre el mateix resultat, i cada avís es pot comprovar amb un peu de rei.</p>
-        <p>Per això no porta intel·ligència artificial.</p>
+        <p>Per això no porta intel·ligència artificial: en un taller, «probablement està bé» no serveix.</p>
       </div>
       <div>
         <h3>El plànol del client no puja a cap servidor</h3>
-        <p>Tot el càlcul passa al navegador de l'ordinador. No hi ha núvol, ni compte, ni còpia enlloc: ideal per a peces confidencials.</p>
+        <p>Tot el càlcul passa al navegador de l'ordinador. No hi ha núvol, ni compte, ni còpia enlloc. Si el client t'ha fet signar confidencialitat, no l'estàs trencant.</p>
         <p>Ho pots comprovar tu mateix: obre la demo, desconnecta la xarxa i segueix funcionant.</p>
       </div>
     </div>
@@ -419,7 +423,7 @@ footer .w { display: flex; justify-content: space-between; gap: 10px 32px; flex-
         <ul class="pm">
           <li><svg class="ic"><use href="#i-plus"/></svg><span>Tallers de tall 2D de xapa: làser, plasma, oxitall i doll d'aigua.</span></li>
           <li><svg class="ic"><use href="#i-plus"/></svg><span>Que reben DXF de clients per fer pressupost i en perden temps revisant-los.</span></li>
-          <li><svg class="ic"><use href="#i-plus"/></svg><span>Fitxers DXF en format ASCII, de qualsevol CAD.</span></li>
+          <li><svg class="ic"><use href="#i-plus"/></svg><span>Fitxers DXF (ASCII o binari) i SVG, de qualsevol CAD o programa de dibuix.</span></li>
           <li><svg class="ic"><use href="#i-plus"/></svg><span>Que volen posar els seus propis mínims, no uns de genèrics.</span></li>
         </ul>
       </div>
@@ -437,8 +441,31 @@ footer .w { display: flex; justify-content: space-between; gap: 10px 32px; flex-
   </div>
 </div></section>
 
+<!-- 7b · quadern de proves i nota de qui l'ha fet -->
+<section id="proves" class="paper"><div class="w sec">
+ <div class="idx"><b>06</b>Proves</div>
+ <div>
+ <div class="head"><h2>El que s'ha mesurat fins ara, i el que no</h2><p>Sense arrodonir a favor. La darrera fila és la que importa.</p></div>
+ <table class="ledger">
+ <tbody>
+ <tr><td class="m"><i></i></td><td class="n">Àrea i perímetre</td><td class="d">300 peces generades amb àrea coneguda, cadascuna girada, escalada, emmirallada, partida en trossos i passada a polzades. El resultat no es mou.</td><td class="c">2.700 anàlisis</td></tr>
+ <tr><td class="m"><i></i></td><td class="n">Llindars</td><td class="d">Cada regla provada just per sota i just per sobre del límit: un forat de 2,999 s'avisa, un de 3,000 no.</td><td class="c">±0,001 mm</td></tr>
+ <tr><td class="m"><i></i></td><td class="n">Fitxers trencats</td><td class="d">DXF tallats, amb línies esborrades o números absurds. Ni es penja ni dona una mesura inventada.</td><td class="c">3.000 fitxers</td></tr>
+ <tr><td class="m"><i></i></td><td class="n">DXF exportat</td><td class="d">El fitxer net es torna a llegir amb un lector de DXF aliè al programa i ha de donar la mateixa peça.</td><td class="c">75 fitxers</td></tr>
+ <tr class="zero"><td class="m"><i></i></td><td class="n">Fitxers reals de taller</td><td class="d">Encara cap. Tot l'anterior són fitxers fets expressament per provar. Per això existeix el pilot.</td><td class="c">0 fitxers</td></tr>
+ </tbody>
+ </table>
+ <div class="note-autor">
+ <p class="label">Nota de qui l'ha fet</p>
+ <p>No et diré que t'estalviarà un tant per cent de res, perquè no ho sé. El que sí que sé és què fa el programa amb cada fitxer: cada avís és una mesura que pots repetir amb el peu de rei. L'escletxa fa 0,12&nbsp;mm; el forat fa 2 i el mínim és 3.</p>
+ <p>Busco tres o quatre tècnics que el vulguin posar a prova de veritat: que hi passin els DXF que més mal de cap els han donat i em diguin, sense embuts, on s'equivoca. Si en trobes un que el programa llegeix malament, envia-me'l. Aquest és el fitxer que més m'interessa.</p>
+ <p class="sign">[NOM_REMITENT]<span>[EMPRESA]</span></p>
+ </div>
+ </div>
+</div></section>
+
 <!-- 8 · conversió: el caixetí -->
-<section id="pilot" style="padding-top:0"><div class="w">
+<section id="pilot"><div class="w">
   <div class="tblock">
     <div class="main">
       <p class="label">Pilot de 30 dies, sense cost</p>

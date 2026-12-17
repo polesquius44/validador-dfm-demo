@@ -51,6 +51,10 @@ button, select, input, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 body.mode-client .taller-only { display: none !important; }
 body.mode-taller .client-only { display: none !important; }
+body.mode-client .issue .code { display: none; }
+.guide { margin: 10px; padding: 10px 12px; border: 1px solid var(--line); border-left: 3px solid var(--text-3); }
+.guide.ok { border-left-color: var(--ok); background: var(--ok-bg); } .guide.warn { border-left-color: var(--warning); background: var(--warning-bg); } .guide.bad { border-left-color: var(--blocking); background: var(--blocking-bg); }
+.guide b { display: block; font-weight: 600; margin-bottom: 2px; } .guide small { color: var(--text-2); display: block; } .guide .btn { margin-top: 8px; }
 body.lock-client .seg, body.lock-client .taller-only { display: none !important; }
 
 /* ---- controls ---- */
@@ -258,9 +262,9 @@ tr.case td { background: var(--chrome); font-weight: 600; }
   </div>
   <span class="sep"></span>
   <select id="machineSel" title="Perfil de màquina actiu"></select>
-  <button class="btn" id="btnOpen" title="Obrir un fitxer DXF (també es pot arrossegar al llenç)"><svg class="ic s"><use href="#i-open"/></svg>Obrir DXF</button>
-  <select id="sampleSel" title="Carregar DXF de prova"></select>
-  <input type="file" id="fileInput" accept=".dxf,.DXF,.pdf,.png,.jpg,.jpeg,.dwg" hidden>
+  <button class="btn" id="btnOpen" title="Obrir un fitxer DXF o SVG (també es pot arrossegar al llenç)"><svg class="ic s"><use href="#i-open"/></svg>Obrir fitxer</button>
+  <select id="sampleSel" class="taller-only" title="Carregar fitxer de prova"></select>
+  <input type="file" id="fileInput" accept=".dxf,.DXF,.svg,.SVG,.pdf,.png,.jpg,.jpeg,.dwg" hidden>
   <span class="grow"></span>
   <button class="btn ghost taller-only" id="btnTest" title="Executar auto-test del motor"><svg class="ic s"><use href="#i-play"/></svg>Auto-test</button>
   <button class="btn ghost taller-only" id="btnConfig" title="Editar config_taller.json"><svg class="ic s"><use href="#i-braces"/></svg>Config JSON</button>
@@ -270,18 +274,18 @@ tr.case td { background: var(--chrome); font-weight: 600; }
 <main class="work">
   <nav class="tools" aria-label="Eines del visor">
     <button class="tool" data-tool="select" aria-pressed="true" title="Seleccionar (V / Esc)"><svg class="ic"><use href="#i-select"/></svg></button>
-    <button class="tool" data-tool="pan" aria-pressed="false" title="Moure · pan (H, o Espai + arrossegar)"><svg class="ic"><use href="#i-pan"/></svg></button>
+    <button class="tool taller-only" data-tool="pan" aria-pressed="false" title="Moure · pan (H, o Espai + arrossegar)"><svg class="ic"><use href="#i-pan"/></svg></button>
     <button class="tool" id="toolFit" title="Encaixar (F)"><svg class="ic"><use href="#i-fit"/></svg></button>
-    <hr>
-    <button class="tool" data-tool="crop" aria-pressed="false" title="Retallar zona a validar (C)"><svg class="ic"><use href="#i-crop"/></svg></button>
+    <hr class="taller-only">
+    <button class="tool taller-only" data-tool="crop" aria-pressed="false" title="Retallar zona a validar (C)"><svg class="ic"><use href="#i-crop"/></svg></button>
     <button class="tool" data-tool="measure" aria-pressed="false" title="Mesurar entre 2 punts (R)"><svg class="ic"><use href="#i-ruler"/></svg></button>
-    <hr>
-    <button class="tool" id="toolLayers" title="Capes (L)"><svg class="ic"><use href="#i-layers"/></svg></button>
-    <button class="tool" data-toggle="grid" aria-pressed="true" title="Graella (G)"><svg class="ic"><use href="#i-grid"/></svg></button>
-    <button class="tool" data-toggle="table" aria-pressed="true" title="Límits de la taula de màquina (T)"><svg class="ic"><use href="#i-table"/></svg></button>
-    <button class="tool" data-toggle="origin" aria-pressed="true" title="Origen de coordenades (O)"><svg class="ic"><use href="#i-origin"/></svg></button>
-    <button class="tool" data-toggle="crosshair" aria-pressed="false" title="Mira del cursor (X)"><svg class="ic"><use href="#i-cross"/></svg></button>
-    <button class="tool" data-toggle="pins" aria-pressed="true" title="Xinxetes d'avís (P)"><svg class="ic"><use href="#i-pin"/></svg></button>
+    <hr class="taller-only">
+    <button class="tool taller-only" id="toolLayers" title="Capes (L)"><svg class="ic"><use href="#i-layers"/></svg></button>
+    <button class="tool taller-only" data-toggle="grid" aria-pressed="true" title="Graella (G)"><svg class="ic"><use href="#i-grid"/></svg></button>
+    <button class="tool taller-only" data-toggle="table" aria-pressed="true" title="Límits de la taula de màquina (T)"><svg class="ic"><use href="#i-table"/></svg></button>
+    <button class="tool taller-only" data-toggle="origin" aria-pressed="true" title="Origen de coordenades (O)"><svg class="ic"><use href="#i-origin"/></svg></button>
+    <button class="tool taller-only" data-toggle="crosshair" aria-pressed="false" title="Mira del cursor (X)"><svg class="ic"><use href="#i-cross"/></svg></button>
+    <button class="tool taller-only" data-toggle="pins" aria-pressed="true" title="Xinxetes d'avís (P)"><svg class="ic"><use href="#i-pin"/></svg></button>
   </nav>
 
   <section class="stage" id="stage">
@@ -291,8 +295,8 @@ tr.case td { background: var(--chrome); font-weight: 600; }
     <div class="empty" id="empty">
       <h2>Cap fitxer carregat</h2>
       <dl>
-        <dt>Formats</dt><dd>.dxf ASCII, R12–R2018</dd>
-        <dt>Entitats</dt><dd>LINE ARC CIRCLE LWPOLYLINE POLYLINE SPLINE ELLIPSE INSERT</dd>
+        <dt>Formats</dt><dd>DXF (ASCII o binari) i SVG</dd>
+        <dt class="taller-only">Entitats</dt><dd class="taller-only">LINE ARC CIRCLE LWPOLYLINE POLYLINE SPLINE ELLIPSE INSERT</dd>
         <dt>Taula activa</dt><dd id="emptyTable">—</dd>
         <dt>Privadesa</dt><dd>el fitxer no surt d'aquest navegador</dd>
       </dl>
@@ -319,9 +323,9 @@ tr.case td { background: var(--chrome); font-weight: 600; }
   <span class="xy" id="stXY">X: —  Y: —</span>
   <span id="stZoom">100%</span>
   <span id="stUnits">mm</span>
-  <span id="stSnap">Snap: —</span>
-  <span id="stCount">—</span>
-  <span id="stMs">—</span>
+  <span id="stSnap" class="taller-only">Snap: —</span>
+  <span id="stCount" class="taller-only">—</span>
+  <span id="stMs" class="taller-only">—</span>
   <span id="stState"><i>Sense fitxer</i></span>
 </footer>
 
@@ -883,7 +887,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
   function sniff(input, fileName) {
     const ext = (fileName || '').toLowerCase().split('.').pop();
     let head;
-    if (typeof input === 'string') head = input.slice(0, 64);
+    if (typeof input === 'string') head = input.slice(0, 2048);
     else {
       const b = input;
       if (b.length === 0) return { reasonCode: 'EMPTY_FILE', reason: 'El fitxer és buit (0 bytes).' };
@@ -892,8 +896,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       if (bytesStartWith(b, [0x47, 0x49, 0x46, 0x38])) return { reasonCode: 'RASTER_IMAGE', reason: 'Imatge GIF: no conté camins vectorials.' };
       if (bytesStartWith(b, [0x42, 0x4D]) && ext === 'bmp') return { reasonCode: 'RASTER_IMAGE', reason: 'Imatge BMP: no conté camins vectorials.' };
       if (bytesStartWith(b, [0x50, 0x4B, 0x03, 0x04])) return { reasonCode: 'ARCHIVE', reason: 'Fitxer comprimit (ZIP o derivat). Extraieu-ne el DXF abans de pujar-lo.' };
-      head = asciiPrefix(b, 64);
+      head = asciiPrefix(b, 2048);
     }
+    head = head.replace(/^(\uFEFF|\u00EF\u00BB\u00BF)/, '');
     if (head.length === 0 || /^\s*$/.test(head) && (typeof input === 'string' ? input.trim().length === 0 : false)) {
       return { reasonCode: 'EMPTY_FILE', reason: 'El fitxer és buit.' };
     }
@@ -901,7 +906,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     if (head.startsWith('%PDF')) return { reasonCode: 'PDF', reason: 'PDF: no se\'n poden extreure camins vectorials de manera fiable. Cal el DXF o revisió manual.' };
     if (/^AC10\d\d/.test(head)) return { reasonCode: 'DWG', reason: 'Fitxer DWG (' + head.slice(0, 6) + '): format propietari no llegible al navegador. Exporteu a DXF ASCII.' };
     if (/^ISO-10303-21/.test(head)) return { reasonCode: 'STEP_3D', reason: 'Fitxer STEP (model 3D): cal un desenvolupament 2D en DXF.' };
-    if (/^\s*(<\?xml|<svg)/i.test(head)) return { reasonCode: 'XML_SVG', reason: 'Fitxer SVG/XML: format no admès. Exporteu a DXF ASCII.' };
+    if (/^\s*(<\?xml|<svg|<!DOCTYPE\s+svg)/i.test(head) || /^\s*<!--/.test(head) && /<svg[\s>]/i.test(head)) return { reasonCode: 'XML_SVG', reason: 'Fitxer SVG/XML.' };
     if (['png', 'jpg', 'jpeg', 'gif', 'bmp', 'tif', 'tiff', 'webp'].includes(ext)) return { reasonCode: 'RASTER_IMAGE', reason: 'Imatge de mapa de bits: no conté camins vectorials.' };
     if (ext === 'pdf') return { reasonCode: 'PDF', reason: 'PDF: no se\'n poden extreure camins vectorials de manera fiable.' };
     return null;
@@ -939,6 +944,77 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       values.push(lines[i + 1]);
     }
     return { codes, values, badLines: bad, totalLines: n };
+  }
+
+  /**
+   * DXF binari → els mateixos parells codi/valor que el tokenitzador de text.
+   * Capçalera de 22 bytes; codis de grup d'1 byte (R12 i anteriors, 255 = codi estès de 2 bytes) o de 2 bytes (R13+).
+   * El tipus de cada valor depèn del rang del codi de grup (referència DXF d'Autodesk).
+   */
+  function tokenizeBinary(b) {
+    /* codis d'1 byte: comença per 00 'S' (0/SECTION) o per 255 (codi estès, p. ex. un comentari 999). Si la lectura no quadra, es prova l'altra amplada. */
+    const narrowFirst = b.length > 24 && (b[22] === 255 || b[22] === 0 && b[23] !== 0);
+    const good = t => !t.truncated && t.values.indexOf('SECTION') !== -1;
+    const first = tokenizeBinaryAs(b, !narrowFirst);
+    if (good(first)) return first;
+    const second = tokenizeBinaryAs(b, narrowFirst);
+    return good(second) || second.values.indexOf('SECTION') !== -1 && first.values.indexOf('SECTION') === -1 ? second : first;
+  }
+  function tokenizeBinaryAs(b, wide) {
+    const codes = [], values = [], n = b.length;
+    const dv = new DataView(b.buffer, b.byteOffset, b.byteLength);
+    let i = 22;
+    const kind = c => {
+      if (c < 0) return 'x';
+      if (c <= 9) return 's';
+      if (c <= 59) return 'd';
+      if (c <= 79) return 'i16';
+      if (c <= 99) return c >= 90 ? 'i32' : 'x';
+      if (c <= 109) return 's';
+      if (c <= 149) return 'd';
+      if (c <= 169) return c >= 160 ? 'i64' : 'x';
+      if (c <= 179) return 'i16';
+      if (c <= 239) return c >= 210 ? 'd' : 'x';
+      if (c <= 289) return c >= 270 ? 'i16' : 'x';
+      if (c <= 299) return 'b';
+      if (c <= 309) return 's';
+      if (c <= 319) return 'bin';
+      if (c <= 369) return 's';
+      if (c <= 389) return 'i16';
+      if (c <= 399) return 's';
+      if (c <= 409) return 'i16';
+      if (c <= 419) return 's';
+      if (c <= 429) return 'i32';
+      if (c <= 439) return 's';
+      if (c <= 459) return 'i32';
+      if (c <= 469) return 'd';
+      if (c <= 481) return 's';
+      if (c === 999) return 's';
+      if (c >= 1000 && c <= 1009) return c === 1004 ? 'bin' : 's';
+      if (c >= 1010 && c <= 1059) return 'd';
+      if (c >= 1060 && c <= 1070) return 'i16';
+      if (c === 1071) return 'i32';
+      return 'x';
+    };
+    let truncated = false;
+    while (i < n) {
+      let c;
+      if (wide) { if (i + 2 > n) { truncated = true; break; } c = dv.getInt16(i, true); i += 2; }
+      else { c = b[i++]; if (c === 255) { if (i + 2 > n) { truncated = true; break; } c = dv.getInt16(i, true); i += 2; } }
+      const k = kind(c);
+      let v;
+      if (k === 's') { let j = i; while (j < n && b[j] !== 0) j++; if (j >= n) { truncated = true; break; } v = decodeBytes(b.subarray(i, j)); i = j + 1; }
+      else if (k === 'd') { if (i + 8 > n) { truncated = true; break; } v = String(dv.getFloat64(i, true)); i += 8; }
+      else if (k === 'i16') { if (i + 2 > n) { truncated = true; break; } v = String(dv.getInt16(i, true)); i += 2; }
+      else if (k === 'i32') { if (i + 4 > n) { truncated = true; break; } v = String(dv.getInt32(i, true)); i += 4; }
+      else if (k === 'i64') { if (i + 8 > n) { truncated = true; break; } v = String(dv.getInt32(i, true)); i += 8; }
+      else if (k === 'b') { if (i + 1 > n) { truncated = true; break; } v = String(b[i]); i += 1; }
+      else if (k === 'bin') { if (i + 1 > n) { truncated = true; break; } const len = b[i]; i += 1 + len; if (i > n) { truncated = true; break; } v = ''; }
+      else { truncated = true; break; }                            /* codi de grup fora de la norma: no es pot saber la mida del valor */
+      codes.push(c); values.push(v);
+      if (c === 0 && v === 'EOF') break;
+    }
+    return { codes, values, badLines: 0, totalLines: codes.length * 2, truncated };
   }
 
   const MAX_NAME = 255, MAX_TEXT = 2000;      /* el DXF limita els noms de símbol a 255 caràcters */
@@ -1149,17 +1225,28 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     };
 
     if (input instanceof ArrayBuffer) input = new Uint8Array(input);
+    if (input && typeof input !== 'string' && input.length >= 2 && (input[0] === 0xFF && input[1] === 0xFE || input[0] === 0xFE && input[1] === 0xFF)) {
+      /* UTF-16 amb BOM (alguns exportadors de Windows): es converteix a text abans de res */
+      try { input = new TextDecoder(input[0] === 0xFF ? 'utf-16le' : 'utf-16be').decode(input.subarray(2)); } catch (e) { /* es tracta com a bytes */ }
+    }
     if (input === null || input === undefined) return fail('EMPTY_FILE', 'No s\'ha rebut cap contingut.');
     result.sizeBytes = input.length;
     const sn = sniff(input, fileName);
-    if (sn) return fail(sn.reasonCode, sn.reason);
-    const text = typeof input === 'string' ? input : decodeBytes(input);
-    if (text.trim().length === 0) return fail('EMPTY_FILE', 'El fitxer és buit.');
-    if (text.indexOf('\u0000') !== -1 && text.indexOf('SECTION') === -1) {
+    let binTk = null;
+    if (sn && sn.reasonCode === 'XML_SVG' && DFM.SvgImporter) return DFM.SvgImporter.parse(typeof input === 'string' ? input : decodeBytes(input), fileName, input.length);
+    if (sn && sn.reasonCode === 'BINARY_DXF' && typeof input !== 'string') {
+      binTk = tokenizeBinary(input);
+      if (binTk.codes.length < 4) return fail('BINARY_DXF', 'DXF binari buit o il·legible. Torneu-lo a exportar com a DXF ASCII (R12–R2018).');
+      result.sourceFormat = 'dxf-binary';
+      if (binTk.truncated) result.warnings.push({ code: 'MALFORMED_PAIRS', message: 'El DXF binari s\'acaba abans d\'hora o conté un codi de grup desconegut: s\'ha llegit fins on ha estat possible.' });
+    } else if (sn) return fail(sn.reasonCode, sn.reason);
+    const text = binTk ? '' : typeof input === 'string' ? input : decodeBytes(input);
+    if (!binTk && text.trim().length === 0) return fail('EMPTY_FILE', 'El fitxer és buit.');
+    if (!binTk && text.indexOf('\u0000') !== -1 && text.indexOf('SECTION') === -1) {
       return fail('NOT_DXF', 'Contingut binari no reconegut: no és un DXF ASCII.');
     }
 
-    const tk = tokenize(text);
+    const tk = binTk || tokenize(text);
     const codes = tk.codes, values = tk.values, n = codes.length;
     if (n < 2) return fail('NOT_DXF', 'El fitxer no té estructura de parells codi/valor de DXF ASCII.');
     if (tk.badLines > 0) {
@@ -1309,7 +1396,338 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     return result;
   }
 
-  DFM.DxfParser = { parse, sniff, aciToRgb, classify, CUT_TYPES, ANNOT_TYPES, UNSUPPORTED_3D };
+  DFM.DxfParser = { parse, sniff, tokenizeBinary, aciToRgb, classify, CUT_TYPES, ANNOT_TYPES, UNSUPPORTED_3D };
+})(DFM);
+
+/* ==========================================================================
+ * SvgImporter — llegeix un SVG i el converteix al mateix model d'entitats que el DxfParser
+ * (LINE, CIRCLE, ELLIPSE, LWPOLYLINE amb bulge, SPLINE), de manera que la resta del pipeline no canvia.
+ *
+ * Criteris:
+ *  - Les corbes de Bézier es conserven exactes (una Bézier és una B-spline amb nusos als extrems).
+ *  - Cercles i arcs circulars es conserven exactes si la transformació és una semblança; si no, es discretitzen
+ *    amb una sagita de 0,01 mm.
+ *  - Si l'SVG declara mides físiques (width en mm, cm, in, pt...) l'escala és exacta. Si només té píxels,
+ *    s'assumeixen 96 ppp i es demana confirmació (Illustrator en fa servir 72).
+ *  - L'eix Y s'inverteix perquè la peça es vegi igual que a pantalla. Sense DOM: analitzador XML propi.
+ * ========================================================================== */
+var DFM = globalThis.DFM = globalThis.DFM || {};
+(function (DFM) {
+  'use strict';
+  const Mat = () => DFM.Mat;
+  const TWO_PI = Math.PI * 2;
+  const MAX_NODES = 400000, MAX_ENTITIES = 250000, MAX_USE_DEPTH = 12, FLAT_SAG_MM = 0.01;
+  const UNIT_MM = { mm: 1, cm: 10, in: 25.4, pt: 25.4 / 72, pc: 25.4 / 6, px: 25.4 / 96, '': 25.4 / 96 };
+  const NAMED = { black: [0, 0, 0], white: [255, 255, 255], red: [255, 0, 0], lime: [0, 255, 0], green: [0, 128, 0], blue: [0, 0, 255], yellow: [255, 255, 0], cyan: [0, 255, 255], aqua: [0, 255, 255], magenta: [255, 0, 255], fuchsia: [255, 0, 255], gray: [128, 128, 128], grey: [128, 128, 128], orange: [255, 165, 0], purple: [128, 0, 128], navy: [0, 0, 128], maroon: [128, 0, 0], silver: [192, 192, 192] };
+
+  /* ------------------------------------------------------------- XML -- */
+  const decodeEnt = s => s.replace(/&(#x[0-9a-fA-F]+|#\d+|amp|lt|gt|quot|apos);/g, (m, e) => (e === 'amp' ? '&' : e === 'lt' ? '<' : e === 'gt' ? '>' : e === 'quot' ? '"' : e === 'apos' ? '\'' : (() => { const c = e[1] === 'x' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10); return c > 0 && c < 0x110000 ? String.fromCodePoint(c) : ''; })()));
+  /** Analitzador XML mínim (etiquetes, atributs i text). No resol entitats externes ni DTD: no hi ha cap accés a fitxers ni a xarxa. */
+  function parseXml(text) {
+    const root = { tag: '#root', attrs: {}, children: [], text: '' };
+    const stack = [root];
+    const re = /<!--[\s\S]*?-->|<!\[CDATA\[([\s\S]*?)\]\]>|<\?[\s\S]*?\?>|<![^>]*>|<\/([^\s>]+)\s*>|<([^\s/>!?]+)((?:\s+[^\s=/>]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+))?)*)\s*(\/?)>|([^<]+)/g;
+    let m, nodes = 0, skipped = 0;                                  /* niament màxim de 200 nivells: més avall s'aplana */
+    while ((m = re.exec(text))) {
+      const top = stack[stack.length - 1];
+      if (m[3] !== undefined) {
+        if (++nodes > MAX_NODES) throw new Error('SVG amb massa elements');
+        const el = { tag: m[3].replace(/^.*:/, '').toLowerCase(), attrs: {}, children: [], text: '' };
+        const ar = /([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
+        let a;
+        while ((a = ar.exec(m[4] || ''))) { const v = decodeEnt(a[2] !== undefined ? a[2] : a[3] !== undefined ? a[3] : a[4] || ''); el.attrs[a[1].toLowerCase()] = v; const local = a[1].replace(/^.*:/, '').toLowerCase(); if (!(local in el.attrs)) el.attrs[local] = v; }
+        top.children.push(el);
+        if (!m[5]) { if (stack.length < 200) stack.push(el); else skipped++; }
+      } else if (m[2] !== undefined) {
+        if (skipped) { skipped--; continue; }
+        const tag = m[2].replace(/^.*:/, '').toLowerCase();
+        for (let i = stack.length - 1; i > 0; i--) if (stack[i].tag === tag) { stack.length = i; break; }
+      } else if (m[1] !== undefined) top.text += m[1];
+      else if (m[6] !== undefined) top.text += decodeEnt(m[6]);
+    }
+    return root;
+  }
+  function find(el, tag) { for (const c of el.children) { if (c.tag === tag) return c; const r = find(c, tag); if (r) return r; } return null; }
+
+  /* --------------------------------------------------------- utilitats -- */
+  function parseLength(s) {
+    const m = /^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)\s*([a-z%]*)\s*$/i.exec(String(s === undefined || s === null ? '' : s));
+    if (!m) return null;
+    return { value: parseFloat(m[1]), unit: m[2].toLowerCase() };
+  }
+  const numAttr = (el, name, def) => { const l = parseLength(el.attrs[name]); return l && Number.isFinite(l.value) ? l.value : (def === undefined ? 0 : def); };
+  function parseColor(s) {
+    if (!s) return null;
+    s = String(s).trim().toLowerCase();
+    if (s === 'none' || s === 'transparent') return null;
+    let m;
+    if ((m = /^#([0-9a-f]{3})$/.exec(s))) return [0, 1, 2].map(i => parseInt(m[1][i] + m[1][i], 16));
+    if ((m = /^#([0-9a-f]{6})/.exec(s))) return [0, 2, 4].map(i => parseInt(m[1].slice(i, i + 2), 16));
+    if ((m = /^rgba?\(\s*([\d.]+)(%?)\s*[, ]\s*([\d.]+)%?\s*[, ]\s*([\d.]+)%?/.exec(s))) return [1, 3, 4].map(i => Math.max(0, Math.min(255, Math.round(parseFloat(m[i]) * (m[2] ? 2.55 : 1)))));
+    return NAMED[s] || [0, 0, 0];
+  }
+  function nearestAci(rgb) {
+    let best = 7, bd = Infinity;
+    for (const a of [1, 2, 3, 4, 5, 6, 7, 8, 9]) { const c = DFM.DxfParser.aciToRgb(a), d = (c[0] - rgb[0]) * (c[0] - rgb[0]) + (c[1] - rgb[1]) * (c[1] - rgb[1]) + (c[2] - rgb[2]) * (c[2] - rgb[2]); if (d < bd) { bd = d; best = a; } }
+    if (rgb[0] + rgb[1] + rgb[2] < 60) best = 7;                       /* negre: color 7 (blanc/negre segons el fons) */
+    return best;
+  }
+  function parseTransform(s) {
+    let m = Mat().identity();
+    if (!s) return m;
+    const re = /(matrix|translate|scale|rotate|skewx|skewy)\s*\(([^)]*)\)/gi;
+    let t;
+    while ((t = re.exec(s))) {
+      const a = (t[2].match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g) || []).map(Number);
+      const k = t[1].toLowerCase();
+      let x = null;
+      if (k === 'matrix' && a.length >= 6) x = a.slice(0, 6);
+      else if (k === 'translate') x = [1, 0, 0, 1, a[0] || 0, a[1] || 0];
+      else if (k === 'scale') x = [a[0] === undefined ? 1 : a[0], 0, 0, a[1] === undefined ? (a[0] === undefined ? 1 : a[0]) : a[1], 0, 0];
+      else if (k === 'rotate') { const r = Mat().rotate((a[0] || 0) * Math.PI / 180); x = a.length >= 3 ? Mat().mul(Mat().translate(a[1], a[2]), Mat().mul(r, Mat().translate(-a[1], -a[2]))) : r; }
+      else if (k === 'skewx') x = [1, 0, Math.tan((a[0] || 0) * Math.PI / 180), 1, 0, 0];
+      else if (k === 'skewy') x = [1, Math.tan((a[0] || 0) * Math.PI / 180), 0, 1, 0, 0];
+      if (x && x.every(Number.isFinite)) m = Mat().mul(m, x);
+    }
+    return m;
+  }
+  function styleOf(el) {
+    const st = {};
+    for (const k of ['stroke', 'fill', 'display', 'visibility']) if (el.attrs[k] !== undefined) st[k] = el.attrs[k];
+    if (el.attrs.style) for (const part of el.attrs.style.split(';')) { const i = part.indexOf(':'); if (i > 0) st[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).trim(); }
+    return st;
+  }
+
+  /* ------------------------------------------------------------- parse -- */
+  /**
+   * @param {string} text contingut de l'SVG
+   * @param {string} fileName
+   * @param {number} sizeBytes
+   * @returns {object} mateix format que DxfParser.parse (status 'ok' | 'unsupported')
+   */
+  function parse(text, fileName, sizeBytes) {
+    const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const result = {
+      status: 'ok', reasonCode: null, reason: null, fileName: fileName || '', sourceFormat: 'svg',
+      header: Object.create(null), acadVersion: 'SVG', insUnits: null, measurement: null,
+      layers: Object.create(null), blocks: Object.create(null), entities: [],
+      inventory: { byType: Object.create(null), cut: 0, annotation: 0, insert: 0, minsert: 0, unsupported3d: 0, unknown: 0, paperSpace: 0, inBlocks: 0, total: 0 },
+      warnings: [], sizeBytes: sizeBytes || text.length, parseMs: 0, unitHint: null
+    };
+    const done = () => { result.parseMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0; return result; };
+    const fail = (code, reason) => { result.status = 'unsupported'; result.reasonCode = code; result.reason = reason; return done(); };
+    let root;
+    try { root = parseXml(text); } catch (e) { return fail('SVG_TOO_LARGE', 'L\'SVG té massa elements per analitzar-lo al navegador. Derivar a revisió manual.'); }
+    const svg = find(root, 'svg');
+    if (!svg) return fail('XML_NOT_SVG', 'Fitxer XML sense element <svg>: no és un dibuix vectorial SVG.');
+
+    /* ---- unitats i sistema de coordenades ---- */
+    const vb = (svg.attrs.viewbox || '').match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g);
+    const W = parseLength(svg.attrs.width), H = parseLength(svg.attrs.height);
+    let vbX = 0, vbY = 0, vbW = null, vbH = null;
+    if (vb && vb.length === 4 && +vb[2] > 0 && +vb[3] > 0) { vbX = +vb[0]; vbY = +vb[1]; vbW = +vb[2]; vbH = +vb[3]; }
+    const physical = l => l && l.unit in UNIT_MM && l.unit !== '' && l.unit !== 'px' && l.value > 0;
+    let sx, sy, declared = false, height;
+    if (physical(W) || physical(H)) {
+      declared = true;
+      const wMm = physical(W) ? W.value * UNIT_MM[W.unit] : null, hMm = physical(H) ? H.value * UNIT_MM[H.unit] : null;
+      if (vbW) { sx = wMm !== null ? wMm / vbW : hMm / vbH; sy = hMm !== null ? hMm / vbH : sx; if (Math.abs(sx - sy) < 1e-4 * sx) sy = sx; }
+      else { sx = sy = UNIT_MM.px; }                               /* sense viewBox, la unitat d'usuari és el píxel CSS (1/96 in) */
+      height = vbW ? vbH : (hMm !== null ? hMm / UNIT_MM.px : 0);
+    } else {
+      sx = sy = 1;                                                 /* es conserven les unitats d'usuari; el factor es tria després */
+      height = vbW ? vbH : (H && H.value > 0 ? H.value : 0);
+      result.unitHint = {
+        defaultFactor: UNIT_MM.px,
+        note: 'L\'SVG no declara mides físiques (només píxels): s\'han assumit 96 píxels per polzada. Illustrator en fa servir 72. Comproveu una mida coneguda amb la regla i trieu l\'opció correcta.',
+        candidates: [{ factor: 25.4 / 96, label: '96 ppp (navegadors, Inkscape)' }, { factor: 25.4 / 72, label: '72 ppp (Illustrator)' }, { factor: 25.4 / 90, label: '90 ppp (Inkscape antic)' }, { factor: 1, label: '1 unitat = 1 mm' }]
+      };
+    }
+    if (declared) result.insUnits = 4;
+    /* arrel: unitats d'usuari -> mm (o unitats crues) amb Y cap amunt */
+    const ROOT = [sx, 0, 0, -sy, -vbX * sx, (vbY + height) * sy];
+
+    const ids = Object.create(null);
+    (function index(el) { if (el.attrs.id) ids[el.attrs.id] = el; for (const c of el.children) index(c); })(svg);
+
+    let nextId = 0, hidden = 0, images = 0, flattened = 0, truncated = false;
+    const ensureLayer = (name, rgb) => { if (!result.layers[name]) { const aci = rgb ? nearestAci(rgb) : 7; result.layers[name] = { name, aci, rgb: rgb || DFM.DxfParser.aciToRgb(aci), off: false, frozen: false, lineType: 'CONTINUOUS', trueColor: null }; } };
+    ensureLayer('0');
+    function push(type, cls, ctx, data) {
+      if (result.entities.length >= MAX_ENTITIES) { truncated = true; return; }
+      const rgb = ctx.rgb;
+      ensureLayer(ctx.layer, rgb);
+      const e = Object.assign({ id: ++nextId, type, cls, layer: ctx.layer, color: rgb ? nearestAci(rgb) : 256, trueColor: rgb ? (rgb[0] << 16) | (rgb[1] << 8) | rgb[2] : null, handle: null, lineType: null, paperSpace: false, extrusion: null }, data);
+      result.entities.push(e);
+      const inv = result.inventory; inv.total++; inv.byType[type] = (inv.byType[type] || 0) + 1; if (cls === 'cut') inv.cut++; else inv.annotation++;
+    }
+    const P3 = p => ({ x: p[0], y: p[1], z: 0 });
+    const tp = (T, x, y) => [T[0] * x + T[2] * y + T[4], T[1] * x + T[3] * y + T[5]];
+    const same = (a, b) => Math.abs(a[0] - b[0]) < 1e-12 && Math.abs(a[1] - b[1]) < 1e-12;
+    const fin = (...v) => v.every(Number.isFinite);
+
+    const line = (T, ctx, a, b) => { const p = tp(T, a[0], a[1]), q = tp(T, b[0], b[1]); if (fin(p[0], p[1], q[0], q[1]) && !same(p, q)) push('LINE', 'cut', ctx, { p1: P3(p), p2: P3(q) }); };
+    const bezier = (T, ctx, pts) => {
+      const c = pts.map(p => tp(T, p[0], p[1]));
+      if (!c.every(p => fin(p[0], p[1]))) return;
+      if (c.every(p => same(p, c[0]))) return;
+      const d = pts.length - 1;
+      push('SPLINE', 'cut', ctx, { flags: 8, closed: false, periodic: false, rational: false, degree: d, declaredKnots: 2 * (d + 1), declaredControlPoints: d + 1, declaredFitPoints: 0,
+        knots: Array(d + 1).fill(0).concat(Array(d + 1).fill(1)), weights: [], controlPoints: c.map(P3), fitPoints: [] });
+    };
+    /** Arc d'el·lipse en coordenades locals: centre c, semieixos rx, ry, gir phi, angle inicial th1, escombrat dth. */
+    function arc(T, ctx, cx, cy, rx, ry, phi, th1, dth, forceFlat) {
+      if (!(rx > 0) || !(ry > 0) || !fin(cx, cy, rx, ry, phi, th1, dth) || Math.abs(dth) < 1e-12) return;
+      const cp = Math.cos(phi), sp = Math.sin(phi);
+      const at = th => { const x = rx * Math.cos(th), y = ry * Math.sin(th); return tp(T, cx + cp * x - sp * y, cy + sp * x + cp * y); };
+      const circular = Math.abs(rx - ry) <= 1e-9 * Math.max(rx, ry) && Mat().isSimilarity(T) && !forceFlat;
+      if (circular) {
+        const parts = Math.max(1, Math.ceil(Math.abs(dth) / (Math.PI * 0.9)));
+        const verts = [];
+        for (let k = 0; k < parts; k++) {
+          const a0 = th1 + dth * k / parts, a1 = th1 + dth * (k + 1) / parts, p = at(a0), q = at(a1), mid = at((a0 + a1) / 2);
+          const cross = (q[0] - p[0]) * (mid[1] - p[1]) - (q[1] - p[1]) * (mid[0] - p[0]);
+          verts.push({ x: p[0], y: p[1], bulge: (cross < 0 ? 1 : -1) * Math.tan(Math.abs(dth) / parts / 4) });
+          if (k === parts - 1) verts.push({ x: q[0], y: q[1], bulge: 0 });
+        }
+        push('LWPOLYLINE', 'cut', ctx, { flags: 0, closed: false, elevation: 0, vertices: verts });
+        return;
+      }
+      flattened++;
+      const rMm = Math.max(rx, ry) * Mat().maxScale(T) * (result.unitHint ? result.unitHint.defaultFactor : 1);
+      const step = Math.max(0.004, Math.min(Math.PI / 12, 2 * Math.acos(Math.max(0, 1 - FLAT_SAG_MM / Math.max(rMm, FLAT_SAG_MM)))));
+      const n = Math.min(4000, Math.max(2, Math.ceil(Math.abs(dth) / step)));
+      const verts = [];
+      for (let k = 0; k <= n; k++) { const p = at(th1 + dth * k / n); verts.push({ x: p[0], y: p[1], bulge: 0 }); }
+      const closed = Math.abs(Math.abs(dth) - TWO_PI) < 1e-9;
+      if (closed) verts.pop();
+      push('LWPOLYLINE', 'cut', ctx, { flags: closed ? 1 : 0, closed, elevation: 0, vertices: verts });
+    }
+
+    /* ---- dades de camí (atribut d) ---- */
+    function pathData(T, ctx, d) {
+      let i = 0;
+      const n = d.length;
+      const skip = () => { while (i < n && (d.charCodeAt(i) <= 32 || d[i] === ',')) i++; };
+      const num = () => { skip(); const m = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(d.slice(i, i + 40)); if (!m) return NaN; i += m[0].length; return parseFloat(m[0]); };
+      const flag = () => { skip(); const c = d[i]; if (c === '0' || c === '1') { i++; return c === '1'; } return null; };
+      let cur = [0, 0], start = [0, 0], prevCtl = null, prevCmd = '', cmd = '', guard = 0;
+      while (i < n && guard++ < 2000000 && !truncated) {
+        skip();
+        if (i >= n) break;
+        const ch = d[i];
+        if (/[a-zA-Z]/.test(ch)) { cmd = ch; i++; }
+        else if (!cmd) break;
+        else if (cmd === 'M') cmd = 'L'; else if (cmd === 'm') cmd = 'l';       /* coordenades implícites després d'un moveto */
+        const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
+        const pt = () => { const x = num(), y = num(); return rel ? [cur[0] + x, cur[1] + y] : [x, y]; };
+        if (C === 'Z') { line(T, ctx, cur, start); cur = start.slice(); prevCtl = null; prevCmd = 'Z'; cmd = ''; continue; }
+        if (C === 'M') { const p = pt(); if (!fin(p[0], p[1])) break; cur = p; start = p.slice(); prevCtl = null; }
+        else if (C === 'L') { const p = pt(); if (!fin(p[0], p[1])) break; line(T, ctx, cur, p); cur = p; prevCtl = null; }
+        else if (C === 'H') { const x = num(); if (!fin(x)) break; const p = [rel ? cur[0] + x : x, cur[1]]; line(T, ctx, cur, p); cur = p; prevCtl = null; }
+        else if (C === 'V') { const y = num(); if (!fin(y)) break; const p = [cur[0], rel ? cur[1] + y : y]; line(T, ctx, cur, p); cur = p; prevCtl = null; }
+        else if (C === 'C') { const a = pt(), b = pt(), p = pt(); if (!fin(p[0], p[1], a[0], b[1])) break; bezier(T, ctx, [cur, a, b, p]); prevCtl = b; cur = p; }
+        else if (C === 'S') { const a = prevCtl && /[CS]/.test(prevCmd) ? [2 * cur[0] - prevCtl[0], 2 * cur[1] - prevCtl[1]] : cur.slice(), b = pt(), p = pt(); if (!fin(p[0], p[1], b[0])) break; bezier(T, ctx, [cur, a, b, p]); prevCtl = b; cur = p; }
+        else if (C === 'Q') { const a = pt(), p = pt(); if (!fin(p[0], p[1], a[0])) break; bezier(T, ctx, [cur, a, p]); prevCtl = a; cur = p; }
+        else if (C === 'T') { const a = prevCtl && /[QT]/.test(prevCmd) ? [2 * cur[0] - prevCtl[0], 2 * cur[1] - prevCtl[1]] : cur.slice(), p = pt(); if (!fin(p[0], p[1])) break; bezier(T, ctx, [cur, a, p]); prevCtl = a; cur = p; }
+        else if (C === 'A') {
+          let rx = Math.abs(num()), ry = Math.abs(num()); const rotDeg = num(), large = flag(), sweep = flag(), p = pt();
+          if (!fin(rx, ry, rotDeg, p[0], p[1]) || large === null || sweep === null) break;
+          if (same(cur, p)) { prevCtl = null; prevCmd = C; continue; }
+          if (rx < 1e-12 || ry < 1e-12) { line(T, ctx, cur, p); cur = p; prevCtl = null; prevCmd = C; continue; }
+          /* conversió de punts extrems a centre (especificació SVG, apèndix F.6.5) */
+          const phi = rotDeg * Math.PI / 180, cp = Math.cos(phi), sp = Math.sin(phi);
+          const dx = (cur[0] - p[0]) / 2, dy = (cur[1] - p[1]) / 2, x1 = cp * dx + sp * dy, y1 = -sp * dx + cp * dy;
+          const lam = x1 * x1 / (rx * rx) + y1 * y1 / (ry * ry);
+          if (lam > 1) { const s = Math.sqrt(lam); rx *= s; ry *= s; }
+          const num2 = rx * rx * ry * ry - rx * rx * y1 * y1 - ry * ry * x1 * x1, den = rx * rx * y1 * y1 + ry * ry * x1 * x1;
+          const co = (large !== sweep ? 1 : -1) * Math.sqrt(Math.max(0, num2 / den));
+          const cxp = co * rx * y1 / ry, cyp = -co * ry * x1 / rx;
+          const cx = cp * cxp - sp * cyp + (cur[0] + p[0]) / 2, cy = sp * cxp + cp * cyp + (cur[1] + p[1]) / 2;
+          const ang = (ux, uy, vx, vy) => Math.atan2(ux * vy - uy * vx, ux * vx + uy * vy);
+          const th1 = ang(1, 0, (x1 - cxp) / rx, (y1 - cyp) / ry);
+          let dth = ang((x1 - cxp) / rx, (y1 - cyp) / ry, (-x1 - cxp) / rx, (-y1 - cyp) / ry);
+          if (!sweep && dth > 0) dth -= TWO_PI; else if (sweep && dth < 0) dth += TWO_PI;
+          arc(T, ctx, cx, cy, rx, ry, phi, th1, dth, false);
+          cur = p; prevCtl = null;
+        } else break;                                                             /* ordre desconeguda: s'atura aquest camí */
+        prevCmd = C;
+      }
+    }
+
+    /* ---- recorregut de l'arbre ---- */
+    function walk(el, T, ctx, depth, useStack) {
+      if (truncated) return;
+      const st = styleOf(el);
+      if (st.display === 'none' || st.visibility === 'hidden' || st.visibility === 'collapse') { hidden++; return; }
+      const tag = el.tag;
+      if (tag === 'defs' || tag === 'symbol' && !useStack.length || tag === 'clippath' || tag === 'mask' || tag === 'pattern' || tag === 'marker' || tag === 'style' || tag === 'metadata' || tag === 'title' || tag === 'desc' || tag === 'script' || tag === 'lineargradient' || tag === 'radialgradient' || tag === 'filter' || tag === 'foreignobject') return;
+      const M = el.attrs.transform ? Mat().mul(T, parseTransform(el.attrs.transform)) : T;
+      const c = { layer: ctx.layer, rgb: ctx.rgb };
+      const stroke = st.stroke !== undefined ? parseColor(st.stroke) : undefined;
+      if (stroke) c.rgb = stroke; else if (stroke === undefined && st.fill !== undefined && !ctx.rgb) { const f = parseColor(st.fill); if (f) c.rgb = f; }
+      if (tag === 'g' || tag === 'svg' || tag === 'a' || tag === 'switch' || tag === 'symbol') {
+        if (tag === 'g') {
+          const label = el.attrs['inkscape:groupmode'] === 'layer' ? (el.attrs['inkscape:label'] || el.attrs.id) : (depth === 1 && el.attrs.id ? el.attrs.id : null);
+          if (label) c.layer = String(label).replace(/_x([0-9A-Fa-f]{2})_/g, (m, h) => String.fromCharCode(parseInt(h, 16))).replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 255) || '0';
+        }
+        for (const ch of el.children) walk(ch, M, c, depth + 1, useStack);
+        return;
+      }
+      if (tag === 'use') {
+        const ref = (el.attrs['xlink:href'] || el.attrs.href || '').replace(/^#/, ''), target = ids[ref];
+        if (!target || useStack.indexOf(ref) !== -1 || useStack.length >= MAX_USE_DEPTH) return;
+        const M2 = Mat().mul(M, Mat().translate(numAttr(el, 'x'), numAttr(el, 'y')));
+        walk(target, M2, c, depth + 1, useStack.concat(ref));
+        return;
+      }
+      if (tag === 'image') { images++; return; }
+      if (tag === 'text') { const p = tp(M, numAttr(el, 'x'), numAttr(el, 'y')); const txt = (function t(e) { return e.text + e.children.map(t).join(' '); })(el).replace(/\s+/g, ' ').trim().slice(0, 2000); if (fin(p[0], p[1])) push('TEXT', 'annotation', c, { position: P3(p), height: Math.abs(numAttr(el, 'font-size', 10)) * Mat().maxScale(M), text: txt }); return; }
+      if (tag === 'path') { if (el.attrs.d) pathData(M, c, el.attrs.d); return; }
+      if (tag === 'line') { line(M, c, [numAttr(el, 'x1'), numAttr(el, 'y1')], [numAttr(el, 'x2'), numAttr(el, 'y2')]); return; }
+      if (tag === 'polyline' || tag === 'polygon') {
+        const v = (el.attrs.points || '').match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g) || [];
+        const pts = []; for (let k = 0; k + 1 < v.length; k += 2) { const p = tp(M, +v[k], +v[k + 1]); if (fin(p[0], p[1]) && !(pts.length && same(pts[pts.length - 1], p))) pts.push(p); }
+        if (tag === 'polygon' && pts.length > 2 && same(pts[0], pts[pts.length - 1])) pts.pop();
+        if (pts.length >= 2) push('LWPOLYLINE', 'cut', c, { flags: tag === 'polygon' ? 1 : 0, closed: tag === 'polygon' && pts.length > 2, elevation: 0, vertices: pts.map(p => ({ x: p[0], y: p[1], bulge: 0 })) });
+        return;
+      }
+      if (tag === 'rect') {
+        const x = numAttr(el, 'x'), y = numAttr(el, 'y'), w = numAttr(el, 'width'), h = numAttr(el, 'height');
+        if (!(w > 0) || !(h > 0)) return;
+        let rx = el.attrs.rx !== undefined ? Math.abs(numAttr(el, 'rx')) : null, ry = el.attrs.ry !== undefined ? Math.abs(numAttr(el, 'ry')) : null;
+        if (rx === null && ry === null) rx = ry = 0; else if (rx === null) rx = ry; else if (ry === null) ry = rx;
+        rx = Math.min(rx, w / 2); ry = Math.min(ry, h / 2);
+        if (rx < 1e-12 || ry < 1e-12) { const p = [[x, y], [x + w, y], [x + w, y + h], [x, y + h]].map(q => tp(M, q[0], q[1])); push('LWPOLYLINE', 'cut', c, { flags: 1, closed: true, elevation: 0, vertices: p.map(q => ({ x: q[0], y: q[1], bulge: 0 })) }); }
+        else pathData(M, c, 'M' + (x + rx) + ' ' + y + 'H' + (x + w - rx) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + (x + w) + ' ' + (y + ry) + 'V' + (y + h - ry) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + (x + w - rx) + ' ' + (y + h) + 'H' + (x + rx) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + x + ' ' + (y + h - ry) + 'V' + (y + ry) + 'A' + rx + ' ' + ry + ' 0 0 1 ' + (x + rx) + ' ' + y + 'Z');
+        return;
+      }
+      if (tag === 'circle' || tag === 'ellipse') {
+        const cx = numAttr(el, 'cx'), cy = numAttr(el, 'cy'), rx = tag === 'circle' ? numAttr(el, 'r') : numAttr(el, 'rx'), ry = tag === 'circle' ? rx : numAttr(el, 'ry');
+        if (!(rx > 0) || !(ry > 0)) return;
+        const sim = Mat().isSimilarity(M), ctr = tp(M, cx, cy);
+        if (!fin(ctr[0], ctr[1])) return;
+        if (sim && Math.abs(rx - ry) <= 1e-9 * rx) push('CIRCLE', 'cut', c, { center: P3(ctr), radius: rx * Math.sqrt(Math.abs(Mat().det(M))) });
+        else if (sim) { const big = rx >= ry, a = big ? rx : ry, v = big ? [M[0] * a, M[1] * a] : [M[2] * a, M[3] * a]; push('ELLIPSE', 'cut', c, { center: P3(ctr), major: { x: v[0], y: v[1], z: 0 }, ratio: Math.min(rx, ry) / Math.max(rx, ry), startParam: 0, endParam: TWO_PI }); }
+        else arc(M, c, cx, cy, rx, ry, 0, 0, TWO_PI, true);
+        return;
+      }
+      result.inventory.unknown += 0;                                               /* altres elements (p. ex. <desc>) no són geometria */
+    }
+    walk(svg, ROOT, { layer: '0', rgb: null }, 0, []);
+
+    if (hidden) result.warnings.push({ code: 'SVG_HIDDEN_ELEMENTS', message: hidden + ' elements ocults de l\'SVG (display:none o visibility:hidden): no es validen.' });
+    if (images) result.warnings.push({ code: 'SVG_RASTER_IMAGE', message: images + ' imatges de mapa de bits incrustades a l\'SVG: s\'ignoren, no contenen camins vectorials.' });
+    if (flattened) result.warnings.push({ code: 'SVG_CURVES_FLATTENED', message: flattened + ' arcs o el·lipses sota una transformació no uniforme: s\'han discretitzat amb una sagita de ' + DFM.fmt(FLAT_SAG_MM, 2) + ' mm.' });
+    if (truncated) result.warnings.push({ code: 'SEGMENT_LIMIT', message: 'L\'SVG supera les ' + MAX_ENTITIES + ' entitats: la resta no s\'ha processat. Derivar a revisió manual.' });
+    if (result.inventory.cut === 0) {
+      if (images) return fail('RASTER_IMAGE', 'L\'SVG només conté una imatge de mapa de bits incrustada: no hi ha camins vectorials. Cal el dibuix vectorial original.');
+      return fail('NO_CUT_GEOMETRY', 'L\'SVG no conté cap camí, forma ni línia que es pugui tallar.');
+    }
+    return done();
+  }
+
+  DFM.SvgImporter = { parse, parseXml, parseTransform, parseColor, parseLength };
 })(DFM);
 
 /* ==========================================================================
@@ -1503,12 +1921,14 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       declared: !!known,
       headerFactor: known ? INSUNITS[insUnits][0] : null,
       headerName: known ? INSUNITS[insUnits][1] : (insUnits === 0 ? 'sense unitats' : 'no declarades'),
-      factor: 1, source: 'assumed-mm', measurement: parsed.measurement
+      factor: 1, source: 'assumed-mm', measurement: parsed.measurement, hint: parsed.unitHint || null, sourceFormat: parsed.sourceFormat || 'dxf'
     };
     if (typeof opts.unitFactorOverride === 'number' && opts.unitFactorOverride > 0) {
       unit.factor = opts.unitFactorOverride; unit.source = 'override';
     } else if (known) {
       unit.factor = INSUNITS[insUnits][0]; unit.source = 'header';
+    } else if (unit.hint && unit.hint.defaultFactor > 0) {
+      unit.factor = unit.hint.defaultFactor; unit.source = 'assumed-scale';      /* SVG en píxels: 96 ppp per defecte */
     }
     const F = unit.factor;
 
@@ -1914,7 +2334,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     const rw = raw.maxX - raw.minX, rh = raw.maxY - raw.minY, rMax = Math.max(rw, rh), rMin = Math.min(rw, rh);
     const tMax = Math.max(machine.maxWidthMm, machine.maxHeightMm), tMin = Math.min(machine.maxWidthMm, machine.maxHeightMm);
     const fits = f => rMax * f <= tMax + 1e-6 && rMin * f <= tMin + 1e-6;
-    for (const [f, label] of [[1, 'mm'], [25.4, 'polzades ×25,4'], [10, 'cm ×10'], [1000, 'm ×1000']]) {
+    for (const [f, label] of (unit.hint ? unit.hint.candidates.map(c => [c.factor, c.label]) : [[1, 'mm'], [25.4, 'polzades ×25,4'], [10, 'cm ×10'], [1000, 'm ×1000']])) {
       res.candidates.push({ factor: f, label, widthMm: rw * f, heightMm: rh * f, fitsTable: fits(f) });
     }
 
@@ -1931,6 +2351,15 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
 
     if (unit.source === 'override') {
       if (maxDim < 1) { res.suspicious = true; res.level = 'warning'; res.reasons.push('Amb el factor triat (×' + DFM.fmt(unit.factor, 4) + ') la peça fa menys d\'1 mm.'); }
+      return res;
+    }
+
+    if (unit.source === 'assumed-scale') {
+      res.suspicious = true; res.level = 'warning'; res.reasons.push(unit.hint.note);
+      return res;
+    }
+    if (unit.source === 'header' && unit.sourceFormat === 'svg') {
+      if (maxDim < 1) { res.suspicious = true; res.level = 'warning'; res.reasons.push('Segons les mides declarades a l\'SVG la peça fa ' + DFM.fmt(maxDim, 3) + ' mm de costat màxim.'); }
       return res;
     }
 
@@ -3964,7 +4393,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     out.push(row('Màquina', pr.machine.name + ' (' + fmt(pr.machine.maxWidthMm, 0) + ' × ' + fmt(pr.machine.maxHeightMm, 0) + ' mm)'));
     out.push(row('Material', pr.material.name + ' · ' + fmt(pr.thicknessMm, 1) + ' mm'));
     out.push(row('Quantitat', String(m.quantity) + (m.partCount > 1 ? (m.quantity === 1 ? ' joc de ' : ' jocs de ') + m.partCount + ' peces' : ' u.')));
-    out.push(row('Unitats', 'mm (factor ×' + fmt(result.normalized.unit.factor, 4).replace(/,?0+$/, '') + ', ' + ({ header: '$INSUNITS = ' + result.normalized.unit.insUnits, override: 'triat per l\'usuari', 'assumed-mm': 'no declarades, s\'assumeix mm' })[result.normalized.unit.source] + ')'));
+    out.push(row('Unitats', 'mm (factor ×' + fmt(result.normalized.unit.factor, 4).replace(/,?0+$/, '') + ', ' + ({ header: result.normalized.unit.sourceFormat === 'svg' ? 'mides declarades a l\'SVG' : '$INSUNITS = ' + result.normalized.unit.insUnits, override: 'triat per l\'usuari', 'assumed-mm': 'no declarades, s\'assumeix mm', 'assumed-scale': 'SVG en píxels, s\'assumeixen 96 ppp' })[result.normalized.unit.source] + ')'));
     out.push(row('Estat', s.state === 'blocked' ? 'BLOQUEJAT (' + s.blocking + ' errors bloquejants)' : s.state === 'warnings' ? 'VALIDAT AMB ' + s.warning + ' AVISOS' : 'VALIDAT SENSE AVISOS'));
     out.push(line('-'));
     out.push('MÈTRIQUES');
@@ -4659,10 +5088,12 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     const s = DFM.Samples.list.find(x => x.id === id);
     if (s) loadInput(s.fileName, DFM.Samples.get(id));
   }
+  const MAX_FILE_BYTES = 80 * 1048576;
   function loadFile(file) {
     if (!file) return;
+    if (file.size > MAX_FILE_BYTES) { toast('Fitxer de ' + fmt(file.size / 1048576, 0) + ' MB: massa gran per validar-lo al navegador (màxim ' + MAX_FILE_BYTES / 1048576 + ' MB)'); return; }
     const fr = new FileReader();
-    fr.onload = () => loadInput(file.name, new Uint8Array(fr.result));
+    fr.onload = () => { try { loadInput(file.name, new Uint8Array(fr.result)); } catch (e) { toast('No s\'ha pogut analitzar el fitxer'); if (typeof console !== 'undefined') console.error(e); } };
     fr.onerror = () => toast('No s\'ha pogut llegir el fitxer');
     fr.readAsArrayBuffer(file);
   }
@@ -4774,8 +5205,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     }
     man.hidden = true; ov.hidden = false;
     const u = r.normalized.unit, p = r.parsed;
-    const src = u.source === 'header' ? '$INSUNITS ' + u.insUnits + ' (' + u.headerName + ')' : u.source === 'override' ? 'factor triat ×' + fmt(u.factor, 4).replace(/,?0+$/, '') : '$INSUNITS absent · s\'assumeix mm';
-    ov.innerHTML = '<b>' + esc(state.fileName) + '</b><span>' + esc(src) + (p.acadVersion ? ' · ' + esc(p.acadVersion) : '') + '</span>' +
+    const src = u.sourceFormat === 'svg' && u.source === 'header' ? 'SVG amb mides declarades' : u.source === 'assumed-scale' ? 'SVG en píxels · s\'assumeixen 96 ppp' : u.source === 'header' ? '$INSUNITS ' + u.insUnits + ' (' + u.headerName + ')' : u.source === 'override' ? 'factor triat ×' + fmt(u.factor, 4).replace(/,?0+$/, '') : '$INSUNITS absent · s\'assumeix mm';
+    ov.innerHTML = '<b>' + esc(state.fileName) + '</b><span>' + esc(src) + (p.sourceFormat === 'dxf-binary' ? ' · DXF binari' : '') + (p.acadVersion && p.acadVersion !== 'SVG' ? ' · ' + esc(p.acadVersion) : '') + '</span>' +
       (state.opts.cropRect ? '<span>zona retallada activa</span>' : '');
   }
 
@@ -4786,7 +5217,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     const tabs = [['avisos', 'Incidències', cnt], ['capes', 'Capes', r ? '<span class="cnt">[' + r.normalized.combos.length + ']</span>' : ''], ['metriques', 'Mètriques', ''], ['comanda', 'Comanda', '']];
     if (state.mode === 'taller') tabs.push(['inspector', 'Inspector', '']);
     if (!tabs.some(t => t[0] === state.tab)) state.tab = 'avisos';
-    $('tabs').innerHTML = tabs.map(t => '<button class="tab" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === state.tab) + '">' + t[1] + t[2] + '</button>').join('');
+    $('tabs').innerHTML = tabs.map(t => '<button class="tab' + (t[0] === 'capes' || t[0] === 'metriques' ? ' taller-only' : '') + '" role="tab" data-tab="' + t[0] + '" aria-selected="' + (t[0] === state.tab) + '">' + t[1] + t[2] + '</button>').join('');
   }
   function setTab(tab) {
     state.scroll[state.tab] = $('pane').scrollTop;
@@ -4799,7 +5230,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     const r = state.result;
     let html;
     if (state.tab === 'comanda') html = paneOrder(r);
-    else if (!r) html = '<div class="note">Carregueu un DXF per veure\'n ' + ({ avisos: 'les incidències', capes: 'les capes', metriques: 'les mètriques', inspector: 'l\'inventari' })[state.tab] + '.</div>';
+    else if (!r) html = '<div class="note">Carregueu un fitxer per veure\'n ' + ({ avisos: 'les incidències', capes: 'les capes', metriques: 'les mètriques', inspector: 'l\'inventari' })[state.tab] + '.</div>';
     else if (r.status !== 'ok') html = '<div class="note">Fitxer no analitzable (<span class="mono">' + esc(r.reasonCode) + '</span>). Vegeu el flux de revisió manual al llenç.</div>';
     else html = ({ avisos: paneIssues, capes: paneLayers, metriques: paneMetrics, inspector: paneInspector })[state.tab](r);
     pane.innerHTML = discardedHtml() + html;
@@ -4821,6 +5252,12 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
   function paneIssues(r) {
     const o = state.opts, s = r.summary, ua = r.unitAssessment, unit = r.normalized.unit;
     let h = '';
+    /* guia en llenguatge planer (només Vista Client): què passa i què toca fer ara */
+    if (state.mode === 'client') {
+      const fixable = r.issues.filter(i => i.severity === 'blocking' && i.repairAction).length;
+      if (s.blocking) h += '<div class="guide bad"><b>' + (s.blocking === 1 ? 'Falta resoldre 1 punt abans d\'enviar' : 'Falta resoldre ' + s.blocking + ' punts abans d\'enviar') + '</b><small>Cliqueu cada punt marcat en vermell: el veureu ampliat al dibuix.' + (fixable ? ' ' + (fixable === 1 ? 'Un es pot' : fixable + ' es poden') + ' resoldre aquí mateix amb el botó que hi surt.' : '') + ' La resta s\'ha de corregir al programa de dibuix.</small></div>';
+      else h += '<div class="guide ' + (s.warning ? 'warn' : 'ok') + '"><b>' + (s.warning ? 'El fitxer es pot enviar' : 'Fitxer correcte') + '</b><small>' + (s.warning ? (s.warning === 1 ? 'Hi ha 1 avís' : 'Hi ha ' + s.warning + ' avisos') + ' que el taller revisarà. Repasseu-' + (s.warning === 1 ? 'lo' : 'los') + ' si voleu evitar consultes.' : 'No s\'ha trobat cap problema per tallar aquesta peça.') + '</small><button class="btn sm primary" data-act="go-order">Continuar a la comanda</button></div>';
+    }
     /* decisions aprovades */
     const dec = [];
     if (r.topology.appliedRepairs.length) dec.push(['gaps', r.topology.appliedRepairs.length === 1 ? '1 tancament d\'escletxa aprovat' : r.topology.appliedRepairs.length + ' tancaments d\'escletxa aprovats']);
@@ -4943,7 +5380,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
   function paneOrder(r) {
     const o = state.order;
     let v;
-    if (!r) v = '<div class="verdict"><b>Sense fitxer</b><small>Carregueu el DXF de la peça per validar-lo abans d\'enviar la comanda.</small></div>';
+    if (!r) v = '<div class="verdict"><b>Sense fitxer</b><small>Carregueu el fitxer de la peça (DXF o SVG) per validar-lo abans d\'enviar la comanda.</small></div>';
     else if (r.status !== 'ok') v = '<div class="verdict warn"><b>Derivat a revisió manual</b><small>' + esc(r.reason) + '</small></div>';
     else {
       const s = r.summary, p = r.metrics.price;
@@ -5130,6 +5567,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     $('modeClient').setAttribute('aria-pressed', mode === 'client');
     $('modeTaller').setAttribute('aria-pressed', mode === 'taller');
     if (mode === 'client' && state.tab === 'inspector') state.tab = 'comanda';
+    if (mode === 'client' && (state.tab === 'capes' || state.tab === 'metriques')) state.tab = 'avisos';   /* el client només veu Incidències i Comanda */
     saveUi(); renderTabs(); renderPane();
   }
   function setTheme(theme) {
@@ -5163,6 +5601,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     if (act === 'dl-text') return doExport('text');
     if (act === 'dl-dxf') return doExport('dxf');
     if (!r || r.status !== 'ok') return;
+    if (act === 'go-order') { setTab('comanda'); return; }
     if (act === 'filter') { state.filter = el.dataset.v; viewer.setIssues(visibleIssues(), state.selectedIssueId); state.scroll.avisos = $('pane').scrollTop; renderPane(); }
     else if (act === 'focus') { e.stopPropagation(); selectIssue(el.dataset.id, true); }
     else if (act === 'repair') { e.stopPropagation(); const it = r.issues.find(i => i.id === el.dataset.id); if (it) applyRepair(it); }
@@ -5242,7 +5681,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     const stage = $('stage');
     stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('dragover'); });
     stage.addEventListener('dragleave', () => stage.classList.remove('dragover'));
-    stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('dragover'); if (e.dataTransfer.files.length) loadFile(e.dataTransfer.files[0]); });
+    stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('dragover'); const fs = e.dataTransfer.files; if (fs.length) { loadFile(fs[0]); if (fs.length > 1) toast('S\'han deixat anar ' + fs.length + ' fitxers: només es valida el primer (' + fs[0].name + ')'); } });
     window.addEventListener('dragover', e => e.preventDefault());
     window.addEventListener('drop', e => e.preventDefault());
 
