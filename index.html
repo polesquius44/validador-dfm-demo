@@ -3197,7 +3197,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
    */
   function computeMetrics(ctx) {
     const { normalized, topology: topo, params, options } = ctx;
-    const qty = Math.max(1, Math.floor(options.quantity || 1));
+    const qRaw = Math.floor(Number(options.quantity));
+    const qty = Number.isFinite(qRaw) && qRaw >= 1 ? qRaw : 1;        /* text, NaN, zero o negatius → 1 */
     const t = params.thicknessMm, rho = params.material.densityKgDm3;
     const kgOf = areaMm2 => areaMm2 * t * rho / 1e6;
 
