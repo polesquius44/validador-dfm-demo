@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "workshopName": "Taller de tall 2D",
+  "orderEmail": "",
   "activeProfileId": "laser_fibra_3015",
   "pricingDisplayMode": "range",
   "priceRangePct": 15,

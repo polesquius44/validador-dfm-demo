@@ -168,6 +168,8 @@ input[type=checkbox] { accent-color: var(--accent); margin: 0; }
 .units .opts button { display: flex; flex-direction: column; align-items: flex-start; gap: 0; height: auto; padding: 4px 7px; text-align: left; white-space: normal; min-width: 0; }
 .units .opts button[aria-pressed=true] { border-color: var(--accent); box-shadow: inset 2px 0 0 var(--accent); }
 .units .opts small { font: 10.5px var(--mono); color: var(--text-3); }
+.calib { margin-top: 8px; padding-top: 7px; border-top: 1px dashed var(--line-strong); color: var(--text-2); }
+.calib .row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 3px; } .calib input { width: 90px; }
 table.t { width: 100%; border-collapse: collapse; }
 table.t th { text-align: left; font: 10.5px var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-3); font-weight: 500; padding: 5px 6px; border-bottom: 1px solid var(--line); white-space: nowrap; background: var(--panel); }
 table.t td { padding: 4px 6px; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -191,6 +193,10 @@ table.t td:first-child, table.t th:first-child { padding-left: 10px; } table.t t
 .form .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; }
 .checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.olist { margin: 10px 0 0; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.olh { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 10px 6px; }
+.olist tr.cur td { background: var(--raised); }
+.olist td.oname { max-width: 130px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .verdict { margin: 0 10px; padding: 9px 11px; border: 1px solid var(--line); border-left: 3px solid var(--text-3); }
 .verdict.ok { border-left-color: var(--ok); background: var(--ok-bg); } .verdict.warn { border-left-color: var(--warning); background: var(--warning-bg); } .verdict.bad { border-left-color: var(--blocking); background: var(--blocking-bg); }
 .verdict b { display: block; font-weight: 600; }
@@ -207,6 +213,29 @@ table.t td:first-child, table.t th:first-child { padding-left: 10px; } table.t t
 .status .xy { min-width: 236px; }
 .status i { font-style: normal; color: var(--text-3); }
 
+/* ---- mòbil i tauleta vertical: tot en una columna ---- */
+@media (max-width: 760px) {
+  body { grid-template-rows: auto minmax(0, 1fr) 24px; height: 100vh; height: 100dvh; }
+  .topbar { flex-wrap: wrap; row-gap: 6px; padding: 6px 8px; }
+  .topbar .brand span, .topbar .sep, .topbar .grow { display: none; }
+  .topbar select { max-width: none; flex: 1 1 100%; min-width: 0; order: 5; }
+  .work { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(200px, 44%) minmax(0, 1fr); }
+  .tools { flex-direction: row; justify-content: flex-start; padding: 3px 6px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .tools hr { display: none; }
+  .tool { width: 40px; height: 36px; }
+  .splitter, .ov-hint { display: none; }
+  .panel { border-top: 1px solid var(--line); }
+  .params { grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr) 70px; }
+  .tab { min-height: 40px; }
+  .empty { width: auto; padding: 12px 14px; }
+  .empty dl { grid-template-columns: 84px 1fr; }
+  .empty .samples { display: none; }
+  .manual { width: auto; max-height: calc(100% - 16px); overflow-y: auto; }
+  .status > span:not(#stState) { display: none; }
+  .actions .btn, .guide .btn { min-height: 38px; }
+  select, input, textarea { font-size: 16px; }   /* evita el zoom automàtic d'iOS en enfocar un camp */
+}
+
 /* ---- diàlegs ---- */
 dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line-strong); border-radius: 4px; padding: 0; width: min(880px, calc(100vw - 40px)); max-height: calc(100vh - 60px); }
 dialog[open] { display: flex; flex-direction: column; }
@@ -220,11 +249,81 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 #cfgText:focus-visible { outline: 0; }
 .cfgmsg { font: 11.5px var(--mono); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cfgmsg.ok { color: var(--ok); } .cfgmsg.bad { color: var(--blocking); }
+#cfgText[hidden], #cfgForm[hidden] { display: none; }
+.cfgtabs { display: inline-flex; border: 1px solid var(--line); border-radius: 3px; overflow: hidden; margin-left: auto; margin-right: 8px; }
+.cfgtabs button { height: 24px; padding: 0 11px; background: transparent; border: 0; border-right: 1px solid var(--line); cursor: pointer; color: var(--text-2); font: inherit; }
+.cfgtabs button:last-child { border-right: 0; }
+.cfgtabs button[aria-selected="true"] { background: var(--raised); color: var(--text); }
+.cfgform { padding: 4px 14px 10px; height: 62vh; overflow: auto; }
+.cfgform section { padding: 8px 0 10px; border-bottom: 1px solid var(--line); }
+.cfgform section:last-child { border-bottom: 0; }
+.cfgform h4 { margin: 2px 0 8px; font: 600 11px var(--sans); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-3); }
+.cfrow { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 14px; margin-bottom: 8px; }
+.cf { display: inline-flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: var(--text-2); }
+.cf > span { white-space: nowrap; }
+.cfi { display: inline-flex; align-items: center; gap: 5px; }
+.cf em { font-style: normal; color: var(--text-3); font-size: 11px; }
+.cfgform input, .cfgform select { height: 26px; padding: 0 6px; }
+.cfgform input.bad, .cfgform select.bad { border-color: var(--blocking); box-shadow: 0 0 0 1px var(--blocking) inset; }
+.cftw { overflow-x: auto; margin: 4px 0 8px; border: 1px solid var(--line); }
+table.cft th { font-size: 9.5px; line-height: 1.25; vertical-align: bottom; }
+table.cft td { padding: 2px 3px; }
+table.cft input { width: 64px; text-align: right; font-family: var(--mono); font-size: 11.5px; }
+.cfsep { flex: 1; }
+.cfnote { margin: 4px 0 0; font-size: 11.5px; color: var(--text-3); max-width: 70ch; }
+.cfnote.bad { color: var(--blocking); padding: 12px 0; }
 .cfgerrs { max-height: 90px; overflow: auto; margin: 0; padding: 6px 14px; border-top: 1px solid var(--line); font: 11px var(--mono); color: var(--blocking); list-style: none; }
 .pass { color: var(--ok); font-family: var(--mono); } .fail { color: var(--blocking); font-family: var(--mono); font-weight: 600; }
 tr.case td { background: var(--chrome); font-weight: 600; }
 .toast { position: fixed; left: 50%; bottom: 36px; transform: translateX(-50%); background: var(--raised); border: 1px solid var(--line-strong); border-radius: 3px; padding: 6px 12px; font-size: 12px; opacity: 0; pointer-events: none; transition: opacity var(--t); z-index: 50; }
 .toast.on { opacity: 1; }
+
+/* ---- fitxa imprimible (només en imprimir) ---- */
+#printSheet { display: none; }
+@media print {
+  @page { size: A4 portrait; margin: 12mm 13mm; }
+  html, body { height: auto !important; overflow: visible !important; background: #fff !important; color: #000 !important; }
+  body { display: block !important; }
+  body > *:not(#printSheet) { display: none !important; }
+  #printSheet { display: block !important; }
+  .ps { font: 9.5pt/1.4 "Segoe UI", Arial, sans-serif; color: #000; }
+  .ps header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.5pt solid #000; padding-bottom: 4pt; margin-bottom: 6pt; }
+  .ps .pw { font-size: 9pt; letter-spacing: 0.04em; text-transform: uppercase; }
+  .ps h1 { font-size: 15pt; margin: 2pt 0 0; font-weight: 600; }
+  .ps .pr { text-align: right; font-size: 8.5pt; color: #333; word-break: break-all; max-width: 45%; }
+  .ps .pwho { display: flex; flex-wrap: wrap; gap: 2pt 16pt; margin-bottom: 6pt; }
+  .ps .pst { border: 1pt solid #000; border-left-width: 5pt; padding: 4pt 8pt; margin: 6pt 0; }
+  .ps .pst.blocked, .ps .pst.manual { border-color: #b00; }
+  .ps .pst.warnings { border-color: #b36b00; }
+  .ps .pst.ok { border-color: #1a7a3a; }
+  .ps figure { margin: 6pt 0; border: 0.75pt solid #999; padding: 4pt; break-inside: avoid; }
+  .ps svg.pd { display: block; width: 100%; height: 76mm; }
+  .ps svg.pd path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .ps svg.pd .cut { stroke: #000; } .ps svg.pd .open { stroke: #c00; } .ps svg.pd .eng { stroke: #0050b3; } .ps svg.pd .bend { stroke: #8a6d00; }
+  .ps svg.pd .pm circle { fill: #fff; fill-opacity: 0.8; stroke: #c00; stroke-width: 0.12pt; vector-effect: non-scaling-stroke; }
+  .ps svg.pd .pm.warning circle { stroke: #b36b00; }
+  .ps svg.pd .pm text { text-anchor: middle; font-family: Arial, sans-serif; font-weight: 700; fill: #000; }
+  .ps figcaption { font-size: 8pt; color: #333; margin-top: 3pt; }
+  .ps .pcols { display: flex; gap: 14pt; break-inside: avoid; }
+  .ps .pcols .pt { flex: 1; }
+  .ps table { border-collapse: collapse; width: 100%; }
+  .ps .pt th { text-align: left; font-weight: 400; color: #444; padding: 1.5pt 8pt 1.5pt 0; white-space: nowrap; vertical-align: top; }
+  .ps .pt td { padding: 1.5pt 0; font-weight: 600; }
+  .ps .pt tr { border-bottom: 0.5pt solid #ccc; }
+  .ps h2 { font-size: 10.5pt; margin: 9pt 0 3pt; border-bottom: 0.75pt solid #000; padding-bottom: 1pt; break-after: avoid; }
+  .ps .pl th, .ps .pl td { padding: 1.5pt 4pt; border-bottom: 0.5pt solid #ccc; text-align: left; } .ps .pl .n { text-align: right; }
+  .ps ol.pi { list-style: none; margin: 0; padding: 0; }
+  .ps ol.pi li { display: flex; gap: 6pt; padding: 2.5pt 0; border-bottom: 0.5pt solid #ddd; break-inside: avoid; }
+  .ps .pn { flex: 0 0 auto; min-width: 13pt; height: 13pt; border: 1pt solid #c00; border-radius: 50%; text-align: center; font-weight: 700; font-size: 8pt; line-height: 11pt; }
+  .ps li.warning .pn { border-color: #b36b00; }
+  .ps .pdim { color: #555; font-size: 8.5pt; }
+  .ps .pnote { border: 0.75pt dashed #000; padding: 3pt 6pt; }
+  .ps .pre { white-space: pre-wrap; }
+  .ps ul.pdec { margin: 0; padding-left: 14pt; }
+  .ps + .ps { break-before: page; }
+  .ps .pl td.pnm { word-break: break-all; }
+  .ps footer { margin-top: 10pt; padding-top: 4pt; border-top: 0.75pt solid #000; font-size: 7.5pt; color: #444; }
+}
 </style>
 </head>
 <body class="mode-client">
@@ -248,6 +347,7 @@ tr.case td { background: var(--chrome); font-weight: 600; }
   <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.500 5.500h8v8h-8zM3 10.500h-.5v-8h8V3"/></symbol>
   <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.500l3.500 3.500L13 4.500"/></symbol>
   <symbol id="i-x" viewBox="0 0 16 16"><path d="M3.500 3.500l9 9M12.500 3.500l-9 9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
   <symbol id="i-target" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.500"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></symbol>
   <symbol id="i-theme" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></symbol>
   <symbol id="i-reset" viewBox="0 0 16 16"><path d="M3 8a5 5 0 1 0 1.500-3.500M3 2.200V5h2.800"/></symbol>
@@ -262,12 +362,12 @@ tr.case td { background: var(--chrome); font-weight: 600; }
   </div>
   <span class="sep"></span>
   <select id="machineSel" title="Perfil de màquina actiu"></select>
-  <button class="btn" id="btnOpen" title="Obrir un fitxer DXF o SVG (també es pot arrossegar al llenç)"><svg class="ic s"><use href="#i-open"/></svg>Obrir fitxer</button>
+  <button class="btn" id="btnOpen" title="Obrir un fitxer DXF, SVG o PDF (també es pot arrossegar al llenç)"><svg class="ic s"><use href="#i-open"/></svg>Obrir fitxer</button>
   <select id="sampleSel" class="taller-only" title="Carregar fitxer de prova"></select>
-  <input type="file" id="fileInput" accept=".dxf,.DXF,.svg,.SVG,.pdf,.png,.jpg,.jpeg,.dwg" hidden>
+  <input type="file" id="fileInput" multiple accept=".dxf,.DXF,.svg,.SVG,.pdf,.PDF,.ai,.png,.jpg,.jpeg,.dwg" hidden>
   <span class="grow"></span>
   <button class="btn ghost taller-only" id="btnTest" title="Executar auto-test del motor"><svg class="ic s"><use href="#i-play"/></svg>Auto-test</button>
-  <button class="btn ghost taller-only" id="btnConfig" title="Editar config_taller.json"><svg class="ic s"><use href="#i-braces"/></svg>Config JSON</button>
+  <button class="btn ghost taller-only" id="btnConfig" title="Màquines, materials, gruixos i preus del taller"><svg class="ic s"><use href="#i-braces"/></svg>Configuració</button>
   <button class="tool" id="btnTheme" title="Commutar mode fosc / taula de dibuix"><svg class="ic"><use href="#i-theme"/></svg></button>
 </header>
 
@@ -295,7 +395,7 @@ tr.case td { background: var(--chrome); font-weight: 600; }
     <div class="empty" id="empty">
       <h2>Cap fitxer carregat</h2>
       <dl>
-        <dt>Formats</dt><dd>DXF (ASCII o binari) i SVG</dd>
+        <dt>Formats</dt><dd>DXF (ASCII o binari), SVG i PDF vectorial</dd>
         <dt class="taller-only">Entitats</dt><dd class="taller-only">LINE ARC CIRCLE LWPOLYLINE POLYLINE SPLINE ELLIPSE INSERT</dd>
         <dt>Taula activa</dt><dd id="emptyTable">—</dd>
         <dt>Privadesa</dt><dd>el fitxer no surt d'aquest navegador</dd>
@@ -330,8 +430,8 @@ tr.case td { background: var(--chrome); font-weight: 600; }
 </footer>
 
 <dialog id="dlgConfig">
-  <div class="dh"><h3>config_taller.json</h3><button class="tool" data-close title="Tancar (Esc)"><svg class="ic"><use href="#i-x"/></svg></button></div>
-  <div class="db"><textarea id="cfgText" spellcheck="false" autocomplete="off"></textarea><ul class="cfgerrs" id="cfgErrs" hidden></ul></div>
+  <div class="dh"><h3>Configuració del taller</h3><div class="cfgtabs" role="tablist"><button id="cfgViewForm" role="tab" aria-selected="true">Formulari</button><button id="cfgViewJson" role="tab" aria-selected="false">JSON</button></div><button class="tool" data-close title="Tancar (Esc)"><svg class="ic"><use href="#i-x"/></svg></button></div>
+  <div class="db"><div id="cfgForm" class="cfgform"></div><textarea id="cfgText" spellcheck="false" autocomplete="off" hidden></textarea><ul class="cfgerrs" id="cfgErrs" hidden></ul></div>
   <div class="df">
     <span class="cfgmsg grow" id="cfgMsg"></span>
     <input type="file" id="cfgFile" accept=".json,application/json" hidden>
@@ -349,6 +449,7 @@ tr.case td { background: var(--chrome); font-weight: 600; }
 </dialog>
 
 <div class="toast" id="toast" role="status"></div>
+<div id="printSheet" aria-hidden="true"></div>
 
 <script>
 /* ==========================================================================
@@ -638,6 +739,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     return {
       schemaVersion: 1,
       workshopName: 'Taller de tall 2D',
+      orderEmail: '',
       activeProfileId: 'laser_fibra_3015',
       pricingDisplayMode: 'range',
       priceRangePct: 15,
@@ -704,6 +806,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) return { ok: false, errors: ['L\'arrel ha de ser un objecte JSON'] };
     if (!['none', 'range'].includes(cfg.pricingDisplayMode)) errors.push('pricingDisplayMode: ha de ser "none" o "range"');
     if (cfg.priceRangePct !== undefined) num(cfg.priceRangePct, 'priceRangePct', 0, 100);
+    if (cfg.workshopName !== undefined && (typeof cfg.workshopName !== 'string' || cfg.workshopName.length > 120)) errors.push('workshopName: ha de ser un text de 120 caràcters com a màxim');
+    if (cfg.orderEmail !== undefined && cfg.orderEmail !== '' && (typeof cfg.orderEmail !== 'string' || cfg.orderEmail.length > 120 || !/^[^\s@<>"',;:?&=]+@[^\s@<>"',;:?&=]+\.[A-Za-z]{2,}$/.test(cfg.orderEmail))) errors.push('orderEmail: ha de ser una adreça de correu (p. ex. comandes@taller.cat) o quedar buit');
     if (cfg.rules !== undefined) {
       if (!isObj(cfg.rules)) errors.push('rules: ha de ser un objecte');
       else {
@@ -903,7 +1007,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       return { reasonCode: 'EMPTY_FILE', reason: 'El fitxer és buit.' };
     }
     if (head.startsWith('AutoCAD Binary DXF')) return { reasonCode: 'BINARY_DXF', reason: 'DXF binari: aquest validador només llegeix DXF ASCII. Torneu-lo a exportar com a DXF ASCII (R12–R2018).' };
-    if (head.startsWith('%PDF')) return { reasonCode: 'PDF', reason: 'PDF: no se\'n poden extreure camins vectorials de manera fiable. Cal el DXF o revisió manual.' };
+    if (/%PDF-/.test(head.slice(0, 1024))) return { reasonCode: 'PDF', reason: 'PDF: no se\'n poden extreure camins vectorials de manera fiable. Cal el DXF o revisió manual.' };
     if (/^AC10\d\d/.test(head)) return { reasonCode: 'DWG', reason: 'Fitxer DWG (' + head.slice(0, 6) + '): format propietari no llegible al navegador. Exporteu a DXF ASCII.' };
     if (/^ISO-10303-21/.test(head)) return { reasonCode: 'STEP_3D', reason: 'Fitxer STEP (model 3D): cal un desenvolupament 2D en DXF.' };
     if (/^\s*(<\?xml|<svg|<!DOCTYPE\s+svg)/i.test(head) || /^\s*<!--/.test(head) && /<svg[\s>]/i.test(head)) return { reasonCode: 'XML_SVG', reason: 'Fitxer SVG/XML.' };
@@ -1233,6 +1337,10 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     result.sizeBytes = input.length;
     const sn = sniff(input, fileName);
     let binTk = null;
+    if (sn && sn.reasonCode === 'PDF' && DFM.PdfImporter && /%PDF-/.test(typeof input === 'string' ? input.slice(0, 1024) : asciiPrefix(input, 1024))) {
+      const bytes = typeof input === 'string' ? Uint8Array.from(input, ch => ch.charCodeAt(0) & 255) : input;
+      try { return DFM.PdfImporter.parse(bytes, fileName); } catch (e) { return fail('PDF_DAMAGED', 'No s\'ha pogut llegir el PDF (' + String(e && e.message || e).slice(0, 80) + '). Derivar a revisió manual.'); }
+    }
     if (sn && sn.reasonCode === 'XML_SVG' && DFM.SvgImporter) return DFM.SvgImporter.parse(typeof input === 'string' ? input : decodeBytes(input), fileName, input.length);
     if (sn && sn.reasonCode === 'BINARY_DXF' && typeof input !== 'string') {
       binTk = tokenizeBinary(input);
@@ -1396,6 +1504,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     return result;
   }
 
+  /** Capa on els lectors d'SVG i PDF posen les formes plenes sense traç (fons, textos convertits, tramats) quan el fitxer també té traços: per defecte no es tallen. */
+  DFM.FILL_LAYER = 'FARCITS (sense traç)';
   DFM.DxfParser = { parse, sniff, tokenizeBinary, aciToRgb, classify, CUT_TYPES, ANNOT_TYPES, UNSUPPORTED_3D };
 })(DFM);
 
@@ -1491,9 +1601,34 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     }
     return m;
   }
+  /** Regles CSS simples de <style> (selectors d'etiqueta, .classe, #id i combinacions etiqueta.classe), com les que escriuen Illustrator i ezdxf. */
+  function parseCss(text) {
+    const rules = [];
+    const src = String(text).replace(/\/\*[\s\S]*?\*\//g, '');
+    const re = /([^{}@]+)\{([^{}]*)\}/g;
+    let m, order = 0;
+    while ((m = re.exec(src))) {
+      const decl = {};
+      for (const part of m[2].split(';')) { const i = part.indexOf(':'); if (i > 0) decl[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).replace(/!important/i, '').trim(); }
+      for (const selRaw of m[1].split(',')) {
+        const sel = selRaw.trim(), k = /^([a-zA-Z][\w-]*)?((?:\.[\w-]+)*)(?:#([\w-]+))?$/.exec(sel);
+        if (!sel || !k) continue;
+        const classes = k[2] ? k[2].slice(1).split('.') : [];
+        rules.push({ tag: k[1] ? k[1].toLowerCase() : null, classes, id: k[3] || null, decl, spec: (k[3] ? 100 : 0) + classes.length * 10 + (k[1] ? 1 : 0), order: order++ });
+      }
+    }
+    return rules;
+  }
+  let CSS = [];
   function styleOf(el) {
     const st = {};
     for (const k of ['stroke', 'fill', 'display', 'visibility']) if (el.attrs[k] !== undefined) st[k] = el.attrs[k];
+    if (CSS.length) {
+      const cls = (el.attrs.class || '').split(/\s+/).filter(Boolean);
+      const hit = CSS.filter(r => (!r.tag || r.tag === el.tag) && (!r.id || r.id === el.attrs.id) && r.classes.every(c => cls.includes(c)) && (r.tag || r.id || r.classes.length));
+      hit.sort((a, b) => a.spec - b.spec || a.order - b.order);
+      for (const r of hit) for (const k of ['stroke', 'fill', 'display', 'visibility']) if (r.decl[k] !== undefined) st[k] = r.decl[k];
+    }
     if (el.attrs.style) for (const part of el.attrs.style.split(';')) { const i = part.indexOf(':'); if (i > 0) st[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).trim(); }
     return st;
   }
@@ -1520,6 +1655,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     try { root = parseXml(text); } catch (e) { return fail('SVG_TOO_LARGE', 'L\'SVG té massa elements per analitzar-lo al navegador. Derivar a revisió manual.'); }
     const svg = find(root, 'svg');
     if (!svg) return fail('XML_NOT_SVG', 'Fitxer XML sense element <svg>: no és un dibuix vectorial SVG.');
+    CSS = [];
+    (function styles(el) { if (el.tag === 'style') CSS = CSS.concat(parseCss(el.text)); else for (const c of el.children) styles(c); })(svg);
+    if (CSS.length > 20000) CSS = CSS.slice(0, 20000);
 
     /* ---- unitats i sistema de coordenades ---- */
     const vb = (svg.attrs.viewbox || '').match(/[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g);
@@ -1555,9 +1693,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     ensureLayer('0');
     function push(type, cls, ctx, data) {
       if (result.entities.length >= MAX_ENTITIES) { truncated = true; return; }
-      const rgb = ctx.rgb;
+      const rgb = ctx.stroke || ctx.fill;
       ensureLayer(ctx.layer, rgb);
-      const e = Object.assign({ id: ++nextId, type, cls, layer: ctx.layer, color: rgb ? nearestAci(rgb) : 256, trueColor: rgb ? (rgb[0] << 16) | (rgb[1] << 8) | rgb[2] : null, handle: null, lineType: null, paperSpace: false, extrusion: null }, data);
+      const e = Object.assign({ _fillOnly: !ctx.stroke && cls === 'cut', id: ++nextId, type, cls, layer: ctx.layer, color: rgb ? nearestAci(rgb) : 256, trueColor: rgb ? (rgb[0] << 16) | (rgb[1] << 8) | rgb[2] : null, handle: null, lineType: null, paperSpace: false, extrusion: null }, data);
       result.entities.push(e);
       const inv = result.inventory; inv.total++; inv.byType[type] = (inv.byType[type] || 0) + 1; if (cls === 'cut') inv.cut++; else inv.annotation++;
     }
@@ -1611,7 +1749,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       const skip = () => { while (i < n && (d.charCodeAt(i) <= 32 || d[i] === ',')) i++; };
       const num = () => { skip(); const m = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(d.slice(i, i + 40)); if (!m) return NaN; i += m[0].length; return parseFloat(m[0]); };
       const flag = () => { skip(); const c = d[i]; if (c === '0' || c === '1') { i++; return c === '1'; } return null; };
-      let cur = [0, 0], start = [0, 0], prevCtl = null, prevCmd = '', cmd = '', guard = 0;
+      let cur = [0, 0], start = [0, 0], prevCtl = null, prevCmd = '', cmd = '', guard = 0, subFrom = result.entities.length;
+      const fillOnly = !ctx.stroke && !!ctx.fill;
+      const closeFill = () => { if (fillOnly && result.entities.length > subFrom && !same(cur, start)) line(T, ctx, cur, start); };   /* un farciment tanca el subcamí implícitament */
       while (i < n && guard++ < 2000000 && !truncated) {
         skip();
         if (i >= n) break;
@@ -1621,8 +1761,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
         else if (cmd === 'M') cmd = 'L'; else if (cmd === 'm') cmd = 'l';       /* coordenades implícites després d'un moveto */
         const rel = cmd === cmd.toLowerCase(), C = cmd.toUpperCase();
         const pt = () => { const x = num(), y = num(); return rel ? [cur[0] + x, cur[1] + y] : [x, y]; };
-        if (C === 'Z') { line(T, ctx, cur, start); cur = start.slice(); prevCtl = null; prevCmd = 'Z'; cmd = ''; continue; }
-        if (C === 'M') { const p = pt(); if (!fin(p[0], p[1])) break; cur = p; start = p.slice(); prevCtl = null; }
+        if (C === 'Z') { line(T, ctx, cur, start); cur = start.slice(); prevCtl = null; prevCmd = 'Z'; cmd = ''; subFrom = result.entities.length; continue; }
+        if (C === 'M') { const p = pt(); if (!fin(p[0], p[1])) break; closeFill(); cur = p; start = p.slice(); prevCtl = null; subFrom = result.entities.length; }
         else if (C === 'L') { const p = pt(); if (!fin(p[0], p[1])) break; line(T, ctx, cur, p); cur = p; prevCtl = null; }
         else if (C === 'H') { const x = num(); if (!fin(x)) break; const p = [rel ? cur[0] + x : x, cur[1]]; line(T, ctx, cur, p); cur = p; prevCtl = null; }
         else if (C === 'V') { const y = num(); if (!fin(y)) break; const p = [cur[0], rel ? cur[1] + y : y]; line(T, ctx, cur, p); cur = p; prevCtl = null; }
@@ -1653,6 +1793,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
         } else break;                                                             /* ordre desconeguda: s'atura aquest camí */
         prevCmd = C;
       }
+      closeFill();
     }
 
     /* ---- recorregut de l'arbre ---- */
@@ -1663,9 +1804,10 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       const tag = el.tag;
       if (tag === 'defs' || tag === 'symbol' && !useStack.length || tag === 'clippath' || tag === 'mask' || tag === 'pattern' || tag === 'marker' || tag === 'style' || tag === 'metadata' || tag === 'title' || tag === 'desc' || tag === 'script' || tag === 'lineargradient' || tag === 'radialgradient' || tag === 'filter' || tag === 'foreignobject') return;
       const M = el.attrs.transform ? Mat().mul(T, parseTransform(el.attrs.transform)) : T;
-      const c = { layer: ctx.layer, rgb: ctx.rgb };
-      const stroke = st.stroke !== undefined ? parseColor(st.stroke) : undefined;
-      if (stroke) c.rgb = stroke; else if (stroke === undefined && st.fill !== undefined && !ctx.rgb) { const f = parseColor(st.fill); if (f) c.rgb = f; }
+      const c = { layer: ctx.layer, stroke: ctx.stroke, fill: ctx.fill };
+      if (st.stroke !== undefined && st.stroke !== 'inherit') c.stroke = parseColor(st.stroke);
+      if (st.fill !== undefined && st.fill !== 'inherit') c.fill = parseColor(st.fill);
+      if (!c.stroke && !c.fill && tag !== 'g' && tag !== 'svg' && tag !== 'a' && tag !== 'switch' && tag !== 'symbol' && tag !== 'use' && tag !== 'text') { hidden++; return; }   /* sense traç ni farciment: invisible */
       if (tag === 'g' || tag === 'svg' || tag === 'a' || tag === 'switch' || tag === 'symbol') {
         if (tag === 'g') {
           const label = el.attrs['inkscape:groupmode'] === 'layer' ? (el.attrs['inkscape:label'] || el.attrs.id) : (depth === 1 && el.attrs.id ? el.attrs.id : null);
@@ -1714,7 +1856,15 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       }
       result.inventory.unknown += 0;                                               /* altres elements (p. ex. <desc>) no són geometria */
     }
-    walk(svg, ROOT, { layer: '0', rgb: null }, 0, []);
+    walk(svg, ROOT, { layer: '0', stroke: null, fill: [0, 0, 0] }, 0, []);     /* per defecte d'SVG: farciment negre, sense traç */
+    /* formes plenes sense traç: si el dibuix també té traços, són fons, textos convertits o tramats */
+    const fills = result.entities.filter(e => e._fillOnly);
+    if (fills.length && fills.length < result.inventory.cut) {
+      ensureLayer(DFM.FILL_LAYER, [128, 128, 128]);
+      for (const e of fills) e.layer = DFM.FILL_LAYER;
+      result.warnings.push({ code: 'FILLED_SHAPES_SET_ASIDE', message: fills.length + ' formes plenes sense traç (fons de pàgina, textos convertits o tramats) s\'han posat a la capa «' + DFM.FILL_LAYER + '» i no es tallen. Si n\'hi ha alguna que s\'hagi de tallar o gravar, canvieu-ne el rol a Capes (Vista Taller).' });
+    }
+    for (const e of result.entities) delete e._fillOnly;
 
     if (hidden) result.warnings.push({ code: 'SVG_HIDDEN_ELEMENTS', message: hidden + ' elements ocults de l\'SVG (display:none o visibility:hidden): no es validen.' });
     if (images) result.warnings.push({ code: 'SVG_RASTER_IMAGE', message: images + ' imatges de mapa de bits incrustades a l\'SVG: s\'ignoren, no contenen camins vectorials.' });
@@ -1728,6 +1878,644 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
   }
 
   DFM.SvgImporter = { parse, parseXml, parseTransform, parseColor, parseLength };
+})(DFM);
+
+/* ==========================================================================
+ * PdfImporter — llegeix els traçats vectorials d'un PDF (o d'un .ai d'Illustrator, que és un PDF)
+ * i els converteix al mateix model d'entitats que el DxfParser: LINE i SPLINE (Bézier exactes).
+ *
+ * Criteris:
+ *  - Un PDF no diu a quina escala es va imprimir el dibuix. Per defecte s'assumeix 1:1 (1 punt = 1/72 polzada),
+ *    però la validació QUEDA BLOQUEJADA fins que l'usuari confirma l'escala o la calibra amb una cota.
+ *  - Només es valida la primera pàgina. Els textos (glifs) no es converteixen: no són geometria de tall.
+ *  - Capes: si el PDF té contingut opcional (capes d'AutoCAD, Illustrator...), cada capa és una capa.
+ *  - Sense dependències: descompressor Deflate i analitzador PDF propis. Els PDF xifrats es deriven a revisió manual.
+ * ========================================================================== */
+var DFM = globalThis.DFM = globalThis.DFM || {};
+(function (DFM) {
+  'use strict';
+  const Mat = () => DFM.Mat;
+  const MAX_OUT = 96 * 1048576, MAX_OPS = 4000000, MAX_ENTITIES = 250000, MAX_FORM_DEPTH = 12, MAX_PAGES = 5000;
+  const PT = 25.4 / 72;
+
+  /* ------------------------------------------------------- Deflate (RFC 1951) -- */
+  const LBASE = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258];
+  const LEXT = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DBASE = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577];
+  const DEXT = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  const CLORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  /** Taula canònica de Huffman: per a cada longitud, quants codis i els símbols ordenats. */
+  function huff(lengths, n) {
+    const count = new Uint16Array(16), symbol = new Uint16Array(n), offs = new Uint16Array(16);
+    for (let i = 0; i < n; i++) count[lengths[i]]++;
+    count[0] = 0;
+    for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + count[i - 1];
+    for (let i = 0; i < n; i++) if (lengths[i]) symbol[offs[lengths[i]]++] = i;
+    return { count, symbol };
+  }
+  let FIXED = null;
+  /**
+   * Descomprimeix dades zlib o Deflate pur. Si el flux s'acaba abans d'hora retorna el que s'ha pogut llegir
+   * i marca truncated (molts PDF reals tenen fluxos amb la cua malmesa).
+   */
+  function inflate(data) {
+    let pos = 0;
+    if (data.length >= 2 && (data[0] & 0x0F) === 8 && ((data[0] << 8) | data[1]) % 31 === 0) pos = 2;
+    let bitbuf = 0, bitcnt = 0;
+    let out = new Uint8Array(Math.max(1024, data.length * 4)), olen = 0;
+    const need = n => { if (olen + n > out.length) { if (olen + n > MAX_OUT) throw new Error('flux massa gran'); let m = out.length * 2; while (m < olen + n) m *= 2; const o = new Uint8Array(Math.min(m, MAX_OUT)); o.set(out.subarray(0, olen)); out = o; } };
+    const END = {};
+    const bits = n => {
+      while (bitcnt < n) { if (pos >= data.length) throw END; bitbuf |= data[pos++] << bitcnt; bitcnt += 8; }
+      const v = bitbuf & ((1 << n) - 1); bitbuf >>>= n; bitcnt -= n; return v;
+    };
+    const decode = h => {
+      let code = 0, first = 0, index = 0;
+      for (let len = 1; len < 16; len++) {
+        if (bitcnt === 0) { if (pos >= data.length) throw END; bitbuf = data[pos++]; bitcnt = 8; }
+        code |= bitbuf & 1; bitbuf >>>= 1; bitcnt--;
+        const c = h.count[len];
+        if (code - c < first) return h.symbol[index + (code - first)];
+        index += c; first += c; first <<= 1; code <<= 1;
+      }
+      throw new Error('codi de Huffman invàlid');
+    };
+    let truncated = false;
+    try {
+      let last = 0;
+      while (!last) {
+        last = bits(1);
+        const type = bits(2);
+        if (type === 0) {
+          bitbuf = 0; bitcnt = 0;
+          if (pos + 4 > data.length) throw END;
+          const len = data[pos] | (data[pos + 1] << 8); pos += 4;
+          const take = Math.min(len, data.length - pos);
+          need(take); out.set(data.subarray(pos, pos + take), olen); olen += take; pos += take;
+          if (take < len) throw END;
+        } else if (type === 1 || type === 2) {
+          let lit, dist;
+          if (type === 1) {
+            if (!FIXED) {
+              const l = new Uint8Array(288); for (let i = 0; i < 288; i++) l[i] = i < 144 ? 8 : i < 256 ? 9 : i < 280 ? 7 : 8;
+              const d = new Uint8Array(30).fill(5);
+              FIXED = [huff(l, 288), huff(d, 30)];
+            }
+            lit = FIXED[0]; dist = FIXED[1];
+          } else {
+            const nlen = bits(5) + 257, ndist = bits(5) + 1, ncode = bits(4) + 4;
+            if (nlen > 286 || ndist > 30) throw new Error('capçalera de bloc invàlida');
+            const cl = new Uint8Array(19);
+            for (let i = 0; i < ncode; i++) cl[CLORDER[i]] = bits(3);
+            const ch = huff(cl, 19), lens = new Uint8Array(nlen + ndist);
+            for (let i = 0; i < nlen + ndist;) {
+              const sym = decode(ch);
+              if (sym < 16) lens[i++] = sym;
+              else {
+                let rep, val = 0;
+                if (sym === 16) { if (i === 0) throw new Error('repetició sense valor previ'); val = lens[i - 1]; rep = 3 + bits(2); }
+                else if (sym === 17) rep = 3 + bits(3); else rep = 11 + bits(7);
+                if (i + rep > nlen + ndist) throw new Error('repetició fora de rang');
+                while (rep--) lens[i++] = val;
+              }
+            }
+            lit = huff(lens.subarray(0, nlen), nlen); dist = huff(lens.subarray(nlen), ndist);
+          }
+          for (;;) {
+            let sym = decode(lit);
+            if (sym < 256) { if (olen >= out.length) need(1); out[olen++] = sym; continue; }
+            if (sym === 256) break;
+            sym -= 257;
+            if (sym >= 29) throw new Error('longitud invàlida');
+            const len = LBASE[sym] + bits(LEXT[sym]);
+            const ds = decode(dist);
+            if (ds >= 30) throw new Error('distància invàlida');
+            const d = DBASE[ds] + bits(DEXT[ds]);
+            if (d > olen) throw new Error('distància més enllà de l\'inici');
+            need(len);
+            for (let k = 0; k < len; k++, olen++) out[olen] = out[olen - d];
+          }
+        } else throw new Error('tipus de bloc 3');
+      }
+    } catch (e) {
+      if (e === END) truncated = true;
+      else if (olen === 0) throw e;
+      else truncated = true;
+    }
+    const res = out.slice(0, olen);
+    res.truncated = truncated;
+    return res;
+  }
+
+  /* ------------------------------------------------------------- lèxic PDF -- */
+  const WS = c => c === 32 || c === 10 || c === 13 || c === 9 || c === 12 || c === 0;
+  const DELIM = c => c === 40 || c === 41 || c === 60 || c === 62 || c === 91 || c === 93 || c === 123 || c === 125 || c === 47 || c === 37;
+  class Lexer {
+    constructor(s, pos) { this.s = s; this.pos = pos || 0; }
+    skip() {
+      const s = this.s;
+      for (;;) {
+        while (this.pos < s.length && WS(s.charCodeAt(this.pos))) this.pos++;
+        if (s.charCodeAt(this.pos) === 37) { while (this.pos < s.length && s[this.pos] !== '\n' && s[this.pos] !== '\r') this.pos++; } else return;
+      }
+    }
+    /** Següent testimoni: {t:'num'|'name'|'str'|'kw'|'['|']'|'<<'|'>>'|'eof', v} */
+    next() {
+      this.skip();
+      const s = this.s, n = s.length;
+      if (this.pos >= n) return { t: 'eof' };
+      const c = s.charCodeAt(this.pos);
+      if (c === 91) { this.pos++; return { t: '[' }; }
+      if (c === 93) { this.pos++; return { t: ']' }; }
+      if (c === 123 || c === 125) { this.pos++; return this.next(); }
+      if (c === 60 && s.charCodeAt(this.pos + 1) === 60) { this.pos += 2; return { t: '<<' }; }
+      if (c === 62 && s.charCodeAt(this.pos + 1) === 62) { this.pos += 2; return { t: '>>' }; }
+      if (c === 60) {
+        const end = s.indexOf('>', this.pos);
+        const hex = s.slice(this.pos + 1, end < 0 ? n : end).replace(/[^0-9A-Fa-f]/g, '');
+        this.pos = end < 0 ? n : end + 1;
+        let v = ''; for (let i = 0; i < hex.length; i += 2) v += String.fromCharCode(parseInt((hex[i] + (hex[i + 1] || '0')), 16));
+        return { t: 'str', v };
+      }
+      if (c === 40) {
+        let depth = 1, v = '', i = this.pos + 1;
+        while (i < n && depth > 0) {
+          const ch = s[i];
+          if (ch === '\\') {
+            const e = s[i + 1];
+            if (e === 'n') { v += '\n'; i += 2; } else if (e === 'r') { v += '\r'; i += 2; } else if (e === 't') { v += '\t'; i += 2; }
+            else if (e === 'b') { v += '\b'; i += 2; } else if (e === 'f') { v += '\f'; i += 2; }
+            else if (e >= '0' && e <= '7') { let o = ''; let j = i + 1; while (j < n && o.length < 3 && s[j] >= '0' && s[j] <= '7') o += s[j++]; v += String.fromCharCode(parseInt(o, 8) & 255); i = j; }
+            else if (e === '\r') { i += s[i + 2] === '\n' ? 3 : 2; } else if (e === '\n') i += 2;
+            else { v += e || ''; i += 2; }
+            continue;
+          }
+          if (ch === '(') depth++; else if (ch === ')') { depth--; if (!depth) break; }
+          v += ch; i++;
+        }
+        this.pos = i + 1;
+        return { t: 'str', v };
+      }
+      if (c === 47) {
+        let i = this.pos + 1;
+        while (i < n && !WS(s.charCodeAt(i)) && !DELIM(s.charCodeAt(i))) i++;
+        const v = s.slice(this.pos + 1, i).replace(/#([0-9A-Fa-f]{2})/g, (m, h) => String.fromCharCode(parseInt(h, 16)));
+        this.pos = i;
+        return { t: 'name', v };
+      }
+      let i = this.pos;
+      while (i < n && !WS(s.charCodeAt(i)) && !DELIM(s.charCodeAt(i))) i++;
+      if (i === this.pos) { this.pos++; return this.next(); }        /* delimitador solt (p. ex. ')'): s'omet */
+      const w = s.slice(this.pos, i);
+      this.pos = i;
+      if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(w)) return { t: 'num', v: parseFloat(w) };
+      if (/^[+-]?\d*\.?\d*$/.test(w)) return { t: 'num', v: parseFloat(w) || 0 };   /* p. ex. «-» o «.»: zero, com fan els visors */
+      return { t: 'kw', v: w };
+    }
+    /** Valor complet (objectes de fitxer): resol «n g R» com a referència {R:n}. */
+    value(tok, allowRef) {
+      tok = tok || this.next();
+      if (tok.t === 'num') {
+        if (allowRef) {
+          const save = this.pos, a = this.next();
+          if (a.t === 'num' && Number.isInteger(a.v)) { const b = this.next(); if (b.t === 'kw' && b.v === 'R') return { R: tok.v }; }
+          this.pos = save;
+        }
+        return tok.v;
+      }
+      if (tok.t === 'name') return { N: tok.v };
+      if (tok.t === 'str') return { S: tok.v };
+      if (tok.t === '[') { const a = []; for (let k = 0; k < 1000000; k++) { const t = this.next(); if (t.t === ']' || t.t === 'eof') break; a.push(this.value(t, allowRef)); } return a; }
+      if (tok.t === '<<') {
+        const d = Object.create(null);
+        for (let k = 0; k < 100000; k++) {
+          const t = this.next();
+          if (t.t === '>>' || t.t === 'eof') break;
+          if (t.t !== 'name') continue;
+          d[t.v] = this.value(null, allowRef);
+        }
+        return d;
+      }
+      if (tok.t === 'kw') return tok.v === 'true' ? true : tok.v === 'false' ? false : null;
+      return null;
+    }
+  }
+  /* Els diccionaris es creen sense prototip; noms {N}, textos {S} i referències {R} són objectes normals. Així una clau
+     /N, /S o /R d'un diccionari (p. ex. /N d'un flux d'objectes) no es confon mai amb un nom, un text o una referència. */
+  const isDict = v => !!v && typeof v === 'object' && Object.getPrototypeOf(v) === null;
+  const plain = v => !!v && typeof v === 'object' && !Array.isArray(v) && Object.getPrototypeOf(v) !== null;
+  const nameOf = v => (plain(v) && typeof v.N === 'string' ? v.N : null);
+  const isRef = v => plain(v) && typeof v.R === 'number';
+
+  /* -------------------------------------------------------- filtres de flux -- */
+  function ascii85(b) {
+    const out = []; let tup = 0, cnt = 0;
+    for (let i = 0; i < b.length; i++) {
+      const c = b[i];
+      if (c === 126) break;                                           /* ~> */
+      if (WS(c)) continue;
+      if (c === 122 && cnt === 0) { out.push(0, 0, 0, 0); continue; }
+      if (c < 33 || c > 117) continue;
+      tup = tup * 85 + (c - 33); cnt++;
+      if (cnt === 5) { out.push((tup >>> 24) & 255, (tup >>> 16) & 255, (tup >>> 8) & 255, tup & 255); tup = 0; cnt = 0; }
+    }
+    if (cnt > 1) { for (let k = cnt; k < 5; k++) tup = tup * 85 + 84; for (let k = 0; k < cnt - 1; k++) out.push((tup >>> (24 - 8 * k)) & 255); }
+    return Uint8Array.from(out);
+  }
+  function asciiHex(b) {
+    const out = []; let hi = -1;
+    for (let i = 0; i < b.length; i++) {
+      const c = b[i]; if (c === 62) break;
+      const v = c >= 48 && c <= 57 ? c - 48 : c >= 65 && c <= 70 ? c - 55 : c >= 97 && c <= 102 ? c - 87 : -1;
+      if (v < 0) continue;
+      if (hi < 0) hi = v; else { out.push(hi * 16 + v); hi = -1; }
+    }
+    if (hi >= 0) out.push(hi * 16);
+    return Uint8Array.from(out);
+  }
+  function lzw(b, early) {
+    const out = []; let dict = [], bitpos = 0, width = 9, prev = null;
+    const reset = () => { dict = []; for (let i = 0; i < 256; i++) dict.push([i]); dict.push(null, null); width = 9; prev = null; };
+    reset();
+    for (let guard = 0; guard < 50000000; guard++) {
+      if (bitpos + width > b.length * 8) break;
+      let code = 0; for (let k = 0; k < width; k++) { code = (code << 1) | ((b[(bitpos + k) >> 3] >> (7 - ((bitpos + k) & 7))) & 1); }
+      bitpos += width;
+      if (code === 256) { reset(); continue; }
+      if (code === 257) break;
+      let entry = code < dict.length && dict[code] ? dict[code] : prev ? prev.concat(prev[0]) : null;
+      if (!entry) break;
+      for (const x of entry) out.push(x);
+      if (prev) dict.push(prev.concat(entry[0]));
+      prev = entry;
+      if (out.length > MAX_OUT) throw new Error('flux massa gran');
+      const lim = dict.length + (early ? 1 : 0);
+      width = lim >= 2048 ? 12 : lim >= 1024 ? 11 : lim >= 512 ? 10 : 9;
+    }
+    return Uint8Array.from(out);
+  }
+  /** Predictors PNG (DecodeParms /Predictor ≥ 10), habituals als fluxos d'objectes. */
+  function unpredict(b, parms) {
+    const pred = parms && typeof parms.Predictor === 'number' ? parms.Predictor : 1;
+    if (pred < 10) return b;
+    const colors = parms.Colors || 1, bpc = parms.BitsPerComponent || 8, cols = parms.Columns || 1;
+    const bpp = Math.max(1, Math.ceil(colors * bpc / 8)), rowLen = Math.ceil(colors * bpc * cols / 8);
+    const rows = Math.floor(b.length / (rowLen + 1)), out = new Uint8Array(rows * rowLen);
+    for (let r = 0; r < rows; r++) {
+      const ft = b[r * (rowLen + 1)], src = r * (rowLen + 1) + 1, dst = r * rowLen;
+      for (let i = 0; i < rowLen; i++) {
+        const x = b[src + i], a = i >= bpp ? out[dst + i - bpp] : 0, up = r ? out[dst - rowLen + i] : 0, ul = r && i >= bpp ? out[dst - rowLen + i - bpp] : 0;
+        let v;
+        if (ft === 1) v = x + a; else if (ft === 2) v = x + up; else if (ft === 3) v = x + ((a + up) >> 1);
+        else if (ft === 4) { const p = a + up - ul, pa = Math.abs(p - a), pb = Math.abs(p - up), pc = Math.abs(p - ul); v = x + (pa <= pb && pa <= pc ? a : pb <= pc ? up : ul); }
+        else v = x;
+        out[dst + i] = v & 255;
+      }
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ parse -- */
+  /**
+   * @param {Uint8Array} bytes
+   * @param {string} fileName
+   * @returns {object} mateix format que DxfParser.parse
+   */
+  function parse(bytes, fileName) {
+    const t0 = (typeof performance !== 'undefined' ? performance.now() : Date.now());
+    const result = {
+      status: 'ok', reasonCode: null, reason: null, fileName: fileName || '', sourceFormat: 'pdf',
+      header: Object.create(null), acadVersion: 'PDF', insUnits: null, measurement: null,
+      layers: Object.create(null), blocks: Object.create(null), entities: [],
+      inventory: { byType: Object.create(null), cut: 0, annotation: 0, insert: 0, minsert: 0, unsupported3d: 0, unknown: 0, paperSpace: 0, inBlocks: 0, total: 0 },
+      warnings: [], sizeBytes: bytes.length, parseMs: 0, unitHint: null
+    };
+    const done = () => { result.parseMs = (typeof performance !== 'undefined' ? performance.now() : Date.now()) - t0; return result; };
+    const fail = (code, reason) => { result.status = 'unsupported'; result.reasonCode = code; result.reason = reason; result.entities = []; return done(); };
+    const warnSet = new Map();
+    const warn = (code, message) => { if (!warnSet.has(code)) { warnSet.set(code, true); result.warnings.push({ code, message }); } };
+
+    /* text binari (1 caràcter = 1 byte) per poder fer servir expressions regulars sobre el fitxer */
+    let s = '';
+    for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768));
+    const head = s.indexOf('%PDF-');
+    if (head < 0 || head > 1024) return fail('PDF', 'El fitxer no comença com un PDF.');
+    result.acadVersion = 'PDF ' + (s.slice(head + 5, head + 8).match(/^\d\.\d/) || ['?'])[0];
+
+    /* ---- objectes: lectura seqüencial que salta el contingut dels fluxos ---- */
+    const objs = new Map();                                   /* núm. -> {pos} | {val} | {stm, idx} */
+    const trailers = [];
+    const re = /(\d+)\s+(\d+)\s+obj\b/g;
+    let m, scanned = 0;
+    while ((m = re.exec(s))) {
+      if (++scanned > 2000000) break;
+      const num = +m[1], lx = new Lexer(s, re.lastIndex);
+      let val;
+      try { val = lx.value(null, true); } catch (e) { continue; }
+      const entry = { pos: m.index, val, stream: null };
+      lx.skip();
+      if (s.startsWith('stream', lx.pos) && isDict(val)) {
+        let start = lx.pos + 6;
+        if (s[start] === '\r') start++;
+        if (s[start] === '\n') start++;
+        let end = -1;
+        if (typeof val.Length === 'number' && val.Length >= 0 && start + val.Length <= s.length && /^\s*endstream/.test(s.substr(start + val.Length, 32))) end = start + val.Length;
+        if (end < 0) { const e = s.indexOf('endstream', start); end = e < 0 ? s.length : e; while (end > start && (s[end - 1] === '\n' || s[end - 1] === '\r')) end--; }
+        entry.stream = { start, end };
+        re.lastIndex = end;
+      } else re.lastIndex = Math.max(re.lastIndex, lx.pos);
+      objs.set(num, entry);
+      if (isDict(val) && nameOf(val.Type) === 'XRef') trailers.push(val);
+    }
+    { const tr = /trailer\s*<</g; let t; while ((t = tr.exec(s))) { try { trailers.push(new Lexer(s, t.index + 7).value(null, true)); } catch (e) { /* tràiler il·legible */ } } }
+    if (!objs.size) return fail('PDF_DAMAGED', 'No s\'ha trobat cap objecte dins el PDF: el fitxer està malmès o no és un PDF.');
+    if (trailers.some(t => isDict(t) && t.Encrypt !== undefined && t.Encrypt !== null)) return fail('PDF_ENCRYPTED', 'PDF protegit amb contrasenya o xifrat: no se\'n pot llegir el contingut. Demaneu-lo sense protecció o en DXF.');
+
+    const decodeStream = (dict, range) => {
+      let data = bytes.subarray(range.start, range.end);
+      let filters = dict.Filter, parms = dict.DecodeParms;
+      if (filters === undefined || filters === null) filters = [];
+      if (!Array.isArray(filters)) filters = [filters];
+      if (!Array.isArray(parms)) parms = [parms];
+      for (let k = 0; k < filters.length; k++) {
+        const f = nameOf(resolve(filters[k])), p = resolve(parms[k]);
+        if (f === 'FlateDecode' || f === 'Fl') { data = inflate(data); if (data.truncated) warn('PDF_STREAM_TRUNCATED', 'Algun flux comprimit del PDF està malmès: s\'ha llegit fins on ha estat possible. Reviseu que no hi falti geometria.'); data = unpredict(data, isDict(p) ? p : null); }
+        else if (f === 'ASCII85Decode' || f === 'A85') data = ascii85(data);
+        else if (f === 'ASCIIHexDecode' || f === 'AHx') data = asciiHex(data);
+        else if (f === 'LZWDecode' || f === 'LZW') { data = lzw(data, !(isDict(p) && p.EarlyChange === 0)); data = unpredict(data, isDict(p) ? p : null); }
+        else return null;                                         /* filtre d'imatge (DCT, JBIG2...) o desconegut */
+      }
+      return data;
+    };
+    const toStr = b => { let o = ''; for (let i = 0; i < b.length; i += 32768) o += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return o; };
+    const stmCache = new Map();
+    function loadObjStm(num) {
+      if (stmCache.has(num)) return stmCache.get(num);
+      stmCache.set(num, null);
+      const e = objs.get(num);
+      if (!e || !e.stream || !isDict(e.val)) return null;
+      let data; try { data = decodeStream(e.val, e.stream); } catch (err) { return null; }
+      if (!data) return null;
+      const str = toStr(data), n = Math.min(e.val.N || 0, 200000), first = e.val.First || 0;
+      const lx = new Lexer(str, 0), list = [];
+      for (let i = 0; i < n; i++) { const a = lx.next(), b = lx.next(); if (a.t !== 'num' || b.t !== 'num') break; list.push([a.v, b.v]); }
+      const out = new Map();
+      for (const [on, off] of list) { try { out.set(on, new Lexer(str, first + off).value(null, true)); } catch (err) { /* objecte il·legible */ } }
+      stmCache.set(num, out);
+      return out;
+    }
+    /* objectes dins de fluxos d'objectes (PDF 1.5+): només si no hi ha una versió directa */
+    for (const [num, e] of Array.from(objs.entries())) {
+      if (isDict(e.val) && nameOf(e.val.Type) === 'ObjStm') {
+        const inner = loadObjStm(num);
+        if (inner) for (const [on, v] of inner) if (!objs.has(on)) objs.set(on, { val: v, stream: null });
+      }
+    }
+    let resolveDepth = 0;
+    function resolve(v) {
+      let k = 0;
+      while (isRef(v) && k++ < 32) { const e = objs.get(v.R); v = e ? e.val : null; }
+      return v === undefined ? null : v;
+    }
+    const streamOf = ref => { const e = isRef(ref) ? objs.get(ref.R) : null; return e && e.stream ? e : null; };
+    void resolveDepth;
+
+    /* ---- pàgines en ordre, amb atributs heretats ---- */
+    let root = null;
+    for (let i = trailers.length - 1; i >= 0 && !root; i--) if (isDict(trailers[i]) && isDict(resolve(trailers[i].Root))) root = resolve(trailers[i].Root);
+    if (!root) for (const e of objs.values()) if (isDict(e.val) && nameOf(e.val.Type) === 'Catalog') { root = e.val; break; }
+    const pages = [];
+    const seen = new Set();
+    function walkPages(node, inh, depth) {
+      if (!isDict(node) || depth > 64 || pages.length >= MAX_PAGES || seen.has(node)) return;
+      seen.add(node);
+      const h = { Resources: node.Resources !== undefined ? node.Resources : inh.Resources, MediaBox: node.MediaBox !== undefined ? node.MediaBox : inh.MediaBox, UserUnit: node.UserUnit !== undefined ? node.UserUnit : inh.UserUnit };
+      const kids = resolve(node.Kids);
+      if (Array.isArray(kids) && nameOf(node.Type) !== 'Page') { for (const k of kids) walkPages(resolve(k), h, depth + 1); return; }
+      if (nameOf(node.Type) === 'Page' || node.Contents !== undefined) pages.push({ node, inh: h });
+    }
+    if (root) walkPages(resolve(root.Pages), {}, 0);
+    if (!pages.length) {
+      const nums = Array.from(objs.keys()).sort((a, b) => a - b);
+      for (const k of nums) { const v = objs.get(k).val; if (isDict(v) && nameOf(v.Type) === 'Page') pages.push({ node: v, inh: {} }); }
+    }
+    if (!pages.length) return fail('PDF_DAMAGED', 'El PDF no té cap pàgina llegible.');
+    if (pages.length > 1) warn('PDF_MULTIPAGE', 'El PDF té ' + pages.length + ' pàgines: només es valida la primera. Si cada pàgina és una peça, envieu-les per separat.');
+
+    /* ---- capes (contingut opcional) ---- */
+    const ocName = new Map();                                  /* objecte OCG -> nom */
+    const offOcgs = new Set();
+    const ocp = root ? resolve(root.OCProperties) : null;
+    if (isDict(ocp)) {
+      const list = resolve(ocp.OCGs);
+      if (Array.isArray(list)) for (const r of list) { const g = resolve(r); if (isDict(g)) ocName.set(g, cleanLayer(plain(g.Name) && typeof g.Name.S === 'string' ? decodePdfText(g.Name.S) : 'Capa')); }
+      const d = resolve(ocp.D);
+      if (isDict(d) && Array.isArray(resolve(d.OFF))) for (const r of resolve(d.OFF)) { const g = resolve(r); if (isDict(g)) offOcgs.add(g); }
+    }
+
+    /* ---- intèrpret del contingut ---- */
+    let nextId = 0, truncated = false, texts = 0, images = 0, clipsIgnored = 0, ops = 0, filledOnly = 0;
+    const layerRgb = Object.create(null);
+    const ensureLayer = (name, off) => { if (!result.layers[name]) result.layers[name] = { name, aci: 7, rgb: [255, 255, 255], off: !!off, frozen: false, lineType: 'CONTINUOUS', trueColor: null }; };
+    const P3 = p => ({ x: p[0], y: p[1], z: 0 });
+    const rgbToInt = c => (c[0] << 16) | (c[1] << 8) | c[2];
+    function emit(type, gs, layer, data) {
+      if (result.entities.length >= MAX_ENTITIES) { truncated = true; return; }
+      const rgb = data._fillOnly ? gs.fill : gs.stroke;
+      const e = Object.assign({ id: ++nextId, type, cls: 'cut', layer, color: rgb ? nearestAci(rgb) : 256, trueColor: rgb ? rgbToInt(rgb) : null, handle: null, lineType: null, paperSpace: false, extrusion: null }, data);
+      result.entities.push(e);
+      const inv = result.inventory; inv.total++; inv.byType[type] = (inv.byType[type] || 0) + 1; inv.cut++;
+      if (!layerRgb[layer] && rgb) layerRgb[layer] = rgb;
+    }
+    const same = (a, b) => Math.abs(a[0] - b[0]) < 1e-9 && Math.abs(a[1] - b[1]) < 1e-9;
+    const fin = p => Number.isFinite(p[0]) && Number.isFinite(p[1]) && Math.abs(p[0]) < 1e12 && Math.abs(p[1]) < 1e12;
+
+    function runContent(str, resources, ctm, depth, formsSeen) {
+      const lx = new Lexer(str, 0);
+      const stack = [];
+      let gs = { ctm, stroke: [0, 0, 0], fill: [0, 0, 0], sCS: 'DeviceGray', fCS: 'DeviceGray' };
+      const gstack = [];
+      const mc = [];                                             /* pila de contingut marcat: nom de capa o null */
+      let path = [], cur = null, start = null, clip = false;
+      const tp = (x, y) => { const T = gs.ctm; return [T[0] * x + T[2] * y + T[4], T[1] * x + T[3] * y + T[5]]; };
+      const layerNow = () => { for (let i = mc.length - 1; i >= 0; i--) if (mc[i]) return mc[i]; return '0'; };
+      const res = isDict(resolve(resources)) ? resolve(resources) : Object.create(null);
+      const resDict = k => { const d = resolve(res[k]); return isDict(d) ? d : null; };
+      const toRgb = (cs, v) => {
+        const n = v.filter(x => typeof x === 'number');
+        if (n.length >= 4) { const k = n[3]; return [0, 1, 2].map(i => Math.round(255 * (1 - Math.min(1, n[i] + k)))); }
+        if (n.length >= 3) return n.slice(0, 3).map(x => Math.max(0, Math.min(255, Math.round(x * 255))));
+        if (n.length >= 1) { const g = Math.max(0, Math.min(255, Math.round(n[0] * 255))); return [g, g, g]; }
+        return [0, 0, 0];
+      };
+      function paint(stroke, fill, close) {
+        if (clip) { clipsIgnored++; clip = false; path = []; cur = null; return; }
+        if (!stroke && fill) filledOnly++;
+        const ly = layerNow(), lname = ly && ly.name ? ly.name : '0';
+        ensureLayer(lname, ly && ly.hidden);
+        {
+          for (const sp of path) {
+            if (!sp.segs.length) continue;
+            for (const g of sp.segs) {
+              if (g.length === 2) { if (!same(g[0], g[1])) emit('LINE', gs, lname, { _fillOnly: !stroke, p1: P3(g[0]), p2: P3(g[1]) }); }
+              else if (!(same(g[0], g[1]) && same(g[1], g[2]) && same(g[2], g[3]))) emit('SPLINE', gs, lname, { _fillOnly: !stroke, flags: 8, closed: false, periodic: false, rational: false, degree: 3, declaredKnots: 8, declaredControlPoints: 4, declaredFitPoints: 0, knots: [0, 0, 0, 0, 1, 1, 1, 1], weights: [], controlPoints: g.map(P3), fitPoints: [] });
+            }
+            const a = sp.segs[sp.segs.length - 1], last = a[a.length - 1];
+            if ((close || fill || sp.closed) && !same(last, sp.start)) emit('LINE', gs, lname, { _fillOnly: !stroke, p1: P3(last), p2: P3(sp.start) });
+          }
+        }
+        path = []; cur = null;
+      }
+      const sub = () => { if (!path.length || path[path.length - 1].segs.length) path.push({ start: cur, segs: [], closed: false }); else path[path.length - 1].start = cur; };
+      const num = k => { const v = stack[stack.length - k]; return typeof v === 'number' ? v : NaN; };
+      while (!truncated) {
+        if (++ops > MAX_OPS) { truncated = true; warn('PDF_TOO_COMPLEX', 'El PDF té massa operacions de dibuix: s\'ha llegit només una part. Derivar a revisió manual.'); break; }
+        const tok = lx.next();
+        if (tok.t === 'eof') break;
+        if (tok.t !== 'kw') { stack.push(lx.value(tok, false)); if (stack.length > 4096) stack.splice(0, stack.length - 64); continue; }
+        const op = tok.v;
+        switch (op) {
+          case 'q': if (gstack.length < 256) gstack.push(gs); gs = Object.assign({}, gs); break;
+          case 'Q': if (gstack.length) gs = gstack.pop(); break;
+          case 'cm': { const v = [num(6), num(5), num(4), num(3), num(2), num(1)]; if (v.every(Number.isFinite)) gs.ctm = Mat().mul(gs.ctm, v); break; }
+          case 'm': { const p = tp(num(2), num(1)); if (fin(p)) { cur = p; sub(); } break; }
+          case 'l': { const p = tp(num(2), num(1)); if (fin(p) && cur) { if (!path.length) sub(); path[path.length - 1].segs.push([cur, p]); cur = p; } else if (fin(p)) { cur = p; sub(); } break; }
+          case 'c': case 'v': case 'y': {
+            let c1, c2, p;
+            if (op === 'c') { c1 = tp(num(6), num(5)); c2 = tp(num(4), num(3)); p = tp(num(2), num(1)); }
+            else if (op === 'v') { c1 = cur; c2 = tp(num(4), num(3)); p = tp(num(2), num(1)); }
+            else { c1 = tp(num(4), num(3)); p = tp(num(2), num(1)); c2 = p; }
+            if (cur && c1 && fin(c1) && fin(c2) && fin(p)) { if (!path.length) sub(); path[path.length - 1].segs.push([cur, c1, c2, p]); cur = p; }
+            break;
+          }
+          case 'h': if (path.length && cur) { const sp = path[path.length - 1]; if (sp.segs.length && !same(cur, sp.start)) sp.segs.push([cur, sp.start]); sp.closed = true; cur = sp.start; } break;
+          case 're': {
+            const x = num(4), y = num(3), w = num(2), hh = num(1);
+            if ([x, y, w, hh].every(Number.isFinite) && (w !== 0 || hh !== 0)) {
+              const a = tp(x, y), b = tp(x + w, y), c = tp(x + w, y + hh), d = tp(x, y + hh);
+              if ([a, b, c, d].every(fin)) { path.push({ start: a, segs: [[a, b], [b, c], [c, d], [d, a]], closed: true }); cur = a; }
+            }
+            break;
+          }
+          case 'S': paint(true, false, false); break;
+          case 's': paint(true, false, true); break;
+          case 'f': case 'F': case 'f*': paint(false, true, true); break;
+          case 'B': case 'B*': paint(true, true, true); break;
+          case 'b': case 'b*': paint(true, true, true); break;
+          case 'n': if (clip) clipsIgnored++; clip = false; path = []; cur = null; break;
+          case 'W': case 'W*': clip = true; break;
+          case 'RG': gs.stroke = toRgb('rgb', stack.slice(-3)); break;
+          case 'rg': gs.fill = toRgb('rgb', stack.slice(-3)); break;
+          case 'G': gs.stroke = toRgb('gray', stack.slice(-1)); break;
+          case 'g': gs.fill = toRgb('gray', stack.slice(-1)); break;
+          case 'K': gs.stroke = toRgb('cmyk', stack.slice(-4)); break;
+          case 'k': gs.fill = toRgb('cmyk', stack.slice(-4)); break;
+          case 'SC': case 'SCN': gs.stroke = toRgb('', stack.filter(x => typeof x === 'number').slice(-4)); break;
+          case 'sc': case 'scn': gs.fill = toRgb('', stack.filter(x => typeof x === 'number').slice(-4)); break;
+          case 'BT': break;
+          case 'Tj': case 'TJ': case '\'': case '"': texts++; break;
+          case 'BMC': mc.push(null); break;
+          case 'BDC': {
+            const tag = nameOf(stack[stack.length - 2]);
+            let ly = null;
+            if (tag === 'OC') {
+              const prop = stack[stack.length - 1];
+              let g = nameOf(prop) ? (resDict('Properties') ? resolve(resDict('Properties')[nameOf(prop)]) : null) : resolve(prop);
+              if (isDict(g) && nameOf(g.Type) === 'OCMD') { const og = resolve(g.OCGs); g = Array.isArray(og) ? resolve(og[0]) : isDict(og) ? og : null; }
+              if (isDict(g)) ly = { name: ocName.get(g) || cleanLayer(plain(g.Name) && typeof g.Name.S === 'string' ? decodePdfText(g.Name.S) : 'Capa'), hidden: offOcgs.has(g) };
+            }
+            mc.push(ly);
+            break;
+          }
+          case 'EMC': mc.pop(); break;
+          case 'Do': {
+            const nm = nameOf(stack[stack.length - 1]), xo = resDict('XObject');
+            const ref = xo && nm ? xo[nm] : null, e = streamOf(ref);
+            if (!e || !isDict(e.val)) break;
+            const st = nameOf(e.val.Subtype);
+            if (st === 'Image') { images++; break; }
+            if (st !== 'Form' || depth >= MAX_FORM_DEPTH || formsSeen.has(ref.R)) break;
+            let data; try { data = decodeStream(e.val, e.stream); } catch (err) { data = null; }
+            if (!data) break;
+            const mx = Array.isArray(e.val.Matrix) && e.val.Matrix.length === 6 && e.val.Matrix.every(x => typeof x === 'number') ? e.val.Matrix : [1, 0, 0, 1, 0, 0];
+            const fs2 = new Set(formsSeen); fs2.add(ref.R);
+            const saved = { path, cur, mcLen: mc.length };
+            runContent(toStr(data), e.val.Resources !== undefined ? e.val.Resources : res, Mat().mul(gs.ctm, mx), depth + 1, fs2);
+            path = saved.path; cur = saved.cur;
+            break;
+          }
+          case 'BI': {                                            /* imatge en línia: se salten les dades binàries */
+            images++;
+            const id = str.indexOf('ID', lx.pos);
+            if (id < 0) { lx.pos = str.length; break; }
+            const ei = str.slice(id + 3).search(/\sEI(\s|$)/);
+            lx.pos = ei < 0 ? str.length : id + 3 + ei + 3;
+            break;
+          }
+          default: break;
+        }
+        stack.length = 0;
+      }
+    }
+
+    const pg = pages[0];
+    const uu = typeof resolve(pg.inh.UserUnit) === 'number' && resolve(pg.inh.UserUnit) > 0 ? resolve(pg.inh.UserUnit) : 1;
+    let contents = resolve(pg.node.Contents);
+    const refs = Array.isArray(contents) ? contents : pg.node.Contents ? [pg.node.Contents] : [];
+    let str = '', undecodable = 0;
+    for (const r of refs) {
+      const e = streamOf(r);
+      if (!e) continue;
+      let data; try { data = decodeStream(e.val, e.stream); } catch (err) { data = null; }
+      if (!data) { undecodable++; continue; }
+      str += toStr(data) + '\n';
+    }
+    if (undecodable) warn('PDF_UNSUPPORTED_FILTER', undecodable + ' fluxos de contingut del PDF fan servir una compressió no suportada: no s\'han llegit.');
+    try { runContent(str, pg.inh.Resources, [uu, 0, 0, uu, 0, 0], 0, new Set()); }
+    catch (e) { return fail('PDF_DAMAGED', 'No s\'ha pogut interpretar el contingut del PDF (' + String(e && e.message || e).slice(0, 80) + ').'); }
+
+    const fills = result.entities.filter(e => e._fillOnly);
+    if (fills.length && fills.length < result.inventory.cut) {
+      ensureLayer(DFM.FILL_LAYER);
+      result.layers[DFM.FILL_LAYER].rgb = [128, 128, 128]; result.layers[DFM.FILL_LAYER].aci = 8;
+      for (const e of fills) e.layer = DFM.FILL_LAYER;
+      warn('FILLED_SHAPES_SET_ASIDE', fills.length + ' trams de formes plenes sense traç (fons de pàgina, textos convertits o tramats) s\'han posat a la capa «' + DFM.FILL_LAYER + '» i no es tallen. Si n\'hi ha alguna que s\'hagi de tallar o gravar, canvieu-ne el rol a Capes (Vista Taller).');
+    }
+    for (const e of result.entities) delete e._fillOnly;
+    /* colors de capa: el primer traç de cada capa */
+    for (const k of Object.keys(result.layers)) { const c = layerRgb[k]; if (c) { result.layers[k].rgb = c; result.layers[k].aci = nearestAci(c); } }
+
+    const factor = PT;
+    result.unitHint = {
+      defaultFactor: factor, requireConfirm: true, allowCalibration: true,
+      note: 'Un PDF no diu a quina escala es va dibuixar. S\'ha suposat 1:1 (impressió a mida real). Confirmeu l\'escala, o mesureu una cota coneguda amb la regla i calibreu.',
+      candidates: [[1, '1:1 (mida real)'], [2, '1:2'], [5, '1:5'], [10, '1:10'], [20, '1:20'], [0.5, '2:1']].map(([k, l]) => ({ factor: factor * k, label: l }))
+    };
+    if (texts) warn('PDF_TEXT_IGNORED', texts + ' textos del PDF no es converteixen en geometria (no es tallen). Si cal gravar-los, convertiu-los a traçats al programa de dibuix.');
+    if (images) warn('PDF_IMAGES_IGNORED', images + ' imatges de mapa de bits dins el PDF s\'ignoren.');
+    if (clipsIgnored) warn('PDF_CLIP_IGNORED', clipsIgnored + ' traçats de retall (clipping) s\'ignoren: no són geometria visible.');
+    if (truncated && result.entities.length >= MAX_ENTITIES) warn('SEGMENT_LIMIT', 'El PDF supera les ' + MAX_ENTITIES + ' entitats: la resta no s\'ha processat. Derivar a revisió manual.');
+    if (filledOnly > 50 && !warnSet.has('FILLED_SHAPES_SET_ASIDE')) warn('PDF_FILLED_SHAPES', filledOnly + ' formes plenes sense contorn (sovint text convertit a traçats o tramats): reviseu-les a la llista de capes i colors.');
+    if (result.inventory.cut === 0) {
+      if (images) return fail('RASTER_IMAGE', 'El PDF només conté imatges (probablement un escaneig o una foto): no hi ha traçats vectorials. Cal el fitxer original (DXF, SVG o PDF vectorial).');
+      return fail('NO_CUT_GEOMETRY', 'El PDF no conté cap traçat vectorial a la primera pàgina.');
+    }
+    return done();
+  }
+
+  function decodePdfText(s) {
+    if (s.charCodeAt(0) === 0xFE && s.charCodeAt(1) === 0xFF) { let o = ''; for (let i = 2; i + 1 < s.length; i += 2) o += String.fromCharCode((s.charCodeAt(i) << 8) | s.charCodeAt(i + 1)); return o; }
+    return s;
+  }
+  function cleanLayer(n) { return String(n || '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 255) || 'Capa'; }
+  function nearestAci(rgb) {
+    if (rgb[0] + rgb[1] + rgb[2] < 60 || rgb[0] > 235 && rgb[1] > 235 && rgb[2] > 235) return 7;
+    let best = 7, bd = Infinity;
+    for (let a = 1; a <= 9; a++) { const c = DFM.DxfParser.aciToRgb(a), d = (c[0] - rgb[0]) ** 2 + (c[1] - rgb[1]) ** 2 + (c[2] - rgb[2]) ** 2; if (d < bd) { bd = d; best = a; } }
+    return best;
+  }
+
+  DFM.PdfImporter = { parse, inflate, Lexer };
 })(DFM);
 
 /* ==========================================================================
@@ -2292,10 +3080,14 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
    * Regla determinista i visible per proposar el rol inicial d'una combinació capa/color.
    * L'usuari sempre la pot canviar al mapeig de capes.
    */
+  /* contorn de la xapa en fitxers de nesting (capa «SHEET», «XAPA», «PLANCHA 1», «stock-outline»...): nom exacte, perquè «SHEETMETAL» o «chapa_corte» no es perdin */
+  const RX_SHEET = /^(sheet|xapa|chapa|plancha|stock)([ _-]?(\d+|outline|border|limit|limits|contorn|contorno|format|formato))?$/i;
   function defaultRoleFor(combo) {
     if (combo.hidden) return 'IGNORAR';
     if (combo.cutEntities === 0) return 'IGNORAR';
     const name = combo.layer;
+    if (name === DFM.FILL_LAYER) return 'IGNORAR';
+    if (RX_SHEET.test(name)) return 'IGNORAR';
     if (/^(tall|cut|corte|contorn|outer|inner|profile)/i.test(name)) return 'TALL';
     if (RX_ENGRAVE.test(name)) return 'GRAVAT';
     if (RX_BEND.test(name)) return 'PLEGAT';
@@ -2355,7 +3147,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     }
 
     if (unit.source === 'assumed-scale') {
-      res.suspicious = true; res.level = 'warning'; res.reasons.push(unit.hint.note);
+      res.suspicious = true; res.level = unit.hint.requireConfirm ? 'blocking' : 'warning'; res.reasons.push(unit.hint.note);
       return res;
     }
     if (unit.source === 'header' && unit.sourceFormat === 'svg') {
@@ -2671,7 +3463,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
         if (l > baseLen) { baseLen = l; base = s; }
       }
       const ux = (base.bx - base.ax) / baseLen, uy = (base.by - base.ay) / baseLen;
-      const intervals = [], bps = [];
+      const intervals = [], bps = [], fromIds = g.map(i => segs[i].id);
       for (const i of g) {
         const s = segs[i];
         const ta = (s.ax - base.ax) * ux + (s.ay - base.ay) * uy;
@@ -2683,14 +3475,27 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       const uniq = [bps[0]];
       for (let k = 1; k < bps.length; k++) if (bps[k].t - uniq[uniq.length - 1].t > dupTol) uniq.push(bps[k]);
       let newLen = 0;
+      /* Escombratge O(n log n): per a cada tram elemental, l'interval més llarg que el cobreix (munt amb esborrat mandrós)
+         i, si n'hi ha, el que hi coincideix exactament (cerca binària per l'inici). Mateix resultat que comparar-los tots,
+         inclosos els desempats (el primer en l'ordre del grup), però sense cost quadràtic quan milers de trams col·lineals
+         queden sota una mateixa línia llarga. */
+      intervals.forEach((iv, k) => { iv.k = k; });
+      const byLo = intervals.slice().sort((a, b) => a.lo - b.lo || a.k - b.k);
+      const heap = [];
+      const better = (a, b) => (a.hi - a.lo) > (b.hi - b.lo) || ((a.hi - a.lo) === (b.hi - b.lo) && a.k < b.k);
+      const hpush = iv => { heap.push(iv); let i = heap.length - 1; while (i > 0) { const pa = (i - 1) >> 1; if (!better(heap[i], heap[pa])) break; const t = heap[i]; heap[i] = heap[pa]; heap[pa] = t; i = pa; } };
+      const hpop = () => { const last = heap.pop(); if (!heap.length) return; heap[0] = last; let i = 0; for (;;) { const l = 2 * i + 1, r = l + 1; let m = i; if (l < heap.length && better(heap[l], heap[m])) m = l; if (r < heap.length && better(heap[r], heap[m])) m = r; if (m === i) break; const t = heap[i]; heap[i] = heap[m]; heap[m] = t; i = m; } };
+      const firstLoAtLeast = v => { let lo = 0, hi = byLo.length; while (lo < hi) { const md = (lo + hi) >> 1; if (byLo[md].lo < v) lo = md + 1; else hi = md; } return lo; };
+      let ptr = 0;
       for (let k = 0; k + 1 < uniq.length; k++) {
         const p = uniq[k], q = uniq[k + 1], mid = (p.t + q.t) / 2;
-        let cover = null, exactCover = null;
-        for (const iv of intervals) {
-          if (iv.lo - dupTol <= mid && mid <= iv.hi + dupTol) {
-            if (!cover || (iv.hi - iv.lo) > (cover.hi - cover.lo)) cover = iv;
-            if (!exactCover && Math.abs(iv.lo - p.t) <= dupTol && Math.abs(iv.hi - q.t) <= dupTol) exactCover = iv;
-          }
+        while (ptr < byLo.length && byLo[ptr].lo - dupTol <= mid) hpush(byLo[ptr++]);
+        while (heap.length && !(mid <= heap[0].hi + dupTol)) hpop();
+        const cover = heap.length ? heap[0] : null;
+        let exactCover = null;
+        for (let e = firstLoAtLeast(p.t - dupTol); e < byLo.length && byLo[e].lo <= p.t + dupTol; e++) {
+          const iv = byLo[e];
+          if (Math.abs(iv.hi - q.t) <= dupTol && iv.lo - dupTol <= mid && mid <= iv.hi + dupTol && (!exactCover || iv.k < exactCover.k)) exactCover = iv;
         }
         if (!cover) continue;
         const srcSeg = (exactCover || cover).seg;
@@ -2702,7 +3507,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
           isFromCircle: exactCover ? srcSeg.isFromCircle : false,
           circleRadius: exactCover ? srcSeg.circleRadius : null,
           circleCenter: exactCover ? srcSeg.circleCenter : null,
-          mergedFrom: g.map(i => segs[i].id)
+          mergedFrom: fromIds                         /* compartit per tots els trams del grup (només lectura) */
         });
         newLen += ns.len;
         merged.push(ns);
@@ -3320,7 +4125,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     /* ---- 4. SUSPICIOUS_UNITS ------------------------------------------ */
     if (unitAssessment && unitAssessment.suspicious) {
       const sz = unitAssessment.sizeMm;
-      add('SUSPICIOUS_UNITS', 'warning', 'Unitats o escala per confirmar',
+      add('SUSPICIOUS_UNITS', unitAssessment.level === 'blocking' ? 'blocking' : 'warning', unitAssessment.level === 'blocking' ? 'Escala per confirmar' : 'Unitats o escala per confirmar',
         unitAssessment.reasons.join(' '), centerOf(normalized.bbox),
         { measuredValue: sz ? Math.max(sz.w, sz.h) : null, thresholdValue: null, unit: 'mm',
           measuredText: sz ? fmt(sz.w, 2) + ' × ' + fmt(sz.h, 2) + ' mm' : null,
@@ -4061,7 +4866,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       const enc = s => { const a = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255; return a; };
       t.eq('DXF binari', 'BINARY_DXF', DFM.DxfParser.parse(enc('AutoCAD Binary DXF\r\n\u001a\u0000'), 'x.dxf').reasonCode);
       t.eq('PNG', 'RASTER_IMAGE', DFM.DxfParser.parse(new Uint8Array([0x89, 0x50, 0x4E, 0x47, 13, 10, 26, 10]), 'foto.png').reasonCode);
-      t.eq('PDF', 'PDF', DFM.DxfParser.parse(enc('%PDF-1.7\n'), 'planol.pdf').reasonCode);
+      t.eq('PDF sense contingut', 'PDF_DAMAGED', DFM.DxfParser.parse(enc('%PDF-1.7\n'), 'planol.pdf').reasonCode);
+      t.eq('PDF xifrat', 'PDF_ENCRYPTED', DFM.DxfParser.parse(enc('%PDF-1.4\n1 0 obj<</Type/Catalog>>endobj\ntrailer<</Root 1 0 R/Encrypt 2 0 R>>'), 'x.pdf').reasonCode);
+      t.eq('PDF vectorial llegible', 'ok', DFM.DxfParser.parse(enc('%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n3 0 obj<</Type/Page/Parent 2 0 R/Contents 4 0 R>>endobj\n4 0 obj<</Length 29>>stream\n0 0 m 100 0 l 100 50 l h S\nendstream endobj\ntrailer<</Root 1 0 R>>'), 'p.pdf').status);
       t.eq('Només sòlids 3D', 'ONLY_3D', DFM.DxfParser.parse('0\nSECTION\n2\nENTITIES\n0\n3DSOLID\n8\n0\n0\nENDSEC\n0\nEOF\n', 's.dxf').reasonCode);
       const res = DFM.Pipeline.run(enc('%PDF-1.7\n'), 'planol.pdf', config, base);
       t.eq('Estat del pipeline', 'unsupported', res.status);
@@ -4458,6 +5265,183 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
 })(DFM);
 
 /* ==========================================================================
+ * FASE B · MÒDUL 9b — Fitxa imprimible
+ * Una pàgina A4 en HTML (amb el dibuix de la peça en SVG) per imprimir o desar
+ * com a PDF des del diàleg d'impressió del navegador. Funció pura: retorna text.
+ * ========================================================================== */
+var DFM = globalThis.DFM = globalThis.DFM || {};
+(function (DFM) {
+  'use strict';
+  const fmt = DFM.fmt;
+  const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const POST = { plegat: 'Plegat', roscat: 'Roscat', avellanat: 'Avellanat', pintura: 'Pintura', galvanitzat: 'Galvanitzat' };
+  const SEV = { blocking: 'Bloqueja', warning: 'Avís', info: 'Informació' };
+  const MAX_MARKS = 60, MAX_PARTS = 40, MAX_POINTS = 60000;
+
+  /** Dibuix de la peça en SVG: contorns de tall, contorns oberts, gravat i plegat, i marques numerades de les incidències. */
+  function drawing(result, issues) {
+    const t = result.topology, bb = t.bbox;
+    if (!bb || !(bb.maxX >= bb.minX) || !(bb.maxY >= bb.minY)) return '';
+    const w = Math.max(bb.maxX - bb.minX, 1e-6), h = Math.max(bb.maxY - bb.minY, 1e-6), size = Math.max(w, h);
+    const pad = size * 0.06, eps = size / 1800;           /* punts més junts que això no es veuen en paper */
+    const X = x => (x - bb.minX + pad).toFixed(2), Y = y => (bb.maxY - y + pad).toFixed(2);
+    let budget = MAX_POINTS;
+    const path = (pts, closed) => {
+      if (!pts || pts.length < 2 || budget <= 0) return '';
+      let d = 'M' + X(pts[0].x) + ' ' + Y(pts[0].y), lx = pts[0].x, ly = pts[0].y;
+      for (let i = 1; i < pts.length; i++) {
+        const p = pts[i];
+        if (i < pts.length - 1 && Math.abs(p.x - lx) < eps && Math.abs(p.y - ly) < eps) continue;
+        d += 'L' + X(p.x) + ' ' + Y(p.y); lx = p.x; ly = p.y; budget--;
+      }
+      return d + (closed ? 'Z' : '');
+    };
+    const sw = (size / 500).toFixed(3);
+    let cut = '', open = '', eng = '', bend = '';
+    for (const L of t.loops) cut += path(L.points, true);
+    for (const c of t.openChains) open += path(c.points, false);
+    for (const s of result.normalized.segments) {
+      if (s.excluded || budget <= 0) continue;
+      if (s.role === 'GRAVAT') { eng += 'M' + X(s.ax) + ' ' + Y(s.ay) + 'L' + X(s.bx) + ' ' + Y(s.by); budget--; }
+      else if (s.role === 'PLEGAT') { bend += 'M' + X(s.ax) + ' ' + Y(s.ay) + 'L' + X(s.bx) + ' ' + Y(s.by); budget--; }
+    }
+    let marks = '';
+    const r = size * 0.018;
+    issues.forEach((it, k) => {
+      if (k >= MAX_MARKS || !it.location) return;
+      const cx = X(it.location.x), cy = Y(it.location.y);
+      marks += '<g class="pm ' + it.severity + '"><circle cx="' + cx + '" cy="' + cy + '" r="' + r.toFixed(2) + '"/><text x="' + cx + '" y="' + cy + '" font-size="' + (r * 1.15).toFixed(2) + '" dy="0.36em">' + (k + 1) + '</text></g>';
+    });
+    const vw = (w + 2 * pad).toFixed(2), vh = (h + 2 * pad).toFixed(2);
+    return '<svg class="pd" viewBox="0 0 ' + vw + ' ' + vh + '" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Dibuix de la peça">' +
+      (cut ? '<path class="cut" d="' + cut + '" stroke-width="' + sw + '"/>' : '') +
+      (open ? '<path class="open" d="' + open + '" stroke-width="' + (sw * 1.6).toFixed(3) + '"/>' : '') +
+      (eng ? '<path class="eng" d="' + eng + '" stroke-width="' + sw + '"/>' : '') +
+      (bend ? '<path class="bend" d="' + bend + '" stroke-width="' + sw + '" stroke-dasharray="' + (size / 80).toFixed(2) + ' ' + (size / 160).toFixed(2) + '"/>' : '') +
+      marks + '</svg>';
+  }
+
+  const row = (k, v) => '<tr><th>' + esc(k) + '</th><td>' + v + '</td></tr>';
+
+  /**
+   * @param {object} result  sortida de Pipeline.analyze (o un resultat de revisió manual)
+   * @param {object} extra   { generatedAt, order:{reference, client, contact, quantity, postProcesses, deadline, comments}, workshopName }
+   * @returns {string} HTML d'una fitxa (sense <html> ni <body>), amb tot el text escapat
+   */
+  function toHtml(result, extra) {
+    extra = extra || {};
+    const o = extra.order || {}, p = result.parsed || {};
+    const date = extra.generatedAt ? extra.generatedAt.replace('T', ' ').slice(0, 16) : '';
+    let h = '<article class="ps">';
+    h += '<header><div><div class="pw">' + esc(extra.workshopName || '') + '</div><h1>Fitxa de validació de la peça</h1></div>' +
+      '<div class="pr">' + (date ? esc(date) + '<br>' : '') + esc(p.fileName || '') + '</div></header>';
+    const who = [['Referència', o.reference], ['Client', o.client], ['Contacte', o.contact]].filter(x => x[1]);
+    if (who.length) h += '<div class="pwho">' + who.map(x => '<span><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</span>').join('') + '</div>';
+
+    if (result.status !== 'ok') {
+      h += '<div class="pst manual"><b>Revisió manual</b> · el fitxer no s\'ha pogut validar automàticament</div>';
+      h += '<p>' + esc(result.reason || '') + '</p><p class="pdim">Codi: ' + esc(result.reasonCode || '') + '</p>';
+      if (o.comments) h += '<h2>Nota per al taller</h2><p class="pre">' + esc(o.comments) + '</p>';
+      return h + footer() + '</article>';
+    }
+
+    const m = result.metrics, pr = result.params, s = result.summary, u = result.normalized.unit;
+    const issues = result.issues.filter(i => i.severity !== 'info');
+    h += '<div class="pst ' + s.state + '"><b>' + (s.state === 'blocked' ? 'No es pot tallar tal com està' : s.state === 'warnings' ? 'Es pot tallar, amb avisos' : 'Es pot tallar') + '</b> · ' +
+      (s.blocking ? s.blocking + (s.blocking === 1 ? ' error que bloqueja' : ' errors que bloquegen') + (s.warning ? ' · ' : '') : '') +
+      (s.warning ? s.warning + (s.warning === 1 ? ' avís' : ' avisos') : '') + (!s.blocking && !s.warning ? 'cap incidència' : '') + '</div>';
+    h += '<figure>' + drawing(result, issues) + '<figcaption>Envoltant ' + fmt(m.bboxAlignedMm.w, 2) + ' × ' + fmt(m.bboxAlignedMm.h, 2) + ' mm' +
+      (issues.length ? ' · els números del dibuix corresponen a la llista d\'incidències' : '') + '</figcaption></figure>';
+
+    const units = { header: u.sourceFormat === 'svg' ? 'declarades a l\'SVG' : 'declarades al fitxer', override: 'triades per l\'usuari', 'assumed-mm': 'no declarades, s\'assumeix mm', 'assumed-scale': 'escala per defecte, sense confirmar' }[u.source] || u.source;
+    h += '<div class="pcols"><table class="pt">' +
+      row('Màquina', esc(pr.machine.name) + ' · ' + fmt(pr.machine.maxWidthMm, 0) + ' × ' + fmt(pr.machine.maxHeightMm, 0) + ' mm') +
+      row('Material', esc(pr.material.name)) +
+      row('Gruix', fmt(pr.thicknessMm, 1) + ' mm' + (pr.thicknessIsTabulated ? '' : ' (paràmetres del gruix de taula ' + fmt(pr.tabulatedThicknessMm, 1) + ' mm)')) +
+      row('Quantitat', m.quantity + (m.partCount > 1 ? (m.quantity === 1 ? ' joc de ' : ' jocs de ') + m.partCount + ' peces' : ' u.')) +
+      row('Unitats', 'mm · ' + esc(units)) +
+      (o.postProcesses && o.postProcesses.length ? row('Post-processos', esc(o.postProcesses.map(k => POST[k] || k).join(', '))) : '') +
+      (o.deadline ? row('Termini desitjat', esc(o.deadline)) : '') +
+      '</table><table class="pt">' +
+      row('Peces / forats', m.partCount + ' / ' + m.holeCount) +
+      row('Àrea neta', fmt(m.netAreaMm2 / 100, 2) + ' cm²') +
+      row('Longitud de tall', fmt(m.cutLengthMm, 1) + ' mm') +
+      (m.engraveLengthMm > 0 ? row('Gravat', fmt(m.engraveLengthMm, 1) + ' mm') : '') +
+      (m.bendLengthMm > 0 ? row('Plegat', fmt(m.bendLengthMm, 1) + ' mm · ' + m.bendLineCount + (m.bendLineCount === 1 ? ' línia' : ' línies')) : '') +
+      row('Perforacions', String(m.pierceCount)) +
+      row('Pes net', fmt(m.weightKg, 3) + ' kg' + (m.quantity > 1 ? ' per joc' : '')) +
+      (m.time ? row('Temps de tall', DFM.DxfExporter.fmtTime(m.time.perSetS) + (m.quantity > 1 ? ' per joc · ' + DFM.DxfExporter.fmtTime(m.time.totalS) + ' en total' : '')) : '') +
+      (m.price && m.price.displayMode === 'range' && s.blocking === 0 ? row('Preu orientatiu', fmt(m.price.lowEur, 2) + ' – ' + fmt(m.price.highEur, 2) + ' € (no vinculant)') : '') +
+      '</table></div>';
+    const pn = DFM.DxfExporter.provisionalNote(result);
+    if (pn) h += '<p class="pnote"><b>Xifres provisionals.</b> ' + esc(pn) + '</p>';
+
+    if (m.parts.length > 1) {
+      h += '<h2>Peces</h2><table class="pl"><tr><th>Peça</th><th class="n">Envoltant (mm)</th><th class="n">Tall (mm)</th><th class="n">Forats</th><th class="n">Pes (kg)</th></tr>';
+      for (const q of m.parts.slice(0, MAX_PARTS)) h += '<tr><td>' + esc(q.id) + '</td><td class="n">' + fmt(q.bboxMm.w, 1) + ' × ' + fmt(q.bboxMm.h, 1) + '</td><td class="n">' + fmt(q.cutLengthMm, 1) + '</td><td class="n">' + q.holeCount + '</td><td class="n">' + fmt(q.weightKg, 3) + '</td></tr>';
+      h += '</table>' + (m.parts.length > MAX_PARTS ? '<p class="pdim">… i ' + (m.parts.length - MAX_PARTS) + ' peces més (llista completa a l\'informe.json).</p>' : '');
+    }
+
+    h += '<h2>Incidències (' + issues.length + ')</h2>';
+    if (!issues.length) h += '<p>Cap.</p>';
+    else {
+      h += '<ol class="pi">';
+      issues.forEach((it, k) => {
+        h += '<li class="' + it.severity + '"><span class="pn">' + (k + 1) + '</span><div><b>' + esc(SEV[it.severity]) + ' · ' + esc(it.title) + '</b>' +
+          (it.message ? '<br>' + esc(it.message) : '') + (it.location ? '<span class="pdim"> · X ' + fmt(it.location.x, 2) + ' Y ' + fmt(it.location.y, 2) + '</span>' : '') + '</div></li>';
+      });
+      h += '</ol>' + (issues.length > MAX_MARKS ? '<p class="pdim">Al dibuix només es numeren les ' + MAX_MARKS + ' primeres.</p>' : '');
+    }
+
+    const reps = result.topology.appliedRepairs || [], op = result.options || {};
+    if (reps.length || op.cleanDuplicates || (op.ignoredEntityIds || []).length || op.cropRect || op.unitFactorOverride) {
+      h += '<h2>Decisions preses en validar</h2><ul class="pdec">';
+      if (op.unitFactorOverride) h += '<li>Escala triada a mà: ×' + esc(fmt(u.factor, 4).replace(/,?0+$/, '')) + '</li>';
+      for (const r of reps) h += '<li>Escletxa de ' + fmt(r.sizeMm, 3) + ' mm tancada a X ' + fmt((r.ax + r.bx) / 2, 2) + ' Y ' + fmt((r.ay + r.by) / 2, 2) + '</li>';
+      if (op.cleanDuplicates) h += '<li>Trams duplicats o solapats eliminats (' + fmt(m.duplicateLengthMm, 1) + ' mm)</li>';
+      if ((op.ignoredEntityIds || []).length) h += '<li>' + op.ignoredEntityIds.length + (op.ignoredEntityIds.length === 1 ? ' entitat ignorada' : ' entitats ignorades') + ' expressament</li>';
+      if (op.cropRect) h += '<li>Només s\'ha validat una zona del dibuix</li>';
+      h += '</ul>';
+    }
+    if (o.comments) h += '<h2>Comentaris</h2><p class="pre">' + esc(o.comments) + '</p>';
+    return h + footer() + '</article>';
+  }
+  function footer() {
+    return '<footer>Validació geomètrica automàtica feta al navegador (v' + esc(DFM.VERSION) + '). Mesures en mil·límetres. No substitueix la revisió del taller ni és un pressupost.</footer>';
+  }
+
+  /**
+   * Comanda amb diverses peces: una pàgina de resum i, a continuació, la fitxa de cada peça.
+   * @param {Array} items  [{fileName, quantity, result, extra}] (extra: el mateix que toHtml per a aquella peça)
+   * @param {object} extra { generatedAt, order, workshopName }
+   */
+  function toOrderHtml(items, extra) {
+    extra = extra || {};
+    const o = extra.order || {}, date = extra.generatedAt ? extra.generatedAt.replace('T', ' ').slice(0, 16) : '';
+    let h = '<article class="ps"><header><div><div class="pw">' + esc(extra.workshopName || '') + '</div><h1>Comanda · ' + items.length + ' peces</h1></div><div class="pr">' + esc(date) + '</div></header>';
+    const who = [['Referència', o.reference], ['Client', o.client], ['Contacte', o.contact], ['Termini desitjat', o.deadline]].filter(x => x[1]);
+    if (o.postProcesses && o.postProcesses.length) who.push(['Post-processos', o.postProcesses.map(k => POST[k] || k).join(', ')]);
+    if (who.length) h += '<div class="pwho">' + who.map(x => '<span><b>' + esc(x[0]) + ':</b> ' + esc(x[1]) + '</span>').join('') + '</div>';
+    h += '<table class="pl"><tr><th>#</th><th>Fitxer</th><th>Material</th><th class="n">Quant.</th><th class="n">Envoltant (mm)</th><th>Estat</th></tr>';
+    let blocked = 0, manual = 0;
+    items.forEach((it, k) => {
+      const r = it.result, ok = r && r.status === 'ok', m = ok ? r.metrics : null, s = ok ? r.summary : null;
+      if (!ok) manual++; else if (s.blocking) blocked++;
+      h += '<tr><td>' + (k + 1) + '</td><td class="pnm">' + esc(it.fileName) + '</td><td>' + (m ? esc(m.materialName) + ' · ' + fmt(m.thicknessMm, 1) + ' mm' : '—') + '</td><td class="n">' + it.quantity + '</td><td class="n">' + (m ? fmt(m.bboxAlignedMm.w, 1) + ' × ' + fmt(m.bboxAlignedMm.h, 1) : '—') + '</td><td>' +
+        (!ok ? 'Revisió manual' : s.blocking ? 'No es pot tallar tal com està' : s.warning ? 'Es pot tallar, amb avisos' : 'Es pot tallar') + '</td></tr>';
+    });
+    h += '</table>';
+    if (blocked || manual) h += '<p class="pnote">' + (blocked ? blocked + (blocked === 1 ? ' peça té' : ' peces tenen') + ' punts per resoldre. ' : '') + (manual ? manual + (manual === 1 ? ' peça necessita' : ' peces necessiten') + ' revisió manual del taller.' : '') + '</p>';
+    if (o.comments) h += '<h2>Comentaris</h2><p class="pre">' + esc(o.comments) + '</p>';
+    h += '<p class="pdim">A les pàgines següents hi ha la fitxa de cada peça, en aquest ordre.</p>' + footer() + '</article>';
+    for (const it of items) h += toHtml(it.result, Object.assign({}, it.extra, { workshopName: extra.workshopName }));
+    return h;
+  }
+
+  DFM.PrintSheet = { toHtml, toOrderHtml };
+})(DFM);
+
+/* ==========================================================================
  * FASE B · MÒDUL 10 — CadViewer
  * Visor HTML5 Canvas HiDPI: pan, zoom al cursor, graella mètrica adaptativa,
  * selecció de finestra, regla de 2 punts, xinxetes d'avís i ressaltat de capes.
@@ -4631,9 +5615,17 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
         const d = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
         this.zoomAt(p.x, p.y, Math.exp(-d * 0.0015));
       }, { passive: false });
+      /* pantalla tàctil: un dit mou la vista; dos dits fan zoom al voltant del punt mig */
+      const touches = new Map();
+      const pinchInfo = () => { const a = Array.from(touches.values()); return { d: Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y), x: (a[0].x + a[1].x) / 2, y: (a[0].y + a[1].y) / 2 }; };
       c.addEventListener('pointerdown', e => {
         const p = pos(e);
         c.setPointerCapture(e.pointerId);
+        if (e.pointerType === 'touch') {
+          touches.set(e.pointerId, p);
+          if (touches.size === 2) { const q = pinchInfo(); this.drag = { mode: 'pinch', d: q.d, x: q.x, y: q.y, moved: true }; if (this.measure && !this.measure.b) this.measure = null; this.cropDraft = null; e.preventDefault(); return; }
+          if (touches.size > 2) return;
+        }
         const panning = e.button === 1 || e.button === 2 || this.spaceDown || this.tool === 'pan';
         if (panning) { this.drag = { mode: 'pan', x: p.x, y: p.y, moved: false }; this._updateCursorStyle(); e.preventDefault(); return; }
         if (e.button !== 0) return;
@@ -4649,6 +5641,15 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       });
       c.addEventListener('pointermove', e => {
         const p = pos(e);
+        if (e.pointerType === 'touch' && touches.has(e.pointerId)) touches.set(e.pointerId, p);
+        if (this.drag && this.drag.mode === 'pinch') {
+          if (touches.size < 2) return;
+          const q = pinchInfo(), d = this.drag;
+          this.cx -= (q.x - d.x) / this.scale; this.cy += (q.y - d.y) / this.scale;
+          if (d.d > 4 && q.d > 4) this.zoomAt(q.x, q.y, q.d / d.d); else this._viewChanged();
+          d.d = q.d; d.x = q.x; d.y = q.y;
+          return;
+        }
         const w = this.toWorld(p.x, p.y);
         this.cursor = { px: p.x, py: p.y, x: w.x, y: w.y };
         if (this.cb.onCursor) this.cb.onCursor({ x: w.x, y: w.y });
@@ -4669,6 +5670,10 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       });
       const up = e => {
         const p = pos(e);
+        if (e.pointerType === 'touch') {
+          touches.delete(e.pointerId);
+          if (this.drag && this.drag.mode === 'pinch') { if (touches.size === 0) this.drag = null; else if (touches.size === 1) { const [t] = touches.values(); this.drag = { mode: 'pan', x: t.x, y: t.y, moved: true }; } return; }
+        }
         const d = this.drag;
         this.drag = null;
         try { c.releasePointerCapture(e.pointerId); } catch (err) { /* el punter ja s'havia alliberat */ }
@@ -5000,8 +6005,12 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     tab: 'comanda', filter: 'all', selectedIssueId: null, gapSel: new Set(),
     order: { reference: '', client: '', contact: '', postProcesses: [], deadline: '', comments: '' },
     manualNote: '', panelW: 384, toggles: { grid: true, table: true, origin: true, crosshair: false, pins: true },
-    scroll: {}
+    scroll: {},
+    /* comanda amb diverses peces: cada fitxer és una peça amb el seu material, gruix, quantitat i decisions.
+       La peça oberta és items[cur]; «Obrir fitxer» la substitueix i «Afegir una altra peça» n'afegeix una. */
+    items: [], cur: 0
   };
+  let appendNext = false;
   let viewer = null, toastTimer = 0, qtyTimer = 0, cfgDiscarded = null;
   /* Paquet per taller: scripts/package.js --taller pot incrustar un bloc de dades inert
      (element script de tipus application/json, id dfm-config-taller) amb la configuració del taller. Si hi és i és vàlida,
@@ -5035,7 +6044,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
-  function copyText(text) {
+  function copyText(text, silent) {
     const fallback = () => {
       const ta = document.createElement('textarea');
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
@@ -5043,9 +6052,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       let ok = false;
       try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
       ta.remove();
-      toast(ok ? 'Resum copiat al porta-retalls' : 'No s\'ha pogut copiar: feu servir la descàrrega .txt');
+      if (!silent || !ok) toast(ok ? 'Resum copiat al porta-retalls' : 'No s\'ha pogut copiar: feu servir la descàrrega .txt');
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => toast('Resum copiat al porta-retalls'), fallback);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { if (!silent) toast('Resum copiat al porta-retalls'); }, fallback);
     else fallback();
   }
   function stamp() {
@@ -5075,7 +6084,12 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
   }
 
   /* ------------------------------------------------------------ pipeline -- */
-  function loadInput(name, input) {
+  const snapshot = () => ({ fileName: state.fileName, parsed: state.parsed, opts: state.opts, profileId: state.profileId, materialId: state.materialId, thicknessMm: state.thicknessMm, quantity: state.quantity, manualNote: state.manualNote, result: state.result });
+  function syncCur() { if (state.parsed && state.result) state.items[state.cur] = snapshot(); }
+  function loadInput(name, input, append) {
+    syncCur();
+    if (append && state.parsed) state.cur = state.items.length;
+    else if (!state.parsed) { state.items = []; state.cur = 0; }
     state.fileName = name;
     state.parsed = DFM.DxfParser.parse(input, name);
     state.opts = newOpts();
@@ -5089,15 +6103,49 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     if (s) loadInput(s.fileName, DFM.Samples.get(id));
   }
   const MAX_FILE_BYTES = 80 * 1048576;
-  function loadFile(file) {
-    if (!file) return;
-    if (file.size > MAX_FILE_BYTES) { toast('Fitxer de ' + fmt(file.size / 1048576, 0) + ' MB: massa gran per validar-lo al navegador (màxim ' + MAX_FILE_BYTES / 1048576 + ' MB)'); return; }
+  function loadFile(file, append, done) {
+    if (!file) return done && done(false);
+    if (file.size > MAX_FILE_BYTES) { toast('Fitxer de ' + fmt(file.size / 1048576, 0) + ' MB: massa gran per validar-lo al navegador (màxim ' + MAX_FILE_BYTES / 1048576 + ' MB)'); return done && done(false); }
     const fr = new FileReader();
-    fr.onload = () => { try { loadInput(file.name, new Uint8Array(fr.result)); } catch (e) { toast('No s\'ha pogut analitzar el fitxer'); if (typeof console !== 'undefined') console.error(e); } };
-    fr.onerror = () => toast('No s\'ha pogut llegir el fitxer');
+    fr.onload = () => { let ok = true; try { loadInput(file.name, new Uint8Array(fr.result), append); } catch (e) { ok = false; toast('No s\'ha pogut analitzar el fitxer'); if (typeof console !== 'undefined') console.error(e); } if (done) done(ok); };
+    fr.onerror = () => { toast('No s\'ha pogut llegir el fitxer'); if (done) done(false); };
     fr.readAsArrayBuffer(file);
   }
+  /** Diversos fitxers alhora (selecció múltiple o deixar-ne anar uns quants): cada un és una peça de la comanda. Es queda obert el primer. */
+  function loadFiles(list, append) {
+    const files = Array.from(list || []).slice(0, 50);
+    if (!files.length) return;
+    let k = 0, first = -1, added = 0;
+    const next = ok => {
+      if (ok) { added++; if (first < 0) first = state.cur; }
+      if (k < files.length) { const f = files[k++]; loadFile(f, append || k > 1, next); return; }
+      if (files.length > 1 && first >= 0) { openItem(first); toast(nomb(added, 'peça afegida', 'peces afegides') + ' a la comanda: en total ' + nomb(state.items.length, 'peça', 'peces') + '. Les teniu a la pestanya Comanda.'); }
+    };
+    next(false);
+  }
+  /** Obre una peça de la comanda amb les seves decisions, material, gruix i quantitat. */
+  function openItem(k) {
+    const it = state.items[k];
+    if (!it) return;
+    syncCur();
+    state.cur = k;
+    Object.assign(state, { fileName: it.fileName, parsed: it.parsed, opts: it.opts, profileId: it.profileId, materialId: it.materialId, thicknessMm: it.thicknessMm, quantity: it.quantity, manualNote: it.manualNote });
+    state.selectedIssueId = null; state.gapSel = new Set(); state.filter = 'all'; state.scroll = {};
+    if (!state.config.profiles.some(p => p.id === state.profileId)) state.profileId = DFM.Config.getProfile(state.config).id;
+    fillMachine(); fillMaterial(); $('qty').value = state.quantity;
+    viewer.setTool('select');
+    analyze(false);
+  }
+  function removeItem(k) {
+    if (k === state.cur) return closeFile();
+    state.items.splice(k, 1);
+    if (k < state.cur) state.cur--;
+    renderPane();
+  }
   function closeFile() {
+    /* tancar la peça oberta la treu de la comanda; si n'hi ha més, s'obre la que queda més a prop */
+    if (state.items.length > 1) { state.items.splice(state.cur, 1); const k = Math.min(state.cur, state.items.length - 1); state.cur = k; state.parsed = null; openItem(k); return; }
+    state.items = []; state.cur = 0;
     state.fileName = ''; state.parsed = null; state.result = null; state.opts = newOpts(); state.selectedIssueId = null;
     viewer.setResult(null); viewer.setIssues([]); viewer.setCrop(null);
     renderAll();
@@ -5116,6 +6164,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     viewer.setResult(r, keepView);
     viewer.setCrop(o.cropRect);
     viewer.setIssues(visibleIssues(), state.selectedIssueId);
+    syncCur();
     renderAll();
   }
   function visibleIssues() {
@@ -5198,7 +6247,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
         '<label class="lbl" for="manNote">Nota per al taller</label>' +
         '<textarea id="manNote" placeholder="Descriviu la peça, el material, el gruix i la quantitat perquè el taller la pugui revisar.">' + esc(state.manualNote) + '</textarea>' +
         '<div class="row" style="display:flex;gap:6px;flex-wrap:wrap">' +
-        '<button class="btn primary" data-man="copy">' + icon('copy', 1) + 'Copiar sol·licitud</button>' +
+        '<button class="btn primary" data-man="mail">' + icon('copy', 1) + 'Enviar per correu al taller</button>' +
+        '<button class="btn" data-man="copy">' + icon('copy', 1) + 'Copiar sol·licitud</button>' +
+        '<button class="btn" data-man="print">' + icon('download', 1) + 'Imprimir o desar PDF</button>' +
         '<button class="btn" data-man="json">' + icon('download', 1) + 'informe.json</button>' +
         '<button class="btn ghost" data-man="close">Tancar fitxer</button></div>';
       return;
@@ -5249,6 +6300,13 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     return m + ' ' + cmp + ' ' + fmt(it.thresholdValue, it.unit === 'mm' ? 2 : d) + u;
   }
 
+  /** Calibratge amb una cota coneguda: es mesura amb la regla i s'escriu la mida real; el factor s'ajusta en proporció. */
+  function calibHtml(unit) {
+    const d = state.lastMeasure;
+    return '<div class="calib"><span class="lbl">Calibrar amb una cota coneguda</span>' + (d > 0
+      ? '<div class="row">Mesura: <b class="mono">' + fmt(d, 2) + ' mm</b> · ha de fer <input type="number" id="calReal" min="0" step="any" inputmode="decimal" aria-label="Mida real en mil·límetres"> mm <button class="btn sm" data-act="calibrate">Calibrar</button></div>'
+      : '<div>Activeu la regla (R), cliqueu els dos extrems d\'una cota que conegueu i escriviu aquí la mida real.</div>') + '</div>';
+  }
   function paneIssues(r) {
     const o = state.opts, s = r.summary, ua = r.unitAssessment, unit = r.normalized.unit;
     let h = '';
@@ -5273,7 +6331,7 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       const cur = unit.factor;
       h += '<div class="units"><span class="lbl">Unitats del fitxer</span><div>' + esc(ua.reasons.map(sing).join(' ') || 'Factor d\'unitats triat manualment.') + '</div><div class="opts">' +
         ua.candidates.map(c => '<button class="btn" data-act="unit" data-f="' + c.factor + '" aria-pressed="' + (Math.abs(cur - c.factor) < 1e-9) + '"><span>' + esc(c.label) + '</span><small>' + fmt(c.widthMm, 1) + ' × ' + fmt(c.heightMm, 1) + (c.fitsTable ? '' : ' · no hi cap') + '</small></button>').join('') +
-        '</div>' + (unit.source === 'override' ? '<div style="margin-top:6px"><button class="btn sm ghost" data-act="unit" data-f="auto">Tornar a la capçalera del fitxer</button></div>' : '') + '</div>';
+        '</div>' + calibHtml(unit) + (unit.source === 'override' ? '<div style="margin-top:6px"><button class="btn sm ghost" data-act="unit" data-f="auto">' + (unit.hint ? 'Tornar a l\'escala per defecte' : 'Tornar a la capçalera del fitxer') + '</button></div>' : '') + '</div>';
     }
     /* reparació assistida */
     const gaps = r.topology.gaps;
@@ -5377,10 +6435,40 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     return h;
   }
 
+  /* resum d'una peça de la comanda en paraules curtes, per a la llista, el correu i la fitxa */
+  function itemState(it) {
+    const r = it.result;
+    if (!r || r.status !== 'ok') return { cls: 'warn', txt: 'revisió manual' };
+    const s = r.summary;
+    return s.blocking ? { cls: 'bad', txt: nomb(s.blocking, 'punt per resoldre', 'punts per resoldre') } : s.warning ? { cls: 'warn', txt: nomb(s.warning, 'avís', 'avisos') } : { cls: 'ok', txt: 'correcta' };
+  }
+  function itemMaterial(it) {
+    const r = it.result;
+    if (!r || r.status !== 'ok') return '';
+    return r.metrics.materialName + ' · ' + fmt(r.metrics.thicknessMm, 1) + ' mm';
+  }
+  function orderListHtml() {
+    const items = state.items;
+    let h = '<div class="olist"><div class="olh"><span class="lbl">Peces de la comanda (' + items.length + ')</span><button class="btn sm" data-act="add-piece">' + icon('plus', 1) + 'Afegir una altra peça</button></div>';
+    if (items.length < 2) return h + '</div>';
+    let lo = 0, hi = 0, priced = 0;
+    h += '<table class="t"><tr><th>Fitxer</th><th>Material</th><th class="n">Quant.</th><th>Estat</th><th></th></tr>';
+    items.forEach((it, k) => {
+      const st = itemState(it), p = it.result && it.result.status === 'ok' && !it.result.summary.blocking ? it.result.metrics.price : null;
+      if (p && p.displayMode === 'range') { lo += p.lowEur; hi += p.highEur; priced++; }
+      h += '<tr class="hov' + (k === state.cur ? ' cur' : '') + '"><td class="mono oname" title="' + esc(it.fileName) + '">' + (k === state.cur ? '<b>' + esc(it.fileName) + '</b>' : esc(it.fileName)) + '</td><td class="types">' + esc(itemMaterial(it)) + '</td><td class="n">' + it.quantity + '</td>' +
+        '<td><span class="dot ' + st.cls + '"></span>' + esc(st.txt) + '</td><td class="n nw">' + (k === state.cur ? '<span class="types">oberta</span>' : '<button class="btn sm ghost" data-act="open-piece" data-k="' + k + '">Obrir</button>') +
+        ' <button class="tool" data-act="drop-piece" data-k="' + k + '" title="Treure de la comanda">' + icon('x', 1) + '</button></td></tr>';
+    });
+    h += '</table>';
+    if (priced) h += '<div class="types" style="padding:4px 10px">Suma orientativa de ' + nomb(priced, 'peça', 'peces') + ' sense bloquejants: ' + fmt(lo, 2) + ' – ' + fmt(hi, 2) + ' €</div>';
+    return h + '</div>';
+  }
+
   function paneOrder(r) {
     const o = state.order;
     let v;
-    if (!r) v = '<div class="verdict"><b>Sense fitxer</b><small>Carregueu el fitxer de la peça (DXF o SVG) per validar-lo abans d\'enviar la comanda.</small></div>';
+    if (!r) v = '<div class="verdict"><b>Sense fitxer</b><small>Carregueu el fitxer de la peça (DXF, SVG o PDF) per validar-lo abans d\'enviar la comanda.</small></div>';
     else if (r.status !== 'ok') v = '<div class="verdict warn"><b>Derivat a revisió manual</b><small>' + esc(r.reason) + '</small></div>';
     else {
       const s = r.summary, p = r.metrics.price;
@@ -5393,8 +6481,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       }
     }
     const ok = r && r.status === 'ok';
-    return '<div style="padding-top:10px">' + v + '</div>' + (provHtml(r) ? '<div style="margin:8px 10px 0;border:1px solid var(--line);border-left:0">' + provHtml(r) + '</div>' : '') + '<div class="form">' +
-      '<div class="two"><label class="f"><span class="lbl">Referència de peça</span><input type="text" data-order="reference" value="' + esc(o.reference) + '"></label>' +
+    return (r ? orderListHtml() : '') + '<div style="padding-top:10px">' + (state.items.length > 1 ? '<div class="lbl" style="margin:0 10px 4px">Peça oberta: ' + esc(state.fileName) + '</div>' : '') + v + '</div>' + (provHtml(r) ? '<div style="margin:8px 10px 0;border:1px solid var(--line);border-left:0">' + provHtml(r) + '</div>' : '') + '<div class="form">' +
+      '<div class="two"><label class="f"><span class="lbl">' + (state.items.length > 1 ? 'Referència de la comanda' : 'Referència de peça') + '</span><input type="text" data-order="reference" value="' + esc(o.reference) + '"></label>' +
       '<label class="f"><span class="lbl">Termini desitjat</span><input type="date" data-order="deadline" value="' + esc(o.deadline) + '"></label></div>' +
       '<div class="two"><label class="f"><span class="lbl">Client</span><input type="text" data-order="client" value="' + esc(o.client) + '"></label>' +
       '<label class="f"><span class="lbl">Contacte</span><input type="text" data-order="contact" placeholder="correu o telèfon" value="' + esc(o.contact) + '"></label></div>' +
@@ -5402,7 +6490,9 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       POST.map(p => '<label><input type="checkbox" data-post="' + p[0] + '"' + (o.postProcesses.includes(p[0]) ? ' checked' : '') + '>' + p[1] + '</label>').join('') + '</div></div>' +
       '<label class="f"><span class="lbl">Comentaris tècnics</span><textarea rows="4" data-order="comments" placeholder="Toleràncies, sentit de la fibra, cares vistes, roscats (mètrica i posició)...">' + esc(o.comments) + '</textarea></label></div>' +
       '<div class="actions">' +
-      '<button class="btn primary" data-act="copy-text"' + (r ? '' : ' disabled') + '>' + icon('copy', 1) + 'Copiar fitxa de taller</button>' +
+      '<button class="btn primary" data-act="mail"' + (r ? '' : ' disabled') + ' title="Obre el vostre programa de correu amb la fitxa ja escrita' + (state.config.orderEmail ? ' i adreçada a ' + esc(state.config.orderEmail) : '') + '. No s\'envia res fins que no hi feu clic a Enviar.">' + icon('copy', 1) + 'Enviar per correu al taller</button>' +
+      '<button class="btn" data-act="print"' + (r ? '' : ' disabled') + ' title="Fitxa d\'una pàgina amb el dibuix, per imprimir o desar com a PDF">' + icon('download', 1) + 'Imprimir o desar PDF</button>' +
+      '<button class="btn" data-act="copy-text"' + (r ? '' : ' disabled') + '>' + icon('copy', 1) + 'Copiar fitxa</button>' +
       '<button class="btn" data-act="dl-report"' + (r ? '' : ' disabled') + '>' + icon('download', 1) + 'informe.json</button>' +
       '<button class="btn" data-act="dl-text"' + (r ? '' : ' disabled') + '>' + icon('download', 1) + 'fitxa .txt</button>' +
       '<button class="btn taller-only" data-act="dl-dxf"' + (ok ? '' : ' disabled') + '>' + icon('download', 1) + 'DXF netejat</button></div>';
@@ -5463,12 +6553,113 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
   /* -------------------------------------------------------- exportacions -- */
   function orderData() { return Object.assign({}, state.order, { quantity: state.quantity, comments: state.result && state.result.status !== 'ok' ? state.manualNote : state.order.comments }); }
   const exportExtra = () => ({ generatedAt: stamp(), order: orderData() });
+  /**
+   * Fitxa d'una pàgina per imprimir o desar com a PDF amb el diàleg d'impressió del navegador.
+   * El títol del document passa a ser el nom de la fitxa perquè el PDF es desi amb un nom útil.
+   */
+  /* ---- comanda amb diverses peces ---- */
+  const multi = () => state.items.length > 1;
+  const extraFor = it => ({ generatedAt: stamp(), order: Object.assign({}, state.order, { quantity: it.quantity, comments: it.result && it.result.status !== 'ok' ? it.manualNote : state.order.comments }) });
+  function orderName() {
+    const n = String(state.order.reference || '').replace(/[\u0000-\u001f\u007f<>:"|?*\\/]/g, '_').replace(/^[\s.]+|[\s.]+$/g, '').slice(0, 60);
+    return n || 'comanda';
+  }
+  function orderSummaryLines() {
+    return state.items.map((it, k) => {
+      const r = it.result, m = r && r.status === 'ok' ? r.metrics : null;
+      return (k + 1) + '. ' + it.fileName + ' · ' + (m ? itemMaterial(it) + ' · ' + it.quantity + (it.quantity === 1 ? ' unitat' : ' unitats') + ' · ' + fmt(m.bboxAlignedMm.w, 1) + ' × ' + fmt(m.bboxAlignedMm.h, 1) + ' mm' : 'revisió manual') + ' · ' + itemState(it).txt;
+    });
+  }
+  function orderText() {
+    const o = state.order, n = state.items.length, out = ['COMANDA · ' + n + ' PECES', '='.repeat(64)];
+    if (o.reference) out.push('Referència: ' + o.reference);
+    if (o.client) out.push('Client: ' + o.client);
+    if (o.contact) out.push('Contacte: ' + o.contact);
+    out.push('', 'PECES');
+    for (const l of orderSummaryLines()) out.push('  ' + l);
+    out.push('');
+    state.items.forEach((it, k) => { out.push('#'.repeat(64), 'PEÇA ' + (k + 1) + ' DE ' + n, DFM.DxfExporter.toText(it.result, extraFor(it))); });
+    return out.join('\n');
+  }
+  function printSheet(r) {
+    syncCur();
+    $('printSheet').innerHTML = multi()
+      ? DFM.PrintSheet.toOrderHtml(state.items.map(it => ({ fileName: it.fileName, quantity: it.quantity, result: it.result, extra: extraFor(it) })), { generatedAt: stamp(), order: state.order, workshopName: state.config.workshopName || '' })
+      : DFM.PrintSheet.toHtml(r, Object.assign(exportExtra(), { workshopName: state.config.workshopName || '' }));
+    const title = document.title;
+    document.title = multi() ? orderName() + '_fitxes' : baseName() + '_fitxa';
+    const restore = () => { document.title = title; window.removeEventListener('afterprint', restore); };
+    window.addEventListener('afterprint', restore);
+    try { window.print(); } finally { setTimeout(restore, 1000); }
+  }
+  /**
+   * Obre el programa de correu de l'usuari amb la fitxa escrita (enllaç mailto:). No envia res: l'usuari revisa i prem Enviar.
+   * Els enllaços mailto llargs es tallen en alguns programes (Outlook a Windows, ~2.000 caràcters): si la fitxa no hi cap,
+   * el cos porta el resum i la fitxa sencera es copia al porta-retalls perquè s'enganxi a sota.
+   */
+  const MAIL_MAX = 1900;
+  function mailBody(r, full) {
+    const lines = ['Bon dia,', '', 'Us envio la peça ' + (state.order.reference || state.fileName) + ' per a pressupost.', 'Adjunto el fitxer ' + state.fileName + ' a aquest correu.', ''];
+    if (full) return lines.concat([DFM.DxfExporter.toText(r, exportExtra())]).join('\r\n');
+    const m = r.status === 'ok' ? r.metrics : null, s = r.status === 'ok' ? r.summary : null;
+    lines.push('Resum de la validació:');
+    if (m) {
+      lines.push('- Estat: ' + (s.blocking ? 'amb ' + s.blocking + ' punts per resoldre' : s.warning ? 'validat amb ' + s.warning + (s.warning === 1 ? ' avís' : ' avisos') : 'validat'));
+      lines.push('- Material: ' + m.materialName + ' · ' + fmt(m.thicknessMm, 1) + ' mm · ' + m.quantity + (m.quantity === 1 ? ' unitat' : ' unitats'));
+      lines.push('- Mida: ' + fmt(m.bboxAlignedMm.w, 1) + ' × ' + fmt(m.bboxAlignedMm.h, 1) + ' mm · tall ' + fmt(m.cutLengthMm, 0) + ' mm · ' + m.pierceCount + ' perforacions');
+    } else lines.push('- Derivat a revisió manual: ' + r.reason);
+    if (state.order.postProcesses.length) lines.push('- Post-processos: ' + state.order.postProcesses.join(', '));
+    if (state.order.deadline) lines.push('- Termini desitjat: ' + state.order.deadline);
+    lines.push('', 'La fitxa completa és al porta-retalls: enganxeu-la a sota d\'aquesta línia.', '');
+    return lines.join('\r\n');
+  }
+  function mailBodyOrder(full) {
+    const files = state.items.map(it => it.fileName);
+    const lines = ['Bon dia,', '', 'Us envio una comanda de ' + files.length + ' peces' + (state.order.reference ? ' (' + state.order.reference + ')' : '') + ' per a pressupost.', 'Adjunto els fitxers: ' + files.join(', ') + '.', '', 'Peces:'];
+    for (const l of orderSummaryLines()) lines.push('- ' + l);
+    if (state.order.postProcesses.length) lines.push('- Post-processos: ' + state.order.postProcesses.join(', '));
+    if (state.order.deadline) lines.push('- Termini desitjat: ' + state.order.deadline);
+    lines.push('');
+    if (full) return lines.concat([orderText()]).join('\r\n');
+    lines.push('Les fitxes completes són al porta-retalls: enganxeu-les a sota d\'aquesta línia.', '');
+    return lines.join('\r\n');
+  }
+  function openMail(r) {
+    syncCur();
+    const to = state.config.orderEmail || '';
+    if (multi()) {
+      const subject = 'Comanda ' + (state.order.reference || state.items.length + ' peces') + (state.order.client ? ' · ' + state.order.client : '');
+      let body = mailBodyOrder(true), short = false;
+      if (encodeURIComponent(body).length > MAIL_MAX) { body = mailBodyOrder(false); short = true; copyText(orderText(), true); }
+      const href = 'mailto:' + encodeURIComponent(to).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      state.lastMailHref = href;
+      const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+      toast((short ? 'Fitxes copiades. ' : '') + 'S\'obre el correu' + (to ? ' per a ' + to : '') + ': adjunteu-hi els ' + state.items.length + ' fitxers i premeu Enviar');
+      return;
+    }
+    const subject = 'Comanda ' + (state.order.reference || state.fileName) + (state.order.client ? ' · ' + state.order.client : '');
+    let body = mailBody(r, true), short = false;
+    if (encodeURIComponent(body).length > MAIL_MAX) { body = mailBody(r, false); short = true; copyText(DFM.DxfExporter.toText(r, exportExtra()), true); }
+    const href = 'mailto:' + encodeURIComponent(to).replace(/%40/g, '@') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    state.lastMailHref = href;
+    const a = document.createElement('a'); a.href = href; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+    toast((short ? 'Fitxa copiada. ' : '') + 'S\'obre el correu' + (to ? ' per a ' + to : '') + ': adjunteu-hi ' + state.fileName + ' i premeu Enviar');
+  }
   function doExport(kind) {
     const r = state.result;
     if (!r) return;
+    syncCur();
+    if (multi() && (kind === 'report' || kind === 'text' || kind === 'copy')) {
+      if (kind === 'report') download(orderName() + '_informe.json', JSON.stringify({ schema: 'dfm-comanda/1', generatedAt: stamp(), order: state.order, pieces: state.items.map(it => DFM.DxfExporter.toReport(it.result, extraFor(it))) }, null, 2), 'application/json');
+      else if (kind === 'text') download(orderName() + '_fitxes.txt', orderText());
+      else copyText(orderText());
+      return;
+    }
     if (kind === 'report') download(baseName() + '_informe.json', JSON.stringify(DFM.DxfExporter.toReport(r, exportExtra()), null, 2), 'application/json');
     else if (kind === 'text') download(baseName() + '_fitxa.txt', DFM.DxfExporter.toText(r, exportExtra()));
     else if (kind === 'copy') copyText(DFM.DxfExporter.toText(r, exportExtra()));
+    else if (kind === 'mail') openMail(r);
+    else if (kind === 'print') printSheet(r);
     else if (kind === 'dxf' && r.status === 'ok') {
       download(baseName() + '_net.dxf', DFM.DxfExporter.toDxf(r), 'application/dxf');
       const pend = r.topology.gaps.filter(g => g.repairable).length;
@@ -5517,21 +6708,41 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       const m = /position (\d+)/.exec(e.message);
       if (m && !/line \d+/.test(e.message)) { const pos = +m[1], before = txt.slice(0, pos); where = ' · línia ' + before.split('\n').length + ', columna ' + (pos - before.lastIndexOf('\n')); }
       msg.className = 'cfgmsg grow bad'; msg.textContent = 'JSON invàlid: ' + e.message + where;
+      DFM.ConfigForm.markErrors([]);
       errs.hidden = true; $('cfgApply').disabled = true;
       return null;
     }
     const v = DFM.Config.validateConfig(cfg);
+    DFM.ConfigForm.markErrors(v.errors);
     if (!v.ok) {
       msg.className = 'cfgmsg grow bad'; msg.textContent = 'Sintaxi correcta · ' + v.errors.length + (v.errors.length === 1 ? ' error' : ' errors') + ' d\'esquema';
       errs.hidden = false; errs.innerHTML = v.errors.slice(0, 40).map(x => '<li>' + esc(x) + '</li>').join('');
       $('cfgApply').disabled = true;
       return null;
     }
-    msg.className = 'cfgmsg grow ok'; msg.textContent = 'JSON vàlid · ' + cfg.profiles.length + ' perfils · pricingDisplayMode: ' + cfg.pricingDisplayMode;
+    msg.className = 'cfgmsg grow ok'; msg.textContent = cfgView === 'form' ? 'Configuració correcta · ' + nomb(cfg.profiles.length, 'perfil de màquina', 'perfils de màquina') : 'JSON vàlid · ' + cfg.profiles.length + ' perfils · pricingDisplayMode: ' + cfg.pricingDisplayMode;
     errs.hidden = true; $('cfgApply').disabled = false;
     return cfg;
   }
-  function openConfig(text) { $('cfgText').value = typeof text === 'string' ? text : JSON.stringify(state.config, null, 2); checkConfigText(); $('dlgConfig').showModal(); }
+  /* El diàleg té dues vistes del mateix text: el formulari (per defecte) i el JSON. El text del JSON és sempre la font de veritat. */
+  let cfgView = 'form';
+  function setCfgView(v) {
+    cfgView = v;
+    $('cfgForm').hidden = v !== 'form'; $('cfgText').hidden = v === 'form';
+    $('cfgViewForm').setAttribute('aria-selected', v === 'form'); $('cfgViewJson').setAttribute('aria-selected', v !== 'form');
+    if (v === 'form') DFM.ConfigForm.load($('cfgText').value, true);
+    checkConfigText();
+  }
+  /* text carregat des de fora del formulari (obrir, importar, restaurar) */
+  function cfgTextSet(text, keepSel) { $('cfgText').value = text; if (cfgView === 'form') DFM.ConfigForm.load(text, keepSel); checkConfigText(); }
+  function openConfig(text) {
+    const raw = typeof text === 'string';
+    cfgView = raw ? 'json' : 'form';                 /* una configuració descartada per errors s'obre al JSON, que és on es pot veure tota */
+    $('cfgText').value = raw ? text : JSON.stringify(state.config, null, 2);
+    DFM.ConfigForm.load($('cfgText').value, false);
+    setCfgView(cfgView);
+    $('dlgConfig').showModal();
+  }
   function applyConfig(cfg) {
     state.config = cfg;
     store.set(LS.cfg, cfg);
@@ -5597,11 +6808,25 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     if (act === 'cfg-bad-edit') { let t = cfgDiscarded.raw; try { t = JSON.stringify(JSON.parse(t), null, 2); } catch (e2) { /* es mostra tal com estava */ } return openConfig(t); }
     if (act === 'cfg-bad-dismiss') { try { localStorage.removeItem(LS.cfgBad); } catch (e2) { /* ja no hi és */ } cfgDiscarded = null; pkgError = null; state.scroll[state.tab] = 0; return renderPane(); }
     if (act === 'copy-text') return doExport('copy');
+    if (act === 'mail') return doExport('mail');
+    if (act === 'print') return doExport('print');
+    if (act === 'add-piece') { syncCur(); appendNext = true; return $('fileInput').click(); }
+    if (act === 'open-piece') return openItem(+el.dataset.k);
+    if (act === 'drop-piece') return removeItem(+el.dataset.k);
     if (act === 'dl-report') return doExport('report');
     if (act === 'dl-text') return doExport('text');
     if (act === 'dl-dxf') return doExport('dxf');
     if (!r || r.status !== 'ok') return;
     if (act === 'go-order') { setTab('comanda'); return; }
+    if (act === 'calibrate') {
+      const real = parseFloat(String(($('calReal') || {}).value || '').replace(',', '.')), d = state.lastMeasure, f = state.result && state.result.normalized && state.result.normalized.unit.factor;
+      if (!(real > 0) || !(d > 0) || !(f > 0)) { toast('Escriviu la mida real de la cota en mil·límetres'); return; }
+      const nf = f * real / d;
+      if (!(nf > 1e-9 && nf < 1e9)) { toast('Factor fora de rang'); return; }
+      state.opts.unitFactorOverride = nf; state.opts.cropRect = null; state.opts.approvedGapKeys = []; state.lastMeasure = null; viewer.cancel && viewer.cancel();
+      analyze(false); toast('Escala calibrada: la cota fa ' + fmt(real, 2) + ' mm');
+      return;
+    }
     if (act === 'filter') { state.filter = el.dataset.v; viewer.setIssues(visibleIssues(), state.selectedIssueId); state.scroll.avisos = $('pane').scrollTop; renderPane(); }
     else if (act === 'focus') { e.stopPropagation(); selectIssue(el.dataset.id, true); }
     else if (act === 'repair') { e.stopPropagation(); const it = r.issues.find(i => i.id === el.dataset.id); if (it) applyRepair(it); }
@@ -5640,8 +6865,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     $('modeClient').onclick = () => setMode('client');
     $('modeTaller').onclick = () => setMode('taller');
     $('btnTheme').onclick = () => setTheme(state.theme === 'dark' ? 'light' : 'dark');
-    $('btnOpen').onclick = $('btnOpen2').onclick = () => $('fileInput').click();
-    $('fileInput').onchange = e => { loadFile(e.target.files[0]); e.target.value = ''; };
+    $('btnOpen').onclick = $('btnOpen2').onclick = () => { appendNext = false; $('fileInput').click(); };
+    $('fileInput').onchange = e => { const a = appendNext; appendNext = false; loadFiles(e.target.files, a); e.target.value = ''; };
     $('sampleSel').onchange = e => { if (e.target.value) loadSample(e.target.value); e.target.value = ''; };
     $('emptySamples').onclick = e => { const b = e.target.closest('[data-sample]'); if (b) loadSample(b.dataset.sample); };
     $('machineSel').onchange = e => { state.profileId = e.target.value; fillMaterial(); saveUi(); viewer.setMachine(profile().machine); if (state.parsed) analyze(true); else { viewer.fit(); renderStatus(); } };
@@ -5656,8 +6881,11 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     $('cfgApply').onclick = () => { const c = checkConfigText(); if (c) { applyConfig(c); $('dlgConfig').close(); toast('Configuració aplicada i desada a localStorage'); } };
     $('cfgExport').onclick = () => download('config_taller.json', $('cfgText').value, 'application/json');
     $('cfgImport').onclick = () => $('cfgFile').click();
-    $('cfgFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => { $('cfgText').value = String(fr.result); checkConfigText(); }; fr.readAsText(f); e.target.value = ''; };
-    $('cfgReset').onclick = () => { $('cfgText').value = JSON.stringify(baseConfig(), null, 2); checkConfigText(); };
+    $('cfgFile').onchange = e => { const f = e.target.files[0]; if (!f) return; const fr = new FileReader(); fr.onload = () => cfgTextSet(String(fr.result), false); fr.readAsText(f); e.target.value = ''; };
+    $('cfgReset').onclick = () => cfgTextSet(JSON.stringify(baseConfig(), null, 2), false);
+    $('cfgViewForm').onclick = () => setCfgView('form');
+    $('cfgViewJson').onclick = () => setCfgView('json');
+    DFM.ConfigForm.mount($('cfgForm'), text => { $('cfgText').value = text; checkConfigText(); });
     for (const b of document.querySelectorAll('dialog [data-close]')) b.onclick = () => b.closest('dialog').close();
     for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', e => { if (e.target === d) d.close(); });
 
@@ -5675,13 +6903,13 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
     $('toolLayers').onclick = () => setTab('capes');
 
     $('manual').addEventListener('input', e => { if (e.target.id === 'manNote') state.manualNote = e.target.value; });
-    $('manual').addEventListener('click', e => { const b = e.target.closest('[data-man]'); if (!b) return; if (b.dataset.man === 'copy') doExport('copy'); else if (b.dataset.man === 'json') doExport('report'); else closeFile(); });
+    $('manual').addEventListener('click', e => { const b = e.target.closest('[data-man]'); if (!b) return; if (b.dataset.man === 'copy') doExport('copy'); else if (b.dataset.man === 'mail') doExport('mail'); else if (b.dataset.man === 'print') doExport('print'); else if (b.dataset.man === 'json') doExport('report'); else closeFile(); });
 
     /* arrossegar i deixar anar */
     const stage = $('stage');
     stage.addEventListener('dragover', e => { e.preventDefault(); stage.classList.add('dragover'); });
     stage.addEventListener('dragleave', () => stage.classList.remove('dragover'));
-    stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('dragover'); const fs = e.dataTransfer.files; if (fs.length) { loadFile(fs[0]); if (fs.length > 1) toast('S\'han deixat anar ' + fs.length + ' fitxers: només es valida el primer (' + fs[0].name + ')'); } });
+    stage.addEventListener('drop', e => { e.preventDefault(); stage.classList.remove('dragover'); const fs = e.dataTransfer.files; if (fs.length) loadFiles(fs, false); });
     window.addEventListener('dragover', e => e.preventDefault());
     window.addEventListener('drop', e => e.preventDefault());
 
@@ -5750,7 +6978,8 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
       onView: v => { $('stZoom').textContent = fmt(v.zoomPct, 0) + '%'; },
       onPickIssue: it => selectIssue(it.id, false),
       onCrop: rect => { state.opts.cropRect = rect; viewer.setTool('select'); toast('Zona retallada: només es valida la geometria totalment inclosa'); analyze(true); },
-      onToolChange: syncTools
+      onToolChange: syncTools,
+      onMeasure: m => { state.lastMeasure = m ? m.dist : null; if (state.tab === 'avisos' && document.querySelector('#pane .calib')) { state.scroll.avisos = $('pane').scrollTop; renderPane(); } }
     });
     /* Contrast de línies fines: PLEGAT, GRAVAT, forats i capes ignorades es dibuixen a 1–1,3 px i perden intensitat quan
        cauen entre dues files de píxels. S'imposa un gruix mínim d'1,5 px als traços de geometria (Path2D en coordenades món).
@@ -5774,6 +7003,210 @@ var DFM = globalThis.DFM = globalThis.DFM || {};
 
   DFM.AppController = { init, state, loadSample, loadInput, analyze, setMode, setTab, runTests, get viewer() { return viewer; }, get paquet() { return pkg; } };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})(DFM);
+
+/* ==========================================================================
+ * FASE C · MÒDUL 12b — Formulari de configuració del taller
+ * Edita config_taller.json sense tocar JSON. El JSON del diàleg és sempre la
+ * font de veritat: el formulari el llegeix, el modifica i el torna a escriure,
+ * i la validació és la mateixa (DFM.Config.validateConfig).
+ * ========================================================================== */
+(function (DFM) {
+  'use strict';
+  const esc = s => String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const isObj = o => !!o && typeof o === 'object' && !Array.isArray(o);
+  const TECH = [['laser', 'Làser'], ['plasma', 'Plasma'], ['waterjet', 'Doll d\'aigua'], ['oxyfuel', 'Oxitall']];
+  /* columnes de la taula de gruixos: [clau, capçalera, ajuda, decimals de pas] */
+  const COLS = [
+    ['cutSpeedMmMin', 'Velocitat<br>mm/min', 'Velocitat de tall', 'any'],
+    ['pierceTimeS', 'Perforació<br>s', 'Temps de perforació per contorn', 'any'],
+    ['costPerMeterEur', '€ / m<br>tall', 'Cost per metre de tall (per al preu orientatiu)', 'any'],
+    ['costPerPierceEur', '€ /<br>perforació', 'Cost per perforació (per al preu orientatiu)', 'any'],
+    ['minHoleDiameterFactor', 'Forat mín.<br>× gruix', 'Diàmetre mínim de forat com a múltiple del gruix', 'any'],
+    ['minHoleDiameterAbsMm', 'Forat mín.<br>mm', 'Diàmetre mínim absolut de forat (s\'aplica el més gran dels dos)', 'any'],
+    ['minCutSpacingMm', 'Separació<br>mín. mm', 'Distància mínima entre talls', 'any'],
+    ['minWebWidthMm', 'Pont<br>mín. mm', 'Amplada mínima de pont o ranura', 'any'],
+    ['minInnerAngleDeg', 'Angle<br>mín. °', 'Angle interior mínim sense avís', 'any']
+  ];
+  let cfg = null, host = null, emit = null, pi = 0, mi = 0, errs = [];
+
+  const P = () => cfg.profiles[pi];
+  const M = () => { const p = P(); return p && Array.isArray(p.materials) ? p.materials[mi] : null; };
+  const pPath = () => 'profiles[' + pi + ']';
+  const mPath = () => pPath() + '.materials[' + mi + ']';
+  const numStr = v => (typeof v === 'number' && Number.isFinite(v) ? String(v).replace('.', ',') : '');
+  const parseNum = s => { s = String(s).trim().replace(',', '.'); if (s === '') return null; const v = Number(s); return Number.isFinite(v) ? v : null; };
+  const slug = (s, taken) => { let b = String(s || 'perfil').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 28) || 'id'; let id = b, n = 2; while (taken.has(id)) id = b + '_' + n++; return id; };
+
+  /* camp de text o número; abs = camí que fa servir el validador, per marcar-hi l'error */
+  function field(label, key, value, abs, opts) {
+    opts = opts || {};
+    const num = opts.num !== false && typeof value !== 'string';
+    return '<label class="cf"><span>' + label + '</span><span class="cfi"><input type="text" ' + (num ? 'inputmode="decimal" ' : '') + 'data-f="' + esc(key) + '" data-abs="' + esc(abs) + '"' + (num ? ' data-n="1"' : '') +
+      ' value="' + esc(num ? numStr(value) : value) + '"' + (opts.ph ? ' placeholder="' + esc(opts.ph) + '"' : '') + (opts.w ? ' style="width:' + opts.w + '"' : '') + '>' + (opts.unit ? '<em>' + opts.unit + '</em>' : '') + '</span></label>';
+  }
+
+  function render() {
+    if (!host) return;
+    if (!cfg) { host.innerHTML = '<p class="cfnote bad">El JSON no es pot llegir com a configuració. Corregiu-lo a la pestanya JSON o restaureu els valors de fàbrica.</p>'; return; }
+    if (pi >= cfg.profiles.length) pi = 0;
+    const p = P();
+    if (!isObj(p) || !isObj(p.machine)) { host.innerHTML = '<p class="cfnote bad">El perfil ' + (pi + 1) + ' no té l\'estructura esperada. Corregiu-lo a la pestanya JSON.</p>'; return; }
+    p.pricing = isObj(p.pricing) ? p.pricing : {};
+    if (!Array.isArray(p.materials)) p.materials = [];
+    if (mi >= p.materials.length) mi = 0;
+    const m = M();
+    let h = '<section><h4>Taller</h4><div class="cfrow">' +
+      field('Nom del taller', 'g.workshopName', cfg.workshopName || '', 'workshopName', { num: false, w: '220px' }) +
+      field('Correu per a comandes', 'g.orderEmail', cfg.orderEmail || '', 'orderEmail', { num: false, ph: 'comandes@taller.cat', w: '220px' }) + '</div><div class="cfrow">' +
+      '<label class="cf"><span>Preu orientatiu al client</span><select data-f="g.pricingDisplayMode" data-abs="pricingDisplayMode"><option value="range"' + (cfg.pricingDisplayMode === 'range' ? ' selected' : '') + '>Sí, amb forquilla</option><option value="none"' + (cfg.pricingDisplayMode !== 'range' ? ' selected' : '') + '>No en mostris</option></select></label>' +
+      (cfg.pricingDisplayMode === 'range' ? field('Forquilla ±', 'g.priceRangePct', cfg.priceRangePct, 'priceRangePct', { unit: '%', w: '60px' }) : '') + '</div></section>';
+
+    h += '<section><h4>Màquina</h4><div class="cfrow"><label class="cf"><span>Perfil</span><select data-sel="p">' +
+      cfg.profiles.map((x, i) => '<option value="' + i + '"' + (i === pi ? ' selected' : '') + '>' + esc((x && x.name) || (x && x.id) || ('Perfil ' + (i + 1))) + (x && x.id === cfg.activeProfileId ? ' (per defecte)' : '') + '</option>').join('') + '</select></label>' +
+      '<button class="btn sm" data-cf="p-dup">Duplicar</button><button class="btn sm ghost" data-cf="p-del"' + (cfg.profiles.length < 2 ? ' disabled' : '') + '>Esborrar</button>' +
+      (p.id !== cfg.activeProfileId ? '<button class="btn sm ghost" data-cf="p-default">Fer-lo per defecte</button>' : '') + '</div><div class="cfrow">' +
+      field('Nom del perfil', 'p.name', p.name || '', pPath() + '.name', { num: false, w: '200px' }) +
+      field('Màquina', 'p.machine.name', p.machine.name || '', pPath() + '.machine.name', { num: false, w: '180px' }) +
+      '<label class="cf"><span>Tecnologia</span><select data-f="p.machine.technology">' + TECH.concat(TECH.some(t => t[0] === p.machine.technology) || !p.machine.technology ? [] : [[p.machine.technology, p.machine.technology]]).map(t => '<option value="' + esc(t[0]) + '"' + (t[0] === p.machine.technology ? ' selected' : '') + '>' + esc(t[1]) + '</option>').join('') + '</select></label></div><div class="cfrow">' +
+      field('Taula útil: amplada', 'p.machine.maxWidthMm', p.machine.maxWidthMm, pPath() + '.machine.maxWidthMm', { unit: 'mm', w: '70px' }) +
+      field('alçada', 'p.machine.maxHeightMm', p.machine.maxHeightMm, pPath() + '.machine.maxHeightMm', { unit: 'mm', w: '70px' }) +
+      field('Amplada de tall (kerf)', 'p.machine.kerfMm', p.machine.kerfMm, pPath() + '.machine.kerfMm', { unit: 'mm', w: '60px' }) + '</div><div class="cfrow">' +
+      field('Preparació per comanda', 'p.pricing.setupFeeEur', p.pricing.setupFeeEur, pPath() + '.pricing.setupFeeEur', { unit: '€', w: '60px' }) +
+      field('Factor de marge', 'p.pricing.marginFactor', p.pricing.marginFactor, pPath() + '.pricing.marginFactor', { unit: '×', w: '60px' }) + '</div></section>';
+
+    h += '<section><h4>Materials d\'aquest perfil</h4><div class="cfrow"><label class="cf"><span>Material</span><select data-sel="m">' +
+      p.materials.map((x, i) => '<option value="' + i + '"' + (i === mi ? ' selected' : '') + '>' + esc((x && x.name) || (x && x.id) || ('Material ' + (i + 1))) + '</option>').join('') + '</select></label>' +
+      '<button class="btn sm" data-cf="m-dup"' + (m ? '' : ' disabled') + '>Duplicar</button><button class="btn sm ghost" data-cf="m-del"' + (p.materials.length < 2 ? ' disabled' : '') + '>Esborrar</button></div>';
+    if (m && isObj(m)) {
+      if (!Array.isArray(m.thicknessesMm)) m.thicknessesMm = [];
+      if (!isObj(m.byThickness)) m.byThickness = {};
+      h += '<div class="cfrow">' + field('Nom', 'm.name', m.name || '', mPath() + '.name', { num: false, w: '200px' }) +
+        field('Densitat', 'm.densityKgDm3', m.densityKgDm3, mPath() + '.densityKgDm3', { unit: 'kg/dm³', w: '60px' }) +
+        field('Preu del material', 'm.materialCostPerKgEur', m.materialCostPerKgEur, mPath() + '.materialCostPerKgEur', { unit: '€/kg', w: '60px' }) + '</div>';
+      h += '<div class="cftw"><table class="t cft"><tr><th>Gruix<br>mm</th>' + COLS.map(c => '<th class="n" title="' + esc(c[2]) + '">' + c[1] + '</th>').join('') + '<th></th></tr>';
+      m.thicknessesMm.forEach((t, k) => {
+        const row = isObj(m.byThickness[String(t)]) ? m.byThickness[String(t)] : {};
+        const rp = mPath() + '.byThickness["' + t + '"]';
+        h += '<tr><td><input type="text" inputmode="decimal" data-thk="' + k + '" data-abs="' + esc(mPath() + '.thicknessesMm[' + k + ']') + '" value="' + esc(numStr(t)) + '"></td>' +
+          COLS.map(c => '<td class="n"><input type="text" inputmode="decimal" data-f="t.' + k + '.' + c[0] + '" data-n="1" data-abs="' + esc(rp + '.' + c[0]) + '" value="' + esc(numStr(row[c[0]])) + '" title="' + esc(c[2]) + '"></td>').join('') +
+          '<td><button class="tool" data-cf="t-del" data-k="' + k + '" title="Treure aquest gruix"' + (m.thicknessesMm.length < 2 ? ' disabled' : '') + '><svg class="ic s"><use href="#i-x"/></svg></button></td></tr>';
+      });
+      h += '</table></div><div class="cfrow"><button class="btn sm" data-cf="t-add">Afegir gruix</button>' +
+        '<span class="cfsep"></span><label class="cf"><span>Recalcular costos amb un preu hora de</span><span class="cfi"><input type="text" inputmode="decimal" id="cfHour" style="width:60px" placeholder="90"><em>€/h</em></span></label><button class="btn sm" data-cf="t-cost">Recalcular € / m i € / perforació</button></div>' +
+        '<p class="cfnote">Els costos per metre i per perforació surten de la velocitat i del temps de perforació de cada gruix. Només serveixen per al preu orientatiu; si no voleu mostrar preus, deixeu-los com estan.</p>';
+    }
+    host.innerHTML = h + '</section>';
+    markErrors(errs);
+  }
+
+  function markErrors(list) {
+    errs = list || [];
+    if (!host) return;
+    for (const el of host.querySelectorAll('[data-abs]')) {
+      const a = el.dataset.abs, e = errs.find(x => x.indexOf(a + ':') === 0);
+      if (el.dataset.help === undefined) el.dataset.help = el.title || '';
+      el.classList.toggle('bad', !!e);
+      el.title = e ? e.slice(a.length + 1).trim() : el.dataset.help;
+    }
+  }
+
+  function setAt(key, v) {
+    const parts = key.split('.'), root = parts.shift();
+    let o;
+    if (root === 'g') o = cfg;
+    else if (root === 'p') o = P();
+    else if (root === 'm') o = M();
+    else if (root === 't') { const m = M(); const t = m.thicknessesMm[+parts.shift()]; o = m.byThickness[String(t)] = isObj(m.byThickness[String(t)]) ? m.byThickness[String(t)] : {}; }
+    for (let i = 0; i < parts.length - 1; i++) { if (!isObj(o[parts[i]])) o[parts[i]] = {}; o = o[parts[i]]; }
+    o[parts[parts.length - 1]] = v;
+  }
+  const changed = structural => { emit(JSON.stringify(cfg, null, 2)); if (structural) render(); };
+
+  function onInput(e) {
+    const t = e.target;
+    if (!t.dataset.f) return;
+    const v = t.dataset.n ? parseNum(t.value) : t.value;
+    setAt(t.dataset.f, v);
+    changed(t.dataset.f === 'g.pricingDisplayMode');
+  }
+  function onChange(e) {
+    const t = e.target;
+    if (t.dataset.sel === 'p') { pi = +t.value; mi = 0; return render(); }
+    if (t.dataset.sel === 'm') { mi = +t.value; return render(); }
+    if (t.dataset.thk !== undefined) {
+      const m = M(), k = +t.dataset.thk, old = m.thicknessesMm[k], nv = parseNum(t.value);
+      if (!(nv > 0 && nv <= 500)) { t.classList.add('bad'); t.title = 'Un gruix en mm, més gran que 0'; return; }
+      if (nv !== old && m.thicknessesMm.includes(nv)) { t.classList.add('bad'); t.title = 'Aquest gruix ja hi és'; return; }
+      const row = m.byThickness[String(old)];
+      delete m.byThickness[String(old)];
+      m.byThickness[String(nv)] = row;
+      m.thicknessesMm[k] = nv;
+      sortThk(m);
+      return changed(true);
+    }
+  }
+  function sortThk(m) {
+    m.thicknessesMm.sort((a, b) => a - b);
+    const bt = {}; for (const t of m.thicknessesMm) bt[String(t)] = m.byThickness[String(t)]; m.byThickness = bt;
+  }
+  function onClick(e) {
+    const b = e.target.closest('[data-cf]');
+    if (!b || b.disabled) return;
+    const a = b.dataset.cf, p = P(), m = M();
+    if (a === 'p-dup') {
+      const c = JSON.parse(JSON.stringify(p)), taken = new Set(cfg.profiles.map(x => x && x.id));
+      c.name = (p.name || 'Perfil') + ' (còpia)'; c.id = slug(c.name, taken);
+      cfg.profiles.splice(pi + 1, 0, c); pi++; mi = 0;
+    } else if (a === 'p-del') {
+      const gone = cfg.profiles.splice(pi, 1)[0];
+      if (gone && gone.id === cfg.activeProfileId) cfg.activeProfileId = cfg.profiles[0].id;
+      pi = Math.max(0, pi - 1); mi = 0;
+    } else if (a === 'p-default') cfg.activeProfileId = p.id;
+    else if (a === 'm-dup') {
+      const c = JSON.parse(JSON.stringify(m)), taken = new Set(p.materials.map(x => x && x.id));
+      c.name = (m.name || 'Material') + ' (còpia)'; c.id = slug(c.name, taken);
+      p.materials.splice(mi + 1, 0, c); mi++;
+    } else if (a === 'm-del') p.materials.splice(mi, 1), mi = Math.max(0, mi - 1);
+    else if (a === 't-del') { const t = m.thicknessesMm.splice(+b.dataset.k, 1)[0]; delete m.byThickness[String(t)]; }
+    else if (a === 't-add') {
+      /* nou gruix: el següent enter lliure per sobre del més gran, amb els paràmetres del més gran com a punt de partida */
+      const last = m.thicknessesMm.length ? Math.max.apply(null, m.thicknessesMm) : 0;
+      let nt = Math.floor(last) + 1; while (m.thicknessesMm.includes(nt)) nt++;
+      m.byThickness[String(nt)] = last ? JSON.parse(JSON.stringify(m.byThickness[String(last)] || {})) : { minHoleDiameterFactor: 1, minCutSpacingMm: nt, minWebWidthMm: nt, minInnerAngleDeg: 30 };
+      m.thicknessesMm.push(nt); sortThk(m);
+    } else if (a === 't-cost') {
+      const el = host.querySelector('#cfHour'), rate = parseNum(el && el.value);
+      if (!(rate > 0)) { if (el) { el.classList.add('bad'); el.focus(); } return; }
+      const perMin = rate / 60;
+      for (const t of m.thicknessesMm) {
+        const r = m.byThickness[String(t)]; if (!isObj(r)) continue;
+        if (r.cutSpeedMmMin > 0) r.costPerMeterEur = Math.round(perMin * 1000 / r.cutSpeedMmMin * 1000) / 1000;
+        if (r.pierceTimeS >= 0) r.costPerPierceEur = Math.round((perMin * r.pierceTimeS / 60 + 0.01) * 1000) / 1000;
+      }
+    } else return;
+    changed(true);
+  }
+
+  DFM.ConfigForm = {
+    /** Munta el formulari dins container; onText(text) rep el JSON nou a cada canvi. */
+    mount(container, onText) {
+      host = container; emit = onText;
+      host.addEventListener('input', onInput);
+      host.addEventListener('change', onChange);
+      host.addEventListener('click', onClick);
+    },
+    /** Torna a llegir el JSON (en obrir el diàleg, importar, restaurar o tornar de la pestanya JSON). */
+    load(text, keepSel) {
+      let c = null;
+      try { c = JSON.parse(text); } catch (e) { c = null; }
+      cfg = isObj(c) && Array.isArray(c.profiles) && c.profiles.length ? c : null;
+      if (!keepSel) { pi = 0; mi = 0; if (cfg) { const k = cfg.profiles.findIndex(p => p && p.id === cfg.activeProfileId); if (k > 0) pi = k; } }
+      render();
+      return !!cfg;
+    },
+    markErrors
+  };
 })(DFM);
 
 </script>
